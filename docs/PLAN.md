@@ -38,3 +38,12 @@ Private lane · Weekly Arcade game
    copy-a-question button; Claude reads archive/ and Kyrob321/homebase-private.
 5. Weekly game: done. First game arcade/fumble-finder; Friday task follows docs/tasks/weekly-game.md;
    Keep/Trash/Game idea requests handled by scripts/request.mjs.
+
+## Status notes (Dec 1)
+- Scheduled tasks created from a Claude Code session start without GitHub access or connectors, so
+  "Homebase macro ring" and "Homebase weekly game" are PAUSED. To run them, edit them on claude.ai:
+  attach Kyrob321/homebase (+ Kyrob321/homebase-private for macros), the Claude Docs connector (macros),
+  and the "Homebase" environment (allows kenney.nl, opengameart.org, quaternius.com); then turn them on.
+- Weekly builds also obey config/arcade.json "autoBuild" (Arcade switch). Currently off.
+- Game quality standard: docs/tasks/weekly-game.md; shared kit arcade/_kit/kit.js; assets via
+  scripts/assets/kenney.sh and scripts/assets/render-sprite.py (Blender as bpy).
