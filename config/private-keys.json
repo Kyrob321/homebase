@@ -1,4 +1,10 @@
 {
   "_help": "Public keys of phones paired with the Private lane (Homebase → More → Private lane → Pair this phone). Public halves only; each phone keeps its private key to itself. Added and removed by owner-only GitHub requests.",
-  "keys": []
+  "keys": [
+    {
+      "kid": "6578daeb34364f24",
+      "spki": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwfsLMj+FKzYwfJL34Myv2Qh90RstFqZILXKVhUpscYmu3rifR63iwt69Z8sNCb4Hsyfeqpc8YRNXimOmh6I/XG2RtrULDXUcn7i7DSoA66VQCA0ZGAudzN9cjdEsaTpiTQuQPEsyI5y57NDx55PJd6DDnGv/xLx4JVfKKJqE5TiamwIyf46PH7lsKCv9zG2yngX+yP+7319TiqKKNf7GK+L/wbX8Afrd1bpfxIhrrNxEefhxYdgxg4O2USeHR6JcSYxa7qytjo8pHcilyZSnqYR7zTSITxSgHnX/ayhfEh4zkuxEu0PCaGYFMVC67bNlwQ5n5R78MGxtsnyuagapDwIDAQAB",
+      "added": "2026-12-01T21:20:56.332Z"
+    }
+  ]
 }
