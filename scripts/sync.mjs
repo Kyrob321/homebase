@@ -15,13 +15,27 @@ const log = (...a) => console.log(...a);
 
 const readConfig = async (f) => JSON.parse(await readFile(new URL(`config/${f}`, ROOT), 'utf8'));
 
-async function http(url, opts = {}) {
+async function once(url, opts) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 20000);
   try {
     return await fetch(url, { ...opts, signal: ctl.signal, headers: { 'user-agent': UA, ...(opts.headers || {}) } });
   } finally {
     clearTimeout(t);
+  }
+}
+
+// Retries network blips and rate limits a couple of times, with a growing pause.
+async function http(url, opts = {}) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await once(url, opts);
+      if ((r.status === 429 || r.status >= 500) && i < 2) throw new Error(`HTTP ${r.status}`);
+      return r;
+    } catch (e) {
+      if (i >= 2) throw e;
+      await new Promise((res) => setTimeout(res, 3000 * (i + 1)));
+    }
   }
 }
 
