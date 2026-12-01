@@ -11,7 +11,7 @@ const APP = [
   'js/app.js', 'js/arcade.js', 'js/theme.js', 'js/store.js', 'js/data.js', 'js/ui.js', 'js/player.js', 'js/spotify.js',
   'js/sources/espn.js', 'js/sources/rss.js', 'js/sources/youtube.js', 'js/views/watch.js',
   'js/views/home.js', 'js/views/sports.js', 'js/views/bee.js', 'js/views/listen.js',
-  'js/views/snaps.js', 'js/views/x.js', 'js/views/xfeed.js', 'js/views/tune.js', 'js/views/dev.js',
+  'js/views/x.js', 'js/views/xfeed.js', 'js/views/tune.js', 'js/views/dev.js',
   'config/push.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'games/games.json',
 ];

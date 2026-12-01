@@ -13,11 +13,10 @@ export const SOURCES = {
   teamNews: 'Team news',
   nfl: 'NFL news',
   podcasts: 'New podcast episodes',
-  snap: 'Daily snap reminder',
 };
 
 export const DEFAULTS = {
-  feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: false, snap: true },
+  feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: false },
   feedDays: 3,
   teams: { seahawks: true, ducks: true, blazers: true },
   teamNews: true,
@@ -26,7 +25,6 @@ export const DEFAULTS = {
   beeHiddenTags: [],
   youtube: { clean: true, words: CLEAN_WORDS, hideShorts: true, strictness: 'normal', channelsOff: [] },
   density: 'comfy',
-  snapWindow: { from: 10, to: 21 },
   theme: { mode: 'auto', accent: '#4f7cff', font: 'system', radius: 18, teamTint: true },
   dev: { unlocked: false, liveEspn: true, dataUrl: 'data/', debug: false },
   spotify: { clientId: '' },

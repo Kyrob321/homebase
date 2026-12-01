@@ -7,7 +7,6 @@ import { gameLine } from './sports.js';
 import { stories } from './bee.js';
 import { allEpisodes, episodeRow } from './listen.js';
 import * as player from '../player.js';
-import * as snaps from './snaps.js';
 import { videos } from './watch.js';
 import { xPosts, postBody } from './xfeed.js';
 
@@ -86,14 +85,6 @@ function render(it, have) {
   return '';
 }
 
-async function snapBanner() {
-  if (!get().feed.snap) return '';
-  const st = await snaps.status();
-  if (!st.urgent) return '';
-  return `<a class="card pad snap-card urgent" href="#/snaps"><span class="snap-icon">${icon('camera')}</span>
-    <div class="grow"><b>It's snap time!</b><div class="muted small">${Math.max(1, Math.round(st.left / 60e3))} min left to be on time</div></div>${icon('chevron')}</a>`;
-}
-
 export async function renderHome() {
   const have = get().feed.podcasts ? await player.downloadedIds() : new Set();
   const list = items();
@@ -103,7 +94,7 @@ export async function renderHome() {
       <div class="muted small">${e(new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}</div>
       <h1>${greeting()}</h1>
     </div>
-    ${await snapBanner().catch(() => '')}
+    <button class="chip bereal" data-bereal>${icon('camera')} Open BeReal</button>
     ${get().feed.games ? gamesStrip() : ''}
     ${list.length ? list.map((it) => render(it, have)).join('')
       : `<div class="card empty">${icon('sparkle')}<p>${synced ? 'Nothing new right now.' : 'Nothing saved yet.'}</p><p class="muted small">${synced ? 'Check the other pages, or loosen your filters in Tune.' : 'Open Homebase with signal once and it saves everything for offline.'}</p></div>`}

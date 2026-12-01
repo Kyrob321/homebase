@@ -56,16 +56,9 @@ export function renderTune() {
     <div class="card list">
       <label class="row"><div class="grow">Spacing</div><select data-n="density"><option value="comfy" ${s.density === 'comfy' ? 'selected' : ''}>Comfortable</option><option value="compact" ${s.density === 'compact' ? 'selected' : ''}>Compact</option></select></label>
     </div>
-
-    <h2>Daily snap window</h2>
-    <div class="card list">
-      <label class="row"><div class="grow">Earliest</div><select data-snap="from">${hours(s.snapWindow.from)}</select></label>
-      <label class="row"><div class="grow">Latest</div><select data-snap="to">${hours(s.snapWindow.to)}</select></label>
-    </div>`;
+`;
 }
 
-const hours = (sel) => Array.from({ length: 24 }, (_, h) =>
-  `<option value="${h}" ${h === sel ? 'selected' : ''}>${new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { hour: 'numeric' })}</option>`).join('');
 
 export function mountTune(root, rerender) {
   root.addEventListener('change', (ev) => {
@@ -84,12 +77,6 @@ export function mountTune(root, rerender) {
       set((s) => { s.youtube.channelsOff = t.checked ? s.youtube.channelsOff.filter((k) => k !== t.dataset.ytCh) : [...s.youtube.channelsOff, t.dataset.ytCh]; });
     } else if (t.dataset.n) {
       set((s) => { s[t.dataset.n] = t.dataset.n === 'density' ? t.value : +t.value; });
-    } else if (t.dataset.snap) {
-      set((s) => {
-        s.snapWindow[t.dataset.snap] = +t.value;
-        if (s.snapWindow.to <= s.snapWindow.from) s.snapWindow.to = Math.min(23, s.snapWindow.from + 1);
-      });
-      rerender();
     }
   });
   root.addEventListener('click', (ev) => {

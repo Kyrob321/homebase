@@ -8,7 +8,6 @@ import { renderHome } from './views/home.js';
 import { renderSports, renderTeam, revealed } from './views/sports.js';
 import { renderBee, mountBee, renderStory, mountStory } from './views/bee.js';
 import { renderListen, mountListen } from './views/listen.js';
-import { renderSnaps, mountSnaps } from './views/snaps.js';
 import { renderX, mountX } from './views/x.js';
 import { renderXFeed, mountXFeed } from './views/xfeed.js';
 import { renderTune, mountTune } from './views/tune.js';
@@ -28,7 +27,7 @@ function renderMore() {
   return `<h1 class="page-title">More</h1>
     <div class="card list">
       ${item('#/listen', 'headphones', 'Listen', 'Podcasts and Spotify')}
-      ${item('#/snaps', 'camera', 'Daily snap', 'Your private once-a-day photo')}
+      <button class="row nav-row" data-bereal><span class="nav-ic">${icon('camera')}</span><div class="grow"><div>BeReal</div><div class="muted tiny">Opens the BeReal app</div></div>${icon('out')}</button>
       ${item('#/x/archive', 'archive', 'My X archive', 'Your own posts and likes, offline')}
     </div>
     <h2>Games</h2>
@@ -53,7 +52,6 @@ const ROUTES = [
   [/^bee\/(\d+)$/, 'bee', (m) => renderStory(m[1]), mountStory],
   [/^listen$/, 'more', () => renderListen(), mountListen],
   [/^more$/, 'more', () => renderMore()],
-  [/^snaps$/, 'more', () => renderSnaps(), mountSnaps],
   [/^x$/, 'x', () => renderXFeed(), mountXFeed],
   [/^x\/archive$/, 'x', () => renderX(), mountX],
   [/^tune$/, 'more', () => renderTune(), mountTune],
@@ -110,6 +108,14 @@ document.getElementById('logo').addEventListener('click', () => {
 document.getElementById('refreshBtn').addEventListener('click', () => {
   if (!navigator.onLine) return toast("You're offline. Showing saved data.");
   refresh();
+});
+
+// Open BeReal: its app if installed, otherwise its website.
+document.addEventListener('click', (ev) => {
+  if (!ev.target.closest('[data-bereal]')) return;
+  const t = setTimeout(() => { if (document.visibilityState === 'visible') location.href = 'https://bere.al'; }, 1500);
+  document.addEventListener('visibilitychange', () => clearTimeout(t), { once: true });
+  location.href = 'bereal://';
 });
 
 // Spoiler-protected scores: reveal one at a time.

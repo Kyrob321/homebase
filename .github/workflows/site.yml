@@ -32,6 +32,9 @@ jobs:
       - name: Install sync tools
         run: npm ci --no-audit --no-fund
 
+      - name: Check the app code for mistakes
+        run: for f in js/*.js js/*/*.js scripts/*.mjs sw.js; do node --check "$f" || exit 1; done
+
       - name: Copy in the games
         run: |
           for pair in dingerverse:Kyrob321/dingerverse blitz:Kyrob321/blacktop-blitz; do
