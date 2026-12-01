@@ -15,3 +15,13 @@ export function applyTheme() {
 }
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+// The content area starts right under the top bar, whatever its height on this phone.
+function sizeHeader() {
+  const h = document.getElementById('top');
+  if (h) document.documentElement.style.setProperty('--hdr', `${h.offsetHeight}px`);
+}
+addEventListener('resize', sizeHeader);
+addEventListener('orientationchange', () => setTimeout(sizeHeader, 300));
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sizeHeader); else sizeHeader();
+setTimeout(sizeHeader, 500);

@@ -2,6 +2,7 @@
 // Offline: the last copy saved on the phone.
 import { get, cache } from './store.js';
 import { fetchTeam } from './sources/espn.js';
+import * as spotify from './spotify.js';
 
 const FILES = ['teams', 'feeds', 'podcasts', 'youtube', 'x', 'meta'];
 export const state = { teams: null, feeds: null, podcasts: null, youtube: null, x: null, meta: null, live: {}, online: navigator.onLine, loading: false, log: [] };
@@ -43,6 +44,11 @@ export async function refresh() {
   state.loading = false;
   emit();
   if (get().dev.liveEspn && navigator.onLine) liveScores();
+  // New episodes from your connected Spotify account, at most every 30 minutes.
+  const sp = spotify.savedEpisodes();
+  if (navigator.onLine && spotify.connected() && Date.now() - (Date.parse(sp?.updated || '') || 0) > 30 * 60e3) {
+    spotify.newEpisodes().then(() => { log('spotify episodes updated'); emit(); }).catch((err) => log(`spotify: ${err.message}`));
+  }
 }
 
 // Straight-from-ESPN refresh for teams playing today, so scores are fresher than the hourly sync.

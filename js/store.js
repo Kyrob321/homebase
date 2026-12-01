@@ -12,12 +12,14 @@ export const SOURCES = {
   bee: 'The Babylon Bee',
   teamNews: 'Team news',
   nfl: 'NFL news',
-  podcasts: 'New podcast episodes',
+  podcasts: 'New podcast episodes (incl. Spotify)',
 };
 
 export const DEFAULTS = {
-  feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: false },
+  feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: true },
+  schema: 2,
   feedDays: 3,
+  podcastsMax: 8,
   newsPerTeam: 3,
   nflNews: 4,
   teams: { seahawks: true, ducks: true, blazers: true },
@@ -44,7 +46,15 @@ const subs = new Set();
 
 function load() {
   try {
-    return merge(structuredClone(DEFAULTS), JSON.parse(localStorage.getItem(KEY) || '{}'));
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const s = merge(structuredClone(DEFAULTS), saved);
+    // v2: every kind of content shows on Home, podcasts included.
+    if ((saved.schema || 1) < 2) {
+      s.feed.podcasts = true;
+      s.schema = 2;
+      localStorage.setItem(KEY, JSON.stringify(s));
+    }
+    return s;
   } catch {
     return structuredClone(DEFAULTS);
   }

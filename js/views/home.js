@@ -6,6 +6,7 @@ import { teams, state, lastSync } from '../data.js';
 import { gameLine } from './sports.js';
 import { stories } from './bee.js';
 import { allEpisodes, episodeRow } from './listen.js';
+import { savedEpisodes as spotifySaved } from '../spotify.js';
 import * as player from '../player.js';
 import { videos } from './watch.js';
 import { xPosts, postBody } from './xfeed.js';
@@ -70,7 +71,16 @@ function items() {
   if (f.teamNews) for (const t of teams()) addNews(t.news || [], t.short || t.name, st.newsPerTeam);
   if (f.nfl) addNews(state.teams?.leagueNews?.nfl || [], 'NFL', st.nflNews);
   groups.push(recent(news));
-  if (f.podcasts) groups.push(recent(allEpisodes().map((ep) => ({ type: 'podcast', date: ep.date, ep }))));
+  if (f.podcasts) {
+    // Podcast feeds plus anything from your connected Spotify account, without doubles.
+    const eps = allEpisodes().map((ep) => ({ type: 'podcast', date: ep.date, ep }));
+    const titles = new Set(eps.map((x) => x.ep.title.toLowerCase()));
+    for (const ep of spotifySaved()?.episodes || []) {
+      if (titles.has(ep.title.toLowerCase()) || muted(ep.title, ep.show, ep.summary)) continue;
+      eps.push({ type: 'spotify', date: ep.date, sp: ep });
+    }
+    groups.push(recent(eps).slice(0, st.podcastsMax));
+  }
   return mix(groups.filter((g) => g.length));
 }
 
@@ -105,6 +115,9 @@ function render(it, have) {
     case 'news':
       return `<a class="card fitem" href="${e(it.n.url)}" target="_blank" rel="noopener">${meta('news', it.who, it.n.date)}
         <div class="frow"><div class="grow"><div class="title">${e(it.n.title)}</div>${it.n.desc ? `<div class="muted small clamp2">${e(it.n.desc)}</div>` : ''}</div>${img(it.n.image, 'thumb')}</div></a>`;
+    case 'spotify':
+      return `<a class="card fitem" href="${e(it.sp.url)}" target="_blank" rel="noopener">${meta('podcast', it.sp.show, it.sp.date)}
+        <div class="frow">${img(it.sp.image, 'art')}<div class="grow"><div class="title">${e(it.sp.title)}</div><div class="muted small">Open in Spotify</div></div></div></a>`;
     case 'podcast':
       return `<div class="card fitem">${meta('podcast', it.ep.show, it.ep.date)}<div class="list">${episodeRow(it.ep, have)}</div></div>`;
   }

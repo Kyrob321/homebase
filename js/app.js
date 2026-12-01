@@ -71,7 +71,8 @@ async function render() {
   if (!path.startsWith('watch/')) stopVideo();
   const html = await route[2](match || []);
   if (id !== renderId) return; // a newer render started
-  const y = scrollY;
+  const sc = document.getElementById('scroller');
+  const y = sc.scrollTop;
   // Swap in a fresh element so old event listeners go away with it.
   const fresh = current.cloneNode(false);
   fresh.innerHTML = html;
@@ -80,7 +81,7 @@ async function render() {
   current = fresh;
   route[3]?.(fresh, render);
   document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === route[1]));
-  if (path !== lastPath) scrollTo(0, 0); else scrollTo(0, y);
+  sc.scrollTop = path !== lastPath ? 0 : y;
   lastPath = path;
 }
 

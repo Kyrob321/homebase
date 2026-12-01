@@ -144,7 +144,7 @@ function close() {
 
 exit.onclick = () => history.back();
 addEventListener('popstate', () => { if (!stage.hidden) close(); });
-addEventListener('hashchange', () => { if (!location.hash.endsWith('/play')) { close(); draw(); scrollTo(0, 0); } });
+addEventListener('hashchange', () => { if (!location.hash.endsWith('/play')) { close(); draw(); document.getElementById('scroller').scrollTop = 0; } });
 list.addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   const g = games.find((x) => x.id === (b?.dataset.play || b?.dataset.save));

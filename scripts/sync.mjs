@@ -120,6 +120,25 @@ async function findRss(name) {
   return { rss: hit.feedUrl, image: hit.artworkUrl600 || hit.artworkUrl100 || '', title: hit.collectionName };
 }
 
+// A web app can only save an episode if every server on the way (trackers, then the host)
+// allows it with an Access-Control-Allow-Origin header. Follow the redirects and check each one.
+const APP_ORIGIN = 'https://kyrob321.github.io';
+async function downloadAllowed(url) {
+  try {
+    for (let hop = 0; hop < 8; hop++) {
+      const r = await http(url, { headers: { origin: APP_ORIGIN, range: 'bytes=0-1' }, redirect: 'manual' });
+      const acao = r.headers.get('access-control-allow-origin');
+      const ok = acao === '*' || acao === APP_ORIGIN;
+      const next = r.status >= 300 && r.status < 400 && r.headers.get('location');
+      r.body?.cancel?.().catch(() => {});
+      if (!next) return ok && r.status < 400;
+      if (!ok) return false;
+      url = new URL(next, url).href;
+    }
+  } catch { /* unreachable counts as not downloadable */ }
+  return false;
+}
+
 async function syncPodcasts() {
   const { shows } = await readConfig('podcasts.json');
   const prev = (await previous('podcasts.json'))?.shows || [];
@@ -155,7 +174,9 @@ async function syncPodcasts() {
         })),
         updated: new Date().toISOString(),
       });
-      log(`podcast ${key}: ${out.at(-1).episodes.length} episodes`);
+      const first = out.at(-1).episodes[0];
+      out.at(-1).downloadable = first ? await downloadAllowed(first.audio) : false;
+      log(`podcast ${key} (${out.at(-1).title}): ${out.at(-1).episodes.length} episodes, ${out.at(-1).downloadable ? 'downloads OK' : 'host blocks downloads'}`);
     } catch (e) {
       log(`podcast ${key} FAILED: ${e.message}`);
       out.push(old ? { ...old, stale: true } : { key, title: s.search || s.rss, spotify: s.spotify || '', episodes: [], stale: true });

@@ -12,7 +12,7 @@ export function allEpisodes() {
   for (const s of state.podcasts?.shows || []) {
     for (const ep of s.episodes || []) {
       if (muted(ep.title, ep.summary, s.title)) continue;
-      out.push({ ...ep, id: player.epId(s, ep), show: s.title, image: ep.image || s.image, spotifyUrl: spotifyShow(s) || spotifySearch(`${s.title} ${ep.title}`) });
+      out.push({ ...ep, id: player.epId(s, ep), show: s.title, image: ep.image || s.image, downloadable: s.downloadable !== false, spotifyUrl: spotifyShow(s) || spotifySearch(`${s.title} ${ep.title}`) });
     }
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));
@@ -33,8 +33,10 @@ export function episodeRow(ep, have) {
         ? `<button class="iconbtn on" data-rm="${e(ep.id)}" aria-label="Remove download">${icon('check')}</button>`
         : dl != null
           ? `<span class="iconbtn prog" style="--p:${Math.round(dl * 100)}">${Math.round(dl * 100)}</span>`
-          : `<button class="iconbtn" data-dl="${e(ep.id)}" aria-label="Download">${icon('download')}</button>`}
-      ${ep.spotifyUrl ? `<a class="iconbtn" href="${e(ep.spotifyUrl)}" target="_blank" rel="noopener" aria-label="Open in Spotify">${icon('out')}</a>` : ''}
+          : ep.downloadable === false
+            ? `<a class="sp-dl" href="${e(ep.spotifyUrl)}" target="_blank" rel="noopener" aria-label="Download in Spotify">${icon('download')}<span>Spotify</span></a>`
+            : `<button class="iconbtn" data-dl="${e(ep.id)}" aria-label="Download">${icon('download')}</button>`}
+      ${ep.spotifyUrl && ep.downloadable !== false ? `<a class="iconbtn" href="${e(ep.spotifyUrl)}" target="_blank" rel="noopener" aria-label="Open in Spotify">${icon('out')}</a>` : ''}
     </div>
   </div>`;
 }
@@ -76,7 +78,7 @@ export async function renderListen() {
       : `<div class="card pad"><p class="small">${shows.length ? 'No episodes saved yet. Open Homebase with signal to check for new ones.'
         : 'No podcasts added yet. Add show names to <code>config/podcasts.json</code> in the repo (or ask Claude to), and new episodes will sync automatically.'}</p></div>`}
     ${spotifyBlock()}
-    <p class="muted tiny">Download saves an episode on this phone for offline. Some podcast hosts don't allow that from a web app; those still stream online or open in Spotify.</p>`;
+    <p class="muted tiny">${icon('download')} saves an episode on this phone for offline. Some podcasts' servers don't allow that from a web app; those show a <b>Spotify</b> button instead, which opens the show in Spotify so you can download the episode there.</p>`;
 }
 
 export function mountListen(root, rerender) {

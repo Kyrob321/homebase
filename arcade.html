@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="css/app.css">
 <style>
-  body { padding-bottom: calc(24px + var(--safe-b)); }
+  #scroller { padding-bottom: calc(24px + var(--safe-b)); }
   .game-card { display: flex; gap: 14px; align-items: center; padding: var(--pad); }
   .game-card .gicon { width: 72px; height: 72px; border-radius: 18px; flex: none; object-fit: cover; background: var(--gc); }
   .game-card .name { font-weight: 700; font-size: 19px; letter-spacing: -0.015em; }
@@ -37,12 +37,12 @@
   <a id="logo" href="./#/home" aria-label="Back to Homebase"><span class="mark"></span><b>Homebase</b></a>
   <div id="status" class="status"></div>
 </header>
-<main id="view">
+<div id="scroller"><main id="view">
   <a class="back" id="backlink" href="./#/more"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Homebase</a>
   <div class="game-hero" id="hero"><h1>Arcade</h1><div class="muted small">Your games, saved on this phone so they play anywhere.</div></div>
   <div id="list"></div>
   <p class="muted tiny" id="note">Tip: tap “Save for offline” once while you have signal. After that, games work with no connection.</p>
-</main>
+</main></div>
 <div id="stage" hidden></div>
 <button id="exit" hidden aria-label="Back to Arcade"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="toast" role="status"></div>
