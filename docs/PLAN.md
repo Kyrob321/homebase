@@ -30,9 +30,11 @@ Private lane · Weekly Arcade game
   on things the user likes (football, The Office, Psych). If no pitch, Claude picks a theme.
 
 ## Build order and status
-0. Trial run: Food Tracker read works (Claude Docs connector). Transcript scraping: not used.
-1. Free wins: Game-day mode, Save for later, history archive. NEXT
-2. Private lane: on-device keys, pairing request, Unlock screen, private repo sync.
-3. Macro ring: scheduled Claude task 3x/day writes encrypted totals.
-4. Find that scene (titles/descriptions) + Ask your feed.
-5. Weekly game: pitch box, Friday build task, Keep/Trash.
+0. Trial run: done. Food Tracker read works (Claude Docs connector). Transcript scraping: not used.
+1. Free wins: done. Game-day mode, Save for later, history archive (archive/YYYY-MM.json, committed daily).
+2. Private lane: done. On-device keys (js/private.js), pairing via "Pair phone" request, scripts/seal.mjs.
+3. Macro ring: done in the app; scheduled Claude task follows docs/tasks/macro-ring.md.
+4. Find that scene: done (Watch → Find that scene; titles, descriptions, chapter times). Ask your feed:
+   copy-a-question button; Claude reads archive/ and Kyrob321/homebase-private.
+5. Weekly game: done. First game arcade/fumble-finder; Friday task follows docs/tasks/weekly-game.md;
+   Keep/Trash/Game idea requests handled by scripts/request.mjs.

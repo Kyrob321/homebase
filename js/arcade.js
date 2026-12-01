@@ -113,17 +113,36 @@ function draw() {
     list.innerHTML = `<div class="card empty"><p>No games here yet.</p><p class="muted small">Games are added when the site is published.</p></div>`;
     return;
   }
-  list.innerHTML = games.map((g) => {
-    const status = statusOf(g);
-    return `<div class="card game-card">
+  const card = (g) => `<div class="card game-card">
       <a href="#${e(g.id)}"><img class="gicon" src="${e(g.icon)}" alt="" style="--gc:${e(g.color)}"></a>
       <div class="grow">
         <a class="name" href="#${e(g.id)}">${e(g.name)}</a>
         <div class="muted small">${e(g.tagline)}</div>
-        <div class="actions"><button class="btn sm" data-play="${e(g.id)}">Play</button>${status}</div>
+        <div class="actions"><button class="btn sm" data-play="${e(g.id)}">Play</button>${statusOf(g)}</div>
+        ${g.weekly && g.status !== 'kept' ? `<div class="actions"><button class="btn ghost sm" data-keep="${e(g.id)}">Keep it</button><button class="btn ghost sm danger" data-trash="${e(g.id)}">Trash it</button></div>` : ''}
       </div>
     </div>`;
-  }).join('');
+  const week = games.filter((g) => g.weekly && g.status !== 'kept');
+  const shelf = games.filter((g) => g.weekly && g.status === 'kept');
+  const classics = games.filter((g) => !g.weekly);
+  list.innerHTML = `
+    ${week.length ? `<h2 class="sec">This week's game</h2>${week.map(card).join('')}<p class="muted tiny">Keep it to put it on your shelf for good. If you don't, it's replaced by next Friday's game.</p>` : ''}
+    <div class="card pitch"><b>Pitch next week's game</b><p class="muted small">A sentence is plenty: "a hot-dog eating contest", "dodge linemen to the end zone". Claude builds it for Friday. No pitch? Claude picks something you like.</p>
+      <form id="pitchForm" class="inline"><input class="input" id="pitchText" maxlength="180" placeholder="Your idea" autocomplete="off"><button class="btn">Send</button></form></div>
+    ${shelf.length ? `<h2 class="sec">Your shelf</h2>${shelf.map(card).join('')}` : ''}
+    ${classics.length ? `<h2 class="sec">Classics</h2>${classics.map(card).join('')}` : ''}`;
+  document.getElementById('pitchForm')?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const t = document.getElementById('pitchText').value.trim();
+    if (t.length < 3) return toast('Type a quick idea first');
+    request(`Game idea: ${t}`, 'Sent from the Homebase Arcade. Tap Submit; Claude builds it for Friday.');
+  });
+}
+
+const REPO = 'Kyrob321/homebase';
+function request(title, body) {
+  window.open(`https://github.com/${REPO}/issues/new?${new URLSearchParams({ title, body })}`, '_blank', 'noopener');
+  toast('GitHub opened: tap Submit');
 }
 
 function play(g) {
@@ -147,6 +166,8 @@ addEventListener('popstate', () => { if (!stage.hidden) close(); });
 addEventListener('hashchange', () => { if (!location.hash.endsWith('/play')) { close(); draw(); document.getElementById('scroller').scrollTop = 0; } });
 list.addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
+  if (b?.dataset.keep) return request(`Keep game: ${b.dataset.keep}`, 'Sent from the Homebase Arcade. Tap Submit to keep this game on your shelf.');
+  if (b?.dataset.trash) { if (confirm('Trash this game?')) request(`Trash game: ${b.dataset.trash}`, 'Sent from the Homebase Arcade. Tap Submit to remove this game.'); return; }
   const g = games.find((x) => x.id === (b?.dataset.play || b?.dataset.save));
   if (!g) return;
   if (b.dataset.play) play(g); else save(g);

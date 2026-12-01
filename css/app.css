@@ -259,6 +259,12 @@ details { margin-top: 8px; }
 .watch-info h1 { font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; margin: 10px 0 6px; }
 .desc p { white-space: pre-wrap; color: var(--muted); }
 
+/* find that scene */
+.find-link { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 2px 12px; color: var(--muted); font-size: 16px; }
+.find-link .ic { width: 19px; height: 19px; }
+.find { margin: 0 0 12px; }
+.new-dot.at { background: rgba(0,0,0,.75); left: auto; right: 6px; top: auto; bottom: 6px; }
+
 /* macro ring */
 .macro { display: flex; align-items: center; gap: 16px; }
 .ring { position: relative; width: 112px; height: 112px; flex: none; }

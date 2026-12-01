@@ -17,7 +17,8 @@ import { renderLater, renderSavedStory } from './views/later.js';
 import { renderPrivate, mountPrivate, mountMacro } from './views/private.js';
 import * as later from './later.js';
 import * as player from './player.js';
-import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount } from './views/watch.js';
+import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount, startAt } from './views/watch.js';
+import { renderFind, mountFind } from './views/scene.js';
 
 let current = document.getElementById('view');
 
@@ -55,7 +56,8 @@ const ROUTES = [
   [/^$|^home$/, 'home', () => renderHome(), (r, rr) => { mountListen(r, rr); mountMacro(r, rr); }],
   [/^sports$/, 'sports', () => renderSports()],
   [/^watch$/, 'watch', () => renderWatch(), mountWatch],
-  [/^watch\/([\w-]+)$/, 'watch', (m) => renderVideo(m[1]), mountVideo],
+  [/^watch\/([\w-]+)(?:\/(\d+))?$/, 'watch', (m) => { startAt(m[2]); return renderVideo(m[1]); }, mountVideo],
+  [/^find$/, 'watch', () => renderFind(), mountFind],
   [/^sports\/(\w+)$/, 'sports', (m) => renderTeam(m[1])],
   [/^bee$/, 'bee', () => renderBee(), mountBee],
   [/^bee\/(\d+)$/, 'bee', (m) => renderStory(m[1]), mountStory],

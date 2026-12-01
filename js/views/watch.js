@@ -101,12 +101,13 @@ export function suggested() {
 let creator = '';
 let mode = 'following';
 export function renderWatch() {
+  const findLink = `<a class="find-link" href="#/find">${icon('search')} Find that scene</a>`;
   const tabs = `<div class="seg wide"><button class="${mode === 'following' ? 'on' : ''}" data-mode="following">Following</button><button class="${mode === 'foryou' ? 'on' : ''}" data-mode="foryou">For you</button></div>`;
   const s = seen();
   if (mode === 'foryou') {
     const { groups, hidden } = suggested();
     const total = groups.reduce((n, g) => n + g.list.length, 0);
-    return `<h1 class="page-title">Watch</h1>${tabs}
+    return `<h1 class="page-title">Watch</h1>${findLink}${tabs}
       ${total ? groups.map((g) => `<h2>${e(g.topic)}</h2><div class="card list">${g.list.map((v) => videoRow(v, s)).join('')}</div>`).join('')
         : `<div class="card pad small">${state.youtube?.suggested?.length ? 'Nothing left after your filters.' : 'Suggestions come only from topics you choose, built from a few hand-picked channels. Tell Claude what you like and they’ll show up here.'}</div>`}
       ${total ? endCard('videos', `${hidden ? `${hidden} hidden by your filters. ` : ''}New picks arrive as these channels post.`) : ''}`;
@@ -115,11 +116,11 @@ export function renderWatch() {
   const channels = (state.youtube?.channels || []).filter((c) => !get().youtube.channelsOff.includes(c.key));
   const shown = creator ? list.filter((v) => v.channelKey === creator) : list;
   if (!state.youtube?.channels?.length) {
-    return `<h1 class="page-title">Watch</h1>${tabs}<div class="card empty">${icon('wifioff')}<p>No videos saved yet.</p>
+    return `<h1 class="page-title">Watch</h1>${findLink}${tabs}<div class="card empty">${icon('wifioff')}<p>No videos saved yet.</p>
       <p class="muted small">New videos from your creators download (as a list) whenever Homebase is open with signal.</p></div>`;
   }
   const [lead, ...rest] = shown;
-  return `<h1 class="page-title">Watch</h1>${tabs}
+  return `<h1 class="page-title">Watch</h1>${findLink}${tabs}
     <div class="chips">
       <button class="chip ${creator ? '' : 'on'}" data-creator="">All</button>
       ${channels.map((c) => `<button class="chip ${creator === c.key ? 'on' : ''}" data-creator="${e(c.key)}">${e(c.name)}</button>`).join('')}
@@ -148,6 +149,10 @@ function loadApi() {
   });
   return apiReady;
 }
+
+// A search result can open a video at an exact second.
+let forcedStart = null;
+export const startAt = (t) => { forcedStart = t == null ? null : +t + 3; };
 
 let ytPlayer = null;
 let ytId = null;
@@ -206,7 +211,8 @@ export async function mountVideo(root) {
     const YT = await loadApi();
     if (!document.body.contains(box)) return;
     box.innerHTML = '<div id="ytframe"></div>';
-    const resumeAt = savedPos(id)?.t || 0;
+    const resumeAt = forcedStart ?? savedPos(id)?.t ?? 0;
+    forcedStart = null;
     ytId = id;
     ytPlayer = new YT.Player('ytframe', {
       host: 'https://www.youtube-nocookie.com',

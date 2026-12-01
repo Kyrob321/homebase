@@ -4,3 +4,4 @@ data/*
 games/*
 !games/.gitkeep
 node_modules/
+arcade/*/files.json
