@@ -134,6 +134,7 @@ function draw() {
       <button class="btn sm ${auto ? '' : 'ghost'}" id="autoBtn" ${auto == null ? 'disabled' : ''}>${auto ? 'Turn off' : 'Turn on'}</button></div>
     <div class="card pitch"><b>Pitch next week's game</b><p class="muted small">A sentence is plenty: "a hot-dog eating contest", "dodge linemen to the end zone". Claude builds it for Friday. No pitch? Claude picks something you like.</p>
       <form id="pitchForm" class="inline"><input class="input" id="pitchText" maxlength="180" placeholder="Your idea" autocomplete="off"><button class="btn">Send</button></form></div>
+    <a class="card pitch switch-row" href="transfer.html"><div><b>Move game saves</b><p class="muted small">Bring your Dingerverse and Blacktop Blitz progress over from Safari.</p></div><span class="btn sm ghost">Open</span></a>
     ${shelf.length ? `<h2 class="sec">Your shelf</h2>${shelf.map(card).join('')}` : ''}
     ${classics.length ? `<h2 class="sec">Classics</h2>${classics.map(card).join('')}` : ''}`;
   document.getElementById('autoBtn')?.addEventListener('click', () => request(`Weekly games: ${auto ? 'off' : 'on'}`, `Sent from the Homebase Arcade. Tap Submit to turn weekly game builds ${auto ? 'off' : 'on'}.`));

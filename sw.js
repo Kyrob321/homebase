@@ -7,7 +7,7 @@ const GAMES = 'games-v1';
 const CDN = 'cdn-v1';
 
 const APP = [
-  './', 'index.html', 'arcade.html', 'css/app.css', 'manifest.webmanifest',
+  './', 'index.html', 'arcade.html', 'transfer.html', 'css/app.css', 'manifest.webmanifest',
   'js/app.js', 'js/arcade.js', 'js/theme.js', 'js/store.js', 'js/data.js', 'js/ui.js', 'js/player.js', 'js/spotify.js',
   'js/sources/espn.js', 'js/sources/rss.js', 'js/sources/youtube.js', 'js/views/watch.js',
   'js/views/home.js', 'js/views/sports.js', 'js/views/bee.js', 'js/views/listen.js',
@@ -83,7 +83,7 @@ self.addEventListener('fetch', (ev) => {
     } else if ((path.startsWith('games/') && path !== 'games/games.json') || path.startsWith('arcade/')) {
       ev.respondWith(cacheFirst(req, GAMES, url.origin + url.pathname + url.search));
     } else {
-      const key = req.mode === 'navigate' ? new URL(path.startsWith('arcade') ? 'arcade.html' : 'index.html', self.registration.scope).href : url.origin + url.pathname;
+      const key = req.mode === 'navigate' ? new URL(path.startsWith('arcade') ? 'arcade.html' : path === 'transfer.html' ? 'transfer.html' : 'index.html', self.registration.scope).href : url.origin + url.pathname;
       ev.respondWith(staleWhileRevalidate(req, SHELL, key));
     }
     return;
