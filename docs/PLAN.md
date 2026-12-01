@@ -50,6 +50,7 @@ Private lane · Weekly Arcade game
 
 ## Church side (replacing Blue Letter Bible), started Dec 1
 - Round 1 ideas page: https://claude.ai/artifact/JbUaXB2ydvfL69YpgdM6rL (owner-only). Waiting on picks.
+- Locked in (Dec 1): Gladstone campus; KJV translation (offline); service Sunday 10:00 (church mode on around then).
 - Facts: New Life Church (newlifenw.com) has West Linn, Oregon City, Gladstone and Wilsonville campuses;
   sermons are posted after the service with passage, pastor, audio, video and a talk sheet; series "One Story".
   newlifenw.com is blocked from Claude's sandbox but reachable from GitHub Actions.
