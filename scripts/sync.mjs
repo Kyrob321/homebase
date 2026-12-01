@@ -186,4 +186,17 @@ const results = await Promise.allSettled([
   syncX({ http, previous, root: ROOT }).then((d) => save('x.json', d), keepLast('x.json')),
 ]);
 await save('meta.json', { synced: new Date().toISOString() });
+
+// Report how much of each source is recent enough for the Home feed (last 3 days).
+try {
+  const since = Date.now() - 3 * 86400e3;
+  const fresh = (list) => `${list.filter((x) => Date.parse(x.date) > since).length}/${list.length} recent, ${list.filter((x) => !Number.isFinite(Date.parse(x.date))).length} undated, newest ${list.map((x) => x.date).sort().at(-1) || 'none'}`;
+  const read = async (f) => JSON.parse(await readFile(new URL(f, OUT), 'utf8'));
+  const feeds = await read('feeds.json');
+  for (const f of feeds.feeds) log(`home check ${f.key}: ${fresh(f.items)}`);
+  const yt = await read('youtube.json');
+  log(`home check videos: ${fresh(yt.channels.flatMap((c) => c.videos || []).filter((v) => !v.short))}`);
+  const tm = await read('teams.json');
+  log(`home check news: ${fresh([...tm.teams.flatMap((t) => t.news || []), ...(tm.leagueNews?.nfl || [])])}`);
+} catch (e) { log(`home check failed: ${e.message}`); }
 for (const r of results) if (r.status === 'rejected') console.error(r.reason);
