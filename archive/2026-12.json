@@ -12,6 +12,16 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/heaven-clarifies-god-promised-not-to-flood-whole-earth-but-la-is-fair-game",
+   "title": "Heaven Clarifies God Promised Not To Flood Whole Earth, But L.A. Is Fair Game",
+   "url": "https://babylonbee.com/news/heaven-clarifies-god-promised-not-to-flood-whole-earth-but-la-is-fair-game/",
+   "date": "2026-12-01T21:36:10.000Z",
+   "summary": "HEAVEN — Amid heavy rainfall in Southern California, angelic sources reminded mankind that while God certainly promised never again to flood the Earth, the city of Los Angeles remained fair game.",
+   "tags": [
+    "Theology"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/11-movies-men-are-allowed-to-cry-while-watching",
    "title": "11 Movies Men Are Allowed To Cry While Watching",
    "url": "https://babylonbee.com/news/11-movies-men-are-allowed-to-cry-while-watching/",
@@ -53,6 +63,14 @@
   }
  ],
  "news": [
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
+   "title": "2026 NFL playoff picture: Chances to make it, risers and fallers after Week 12",
+   "url": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
+   "date": "2026-12-01T21:24:38Z",
+   "desc": "As we enter Week 13, we're looking ahead to how the 14-team playoff picture could line up en route to the Super Bowl. Which teams can still make the field?",
+   "who": "NFL"
+  },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50656723/cowboys-waive-pass-rusher-miller-nfl-active-sacks-leader",
    "title": "Cowboys waive pass rusher Von Miller, NFL's active sacks leader",
@@ -219,14 +237,6 @@
    "url": "https://www.espn.com/fantasy/football/story/_/id/47879613/fantasy-football-2026-offensive-depth-charts",
    "date": "2026-12-01T18:42:08Z",
    "desc": "Your guide to each NFL team's most valuable offensive players from a fantasy standpoint for the 2026 season.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
-   "title": "2026 NFL playoff picture: Seed projections, chances to make field after Week 12",
-   "url": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
-   "date": "2026-12-01T18:35:35Z",
-   "desc": "As we enter Week 13, we're looking ahead to how the 14-team playoff picture could line up -- and who will win divisions -- en route to the Super Bowl.",
    "who": "NFL"
   },
   {
