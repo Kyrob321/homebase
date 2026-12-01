@@ -147,7 +147,8 @@ export async function syncYouTube({ http, previous, root }) {
       out.push(old ? { ...old, stale: true } : { key, name: ch.name || key, videos: [], stale: true });
     }
   }
-  await sendAlerts(fresh, cfg.alerts || {});
+  // Alerts are a bonus: a problem there is logged and never stops the videos from syncing.
+  await sendAlerts(fresh, cfg.alerts || {}).catch((e) => log(`alerts skipped: ${e.message}`));
   const { suggested, suggestedChannels } = await suggestions(http, cfg, prevData, known);
   return { updated: new Date().toISOString(), channels: out, suggested, suggestedChannels };
 }
@@ -224,7 +225,8 @@ async function searchTopic(http, cfg, t, prev, known) {
 }
 
 async function sendAlerts(videos, rules) {
-  const key = process.env.VAPID_PRIVATE_KEY;
+  // Pasted secrets often pick up spaces, line breaks, quotes or "=" padding; strip them.
+  const key = (process.env.VAPID_PRIVATE_KEY || '').replace(/[\s"'=]/g, '');
   const subsRaw = process.env.PUSH_SUBSCRIPTIONS;
   if (!key || !subsRaw || !videos.length) return;
   const words = (rules.blockWords || []).map((w) => w.toLowerCase());

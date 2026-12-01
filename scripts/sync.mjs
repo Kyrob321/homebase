@@ -164,13 +164,20 @@ async function syncPodcasts() {
   await save('podcasts.json', { updated: new Date().toISOString(), shows: out });
 }
 
+// If a whole section fails, publish its last good copy instead of dropping it.
+const keepLast = (file) => async (e) => {
+  console.error(`${file} failed, keeping the last copy:`, e);
+  const old = await previous(file);
+  if (old) await save(file, { ...old, stale: true });
+};
+
 await mkdir(OUT, { recursive: true });
 const results = await Promise.allSettled([
   syncTeams(),
   syncFeeds(),
   syncPodcasts(),
-  syncYouTube({ http, previous, root: ROOT }).then((d) => save('youtube.json', d)),
-  syncX({ http, previous, root: ROOT }).then((d) => save('x.json', d)),
+  syncYouTube({ http, previous, root: ROOT }).then((d) => save('youtube.json', d), keepLast('youtube.json')),
+  syncX({ http, previous, root: ROOT }).then((d) => save('x.json', d), keepLast('x.json')),
 ]);
 await save('meta.json', { synced: new Date().toISOString() });
 for (const r of results) if (r.status === 'rejected') console.error(r.reason);
