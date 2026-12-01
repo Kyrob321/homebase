@@ -49,6 +49,7 @@ async function nextFromLivestream(http, cfg, lastDate) {
   const near = at >= 0 ? html.slice(at, at + 4000) : '';
   const link = (near.match(/href="(https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com|[\w.-]*boxcast\.[a-z]+)[^"]*)"/i) || [])[1] || '';
   log(`live link for ${cfg.campus}: ${link || 'none found'}`);
+  if (!link) log(`links near ${cfg.campus}: ${[...near.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).slice(0, 8).join(' ')} | iframes: ${[...html.matchAll(/(?:src|data-url|data-html)="([^"]*(?:youtube|vimeo|boxcast|live)[^"]*)"/gi)].map((m) => m[1].slice(0, 120)).slice(0, 6).join(' ')}`);
   const out = { liveUrl: link.replace(/&amp;/g, '&') };
   const ch = link.match(/youtube\.com\/(?:channel\/(UC[\w-]{22})|(@[\w.-]+))/);
   if (!ch) return out;
