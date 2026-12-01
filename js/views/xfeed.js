@@ -41,7 +41,7 @@ export function renderXFeed() {
   const shown = who ? posts.filter((p) => p.handle === who) : posts;
   const archive = `<a class="card row nav-row" href="#/x/archive"><span class="nav-ic">${icon('archive')}</span><div class="grow"><div>My X archive</div><div class="muted tiny">Your own posts and likes, offline</div></div>${icon('chevron')}</a>`;
   if (!enabled || !accounts.length) {
-    return `<h1 class="page-title">X</h1>
+    return `<a class="back" href="#/more">${icon('back')} More</a><h1 class="page-title">X</h1>
       <div class="card pad">
         <p><b>Posts from people you follow aren't set up yet.</b></p>
         <p class="small">X only shares posts with other apps through its paid developer API. Once you add a key, Homebase checks the accounts you pick every few hours and shows their posts here and on Home, filtered like everything else.</p>
@@ -50,7 +50,7 @@ export function renderXFeed() {
       ${archive}
       <a class="btn ghost" href="https://x.com/home" target="_blank" rel="noopener">${icon('out')} Open X</a>`;
   }
-  return `<h1 class="page-title">X</h1>
+  return `<a class="back" href="#/more">${icon('back')} More</a><h1 class="page-title">X</h1>
     <div class="chips"><button class="chip ${who ? '' : 'on'}" data-who="">All</button>
       ${accounts.map((a) => `<button class="chip ${who === a.handle ? 'on' : ''}" data-who="${e(a.handle)}">${e(a.name)}</button>`).join('')}</div>
     ${shown.map((p) => `<div class="card fitem">${postBody(p)}<div class="muted tiny right">${e(ago(p.date))}</div></div>`).join('')}

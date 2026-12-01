@@ -27,7 +27,7 @@ function renderMore() {
   const item = (href, ic, label, sub) => `<a class="row nav-row" href="${href}"><span class="nav-ic">${icon(ic)}</span><div class="grow"><div>${label}</div>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${icon('chevron')}</a>`;
   return `<h1 class="page-title">More</h1>
     <div class="card list">
-      ${item('#/listen', 'headphones', 'Listen', 'Podcasts and Spotify')}
+      ${item('#/x', 'bird', 'X', 'Posts from accounts you follow')}
       <a class="row nav-row" href="${MEALS_URL}" target="_blank" rel="noopener"><span class="nav-ic">${icon('food')}</span><div class="grow"><div>Food &amp; Macro Tracker</div><div class="muted tiny">Your live meal log in Claude</div></div>${icon('out')}</a>
       <button class="row nav-row" data-bereal><span class="nav-ic">${icon('camera')}</span><div class="grow"><div>BeReal</div><div class="muted tiny">Opens the BeReal app</div></div>${icon('out')}</button>
       ${item('#/x/archive', 'archive', 'My X archive', 'Your own posts and likes, offline')}
@@ -52,10 +52,10 @@ const ROUTES = [
   [/^sports\/(\w+)$/, 'sports', (m) => renderTeam(m[1])],
   [/^bee$/, 'bee', () => renderBee(), mountBee],
   [/^bee\/(\d+)$/, 'bee', (m) => renderStory(m[1]), mountStory],
-  [/^listen$/, 'more', () => renderListen(), mountListen],
+  [/^listen$/, 'listen', () => renderListen(), mountListen],
   [/^more$/, 'more', () => renderMore()],
-  [/^x$/, 'x', () => renderXFeed(), mountXFeed],
-  [/^x\/archive$/, 'x', () => renderX(), mountX],
+  [/^x$/, 'more', () => renderXFeed(), mountXFeed],
+  [/^x\/archive$/, 'more', () => renderX(), mountX],
   [/^tune$/, 'more', () => renderTune(), mountTune],
   [/^dev$/, 'more', () => (get().dev.unlocked ? renderDev() : renderMore()), (r, rr) => get().dev.unlocked && mountDev(r, rr)],
 ];
