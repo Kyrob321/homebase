@@ -18,6 +18,10 @@
       "handle": "@Psych",
       "channel": "UCtopwTFXl0fYAeiJpMUkMYw",
       "name": "Psych Official"
+    },
+    {
+      "channel": "UCFq7vUgpjnVRZI-MzSvRZAA",
+      "name": "johnbcrist"
     }
   ],
   "_topics": "Watch → For you: only these topics. A topic is either a few hand-picked 'channels' (free feeds) or a 'query' searched with YouTube SafeSearch on strict (uses the YOUTUBE_API_KEY secret, about 100 units per search, every few hours). Same filters as everything else.",
