@@ -1,4 +1,85 @@
 {
-  "_help": "Podcasts the sync job checks for new episodes. Give a 'search' name (looked up in Apple's podcast directory) or an exact 'rss' feed URL. 'spotify' is optional: the show id from its open.spotify.com/show/<id> link.",
-  "shows": []
+  "_help": "Podcasts the sync job checks for new episodes. Give a 'search' name (looked up in Apple's podcast directory) or an exact 'rss' feed URL. 'spotify' is optional: the show id from its open.spotify.com/show/<id> link. Shows below came from the user's Spotify; remove any you don't want.",
+  "shows": [
+    {
+      "search": "The King's Hall",
+      "spotify": "07eVrCqoqJt7erschvvOMQ"
+    },
+    {
+      "search": "Haunted Cosmos",
+      "spotify": "02jkbvHFUaOqNDZDBuwc1I"
+    },
+    {
+      "search": "Bright Hearth",
+      "spotify": "57oW2kX3BxVYG68hNmexq2"
+    },
+    {
+      "search": "The NXR Podcast",
+      "spotify": "3pDIZgb4ug7qwQzFgQBtAN"
+    },
+    {
+      "search": "How to Take Over the World",
+      "spotify": "1gqvQ7h7BxNSVoQVTnwihr"
+    },
+    {
+      "search": "The Fat Electrician",
+      "spotify": "4BE9kYKAHGwzQtd1XKnoN8"
+    },
+    {
+      "search": "Max the Meat Guy",
+      "spotify": "2vPRznH4v1JIZj6jPOSZyw"
+    },
+    {
+      "search": "Patrick Zeinali",
+      "spotify": "34477nMz2UCV2hJdDHwz6e"
+    },
+    {
+      "search": "Jake the Lawyer",
+      "spotify": "033kigPK2Ri9whAJ9gjRWO"
+    },
+    {
+      "search": "The Nick Shirley Show",
+      "spotify": "4fm9G0i6lyDZ3XE5fz3Lb9"
+    },
+    {
+      "search": "Almost Athletes with Dude Perfect",
+      "spotify": "55gaQm31JIbp6td7QtYsPU"
+    },
+    {
+      "search": "RAC Taught Me",
+      "spotify": "49YEHBfHJACsNNXmjMTBtq"
+    },
+    {
+      "search": "Sean Chandler Talks About Movies",
+      "spotify": "3xv87P7IlCwccth177rnM6"
+    },
+    {
+      "search": "Reformation Red Pill",
+      "spotify": "1PZmHPjyrYEPCJthLZoVzQ"
+    },
+    {
+      "search": "The Michael Knowles Show",
+      "spotify": "3TdABllOVzlzharkEdaiWg"
+    },
+    {
+      "search": "Ninjas Are Butterflies",
+      "spotify": "0obq69pEi052aIDkIwL3Eu"
+    },
+    {
+      "search": "Accounting Firm Coach: Office Hours",
+      "spotify": "6JUl1ClLf73DQ3zHz6lYhE"
+    },
+    {
+      "search": "Underwhelming Podcast",
+      "spotify": "0r9J30QG4RnMlEYwcxREDj"
+    },
+    {
+      "search": "Unsubscribe Podcast",
+      "spotify": "1OCvA7dcr0cz2GNLbtGAcS"
+    },
+    {
+      "search": "The FRDi Show",
+      "spotify": "3zYg18lxNoBCu1xynzSO7D"
+    }
+  ]
 }
