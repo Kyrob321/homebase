@@ -3,6 +3,14 @@ import { e, img, ago, icon, endCard } from '../ui.js';
 import { get, muted } from '../store.js';
 import { state } from '../data.js';
 import * as audio from '../player.js';
+import { laterBtn, all as laterAll } from '../later.js';
+
+// A saved video that has since left your lists still plays from its saved details.
+function renderVideoFromSave(x) {
+  return `<div class="watch"><div class="stage16"><div id="ytp" data-id="${e(x.id)}">${img(x.image, 'poster')}</div></div>
+    <div class="watch-info"><a class="back" href="#/later">${icon('back')} Saved</a><div class="title-row"><h1>${e(x.title)}</h1>${laterBtn('video', x.id)}</div>
+    <div class="muted small">${e(x.sub || '')}</div></div></div>`;
+}
 
 const SEEN = 'homebase.yt.seen';
 const seen = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN) || '[]')); } catch { return new Set(); } };
@@ -161,6 +169,8 @@ addEventListener('pagehide', savePlayer);
 export function renderVideo(id) {
   const all = [...videos().list, ...suggested().groups.flatMap((g) => g.list)];
   const v = all.find((x) => x.id === id) || (state.youtube?.channels || []).flatMap((c) => (c.videos || []).map((x) => ({ ...x, channel: c.name }))).find((x) => x.id === id);
+  const saved = !v && laterAll().find((x) => x.type === 'video' && x.id === id);
+  if (saved) return renderVideoFromSave(saved);
   if (!v) return `<a class="back" href="#/watch">${icon('back')} Watch</a><p class="muted">That video isn't in your list (it may be filtered out).</p>`;
   const i = all.findIndex((x) => x.id === id);
   const next = all.filter((x, k) => k !== i && x.channel === v.channel).slice(0, 4);
@@ -170,7 +180,7 @@ export function renderVideo(id) {
       <div class="stage16"><div id="ytp" data-id="${e(v.id)}">${img(v.thumb, 'poster')}</div></div>
       <div class="watch-info">
         <a class="back" href="#/watch">${icon('back')} Watch</a>
-        <h1>${e(v.title)}</h1>
+        <div class="title-row"><h1>${e(v.title)}</h1>${laterBtn('video', v.id)}</div>
         <div class="muted small">${e([v.channel, ago(v.date), v.views ? `${fmtViews(v.views)} views` : ''].filter(Boolean).join(' · '))}</div>
         ${savedPos(v.id) ? `<p class="muted small">Picking up where you stopped (${clockOf(savedPos(v.id).t)}).</p>` : ''}
         <details class="desc pip"><summary class="small">Keep watching in other apps</summary><p class="small">Tap the full-screen button in the player, then swipe up to go home. The video should keep playing in a small window you can move around. iPhone decides whether to allow it, so it may not work on every iOS version.</p></details>

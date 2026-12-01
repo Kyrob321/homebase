@@ -4,6 +4,8 @@ import { e, icon, ago, img, endCard } from '../ui.js';
 import { get, muted } from '../store.js';
 import { teams, state, lastSync } from '../data.js';
 import { gameLine } from './sports.js';
+import { gameDayCard } from './gameday.js';
+import { laterBtn } from '../later.js';
 import { stories } from './bee.js';
 import { allEpisodes, episodeRow } from './listen.js';
 import { savedEpisodes as spotifySaved } from '../spotify.js';
@@ -96,24 +98,24 @@ function mix(groups) {
   return out;
 }
 
-function meta(type, who, date) {
+function meta(type, who, date, save = '') {
   const t = TYPE[type];
-  return `<div class="fmeta"><span class="ftag t-${type}">${icon(t.icon)}${e(t.label)}</span>${who ? `<b>${e(who)}</b>` : ''}<span class="muted">${e(ago(date))}</span></div>`;
+  return `<div class="fmeta"><span class="ftag t-${type}">${icon(t.icon)}${e(t.label)}</span>${who ? `<b>${e(who)}</b>` : ''}<span class="muted">${e(ago(date))}</span>${save}</div>`;
 }
 
 function render(it, have) {
   switch (it.type) {
     case 'x':
-      return `<div class="card fitem">${meta('x', '', it.p.date)}${postBody(it.p)}</div>`;
+      return `<div class="card fitem">${meta('x', '', it.p.date, laterBtn('x', it.p.id))}${postBody(it.p)}</div>`;
     case 'video':
-      return `<a class="card fitem" href="#/watch/${e(it.v.id)}">${meta('video', it.v.channel, it.v.date)}
+      return `<a class="card fitem" href="#/watch/${e(it.v.id)}">${meta('video', it.v.channel, it.v.date, laterBtn('video', it.v.id))}
         <div class="vthumb big round">${img(it.v.thumb, '', it.v.title)}<span class="playglyph">${icon('play')}</span>${progressBar(it.v.id)}</div>
         <div class="title">${e(it.v.title)}</div></a>`;
     case 'bee':
-      return `<a class="card fitem" href="#/bee/${it.i}">${meta('bee', it.s.tags[0], it.s.date)}
+      return `<a class="card fitem" href="#/bee/${it.i}">${meta('bee', it.s.tags[0], it.s.date, laterBtn('bee', it.s.id))}
         <div class="frow"><div class="grow"><div class="title">${e(it.s.title)}</div>${it.s.summary ? `<div class="muted small clamp2">${e(it.s.summary)}</div>` : ''}</div>${img(it.s.image, 'thumb')}</div></a>`;
     case 'news':
-      return `<a class="card fitem" href="${e(it.n.url)}" target="_blank" rel="noopener">${meta('news', it.who, it.n.date)}
+      return `<a class="card fitem" href="${e(it.n.url)}" target="_blank" rel="noopener">${meta('news', it.who, it.n.date, laterBtn('news', it.n.url || it.n.id))}
         <div class="frow"><div class="grow"><div class="title">${e(it.n.title)}</div>${it.n.desc ? `<div class="muted small clamp2">${e(it.n.desc)}</div>` : ''}</div>${img(it.n.image, 'thumb')}</div></a>`;
     case 'spotify':
       return `<a class="card fitem" href="${e(it.sp.url)}" target="_blank" rel="noopener">${meta('podcast', it.sp.show, it.sp.date)}
@@ -134,6 +136,7 @@ export async function renderHome() {
       <h1>${greeting()}</h1>
     </div>
     <div class="quick"><a class="chip bereal" href="${MEALS_URL}" target="_blank" rel="noopener">${icon('food')} Food log</a><button class="chip bereal" data-bereal>${icon('camera')} Open BeReal</button></div>
+    ${gameDayCard()}
     ${get().feed.games ? gamesStrip() : ''}
     ${list.length ? list.map((it) => render(it, have)).join('')
       : `<div class="card empty">${icon('sparkle')}<p>${synced ? 'Nothing new right now.' : 'Nothing saved yet.'}</p><p class="muted small">${synced ? 'Check the other pages, or loosen your filters in Tune.' : 'Open Homebase with signal once and it saves everything for offline.'}</p></div>`}

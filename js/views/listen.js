@@ -3,6 +3,7 @@ import { get, muted } from '../store.js';
 import { state } from '../data.js';
 import * as player from '../player.js';
 import * as spotify from '../spotify.js';
+import { laterBtn } from '../later.js';
 
 const spotifyShow = (s) => (s.spotify ? `https://open.spotify.com/show/${encodeURIComponent(s.spotify)}` : '');
 const spotifySearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)}`;
@@ -36,6 +37,7 @@ export function episodeRow(ep, have) {
           : ep.downloadable === false
             ? `<a class="sp-dl" href="${e(ep.spotifyUrl)}" target="_blank" rel="noopener" aria-label="Download in Spotify">${icon('download')}<span>Spotify</span></a>`
             : `<button class="iconbtn" data-dl="${e(ep.id)}" aria-label="Download">${icon('download')}</button>`}
+      ${ep.audio ? laterBtn('podcast', ep.id) : ''}
       ${ep.spotifyUrl && ep.downloadable !== false ? `<a class="iconbtn" href="${e(ep.spotifyUrl)}" target="_blank" rel="noopener" aria-label="Open in Spotify">${icon('out')}</a>` : ''}
     </div>
   </div>`;

@@ -1,6 +1,7 @@
 import { e, img, ago, sanitize, icon, endCard } from '../ui.js';
 import { get, set, muted } from '../store.js';
 import { feed } from '../data.js';
+import { laterBtn } from '../later.js';
 
 export function stories() {
   const f = feed('bee');
@@ -61,7 +62,7 @@ export function renderStory(i) {
       ${s.html ? '' : img(s.image, 'hero')}
       <div class="body">${body}</div>
       ${s.html ? '' : '<p class="muted small">The feed only includes a summary for this story.</p>'}
-      <a class="btn" href="${e(s.url)}" target="_blank" rel="noopener">${icon('out')} Open on babylonbee.com</a>
+      <div class="btnrow"><a class="btn" href="${e(s.url)}" target="_blank" rel="noopener">${icon('out')} Open on babylonbee.com</a><span class="save-wrap">${laterBtn('bee', s.id)} Save</span></div>
       <button class="btn ghost" data-hidetag="${e(s.tags[0] || '')}" ${s.tags[0] ? '' : 'hidden'}>Show less “${e(s.tags[0] || '')}”</button>
     </article>`;
 }

@@ -259,6 +259,37 @@ details { margin-top: 8px; }
 .watch-info h1 { font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; margin: 10px 0 6px; }
 .desc p { white-space: pre-wrap; color: var(--muted); }
 
+/* save for later */
+.save-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--muted); flex: none; margin-left: 2px; }
+.save-btn .ic { width: 19px; height: 19px; }
+.save-btn.on { color: var(--accent); }
+.fmeta .save-btn { margin: -6px -6px -6px 2px; }
+.title-row { display: flex; align-items: flex-start; gap: 6px; }
+.title-row h1 { flex: 1; }
+.title-row .save-btn { margin-top: 10px; }
+.save-wrap { display: inline-flex; align-items: center; gap: 2px; margin: 6px 0 0 4px; color: var(--muted); font-size: 15px; }
+.later-row { padding-right: 8px; }
+.row-btn { display: flex; align-items: center; gap: 12px; text-align: left; color: inherit; }
+.thumb.wide { width: 96px; height: 54px; }
+
+/* game day */
+html.gameday .mark { background: var(--gameday); }
+html.gameday #top { box-shadow: inset 0 -3px 0 var(--gameday); }
+.gd { padding: 16px; margin-bottom: 14px; color: #fff; border: 0; background: linear-gradient(140deg, var(--team) 0%, color-mix(in srgb, var(--team) 55%, #000) 100%); position: relative; overflow: hidden; }
+.gd::after { content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: var(--team2); opacity: .25; }
+.gd > * { position: relative; z-index: 1; }
+.gd-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+.gd-tv { background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 6px; }
+.gd-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 10px; margin: 14px 0 10px; }
+.gd-team { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 15px; }
+.logo.lg { width: 56px; height: 56px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.gd-score { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.gd-score i { font-style: normal; opacity: .6; margin: 0 6px; font-weight: 400; }
+.gd-vs { font-size: 22px; font-weight: 800; opacity: .8; }
+.gd-status { text-align: center; font-size: 15px; font-weight: 600; }
+.gd-venue { text-align: center; font-size: 12px; opacity: .75; margin-top: 2px; }
+.gd .reveal { color: #fff; background: rgba(0,0,0,.3); margin: 0; }
+
 /* home feed */
 .quick { display: flex; gap: 8px; margin: 2px 2px 14px; }
 .chip.bereal { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }

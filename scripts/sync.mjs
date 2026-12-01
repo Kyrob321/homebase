@@ -6,6 +6,7 @@ import { fetchTeam, fetchLeagueNews } from '../js/sources/espn.js';
 import { parseFeed, isoDate, textOf, durationSecs } from '../js/sources/rss.js';
 import { syncYouTube } from './youtube.mjs';
 import { syncX } from './x.mjs';
+import { syncArchive } from './archive.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const OUT = new URL('data/', ROOT);
@@ -212,6 +213,8 @@ const results = await Promise.allSettled([
   syncX({ http, previous, root: ROOT }).then((d) => save('x.json', d), keepLast('x.json')),
 ]);
 await save('meta.json', { synced: new Date().toISOString() });
+
+try { await syncArchive({ root: ROOT, out: OUT, previous }); } catch (e) { console.error('archive failed:', e.message); }
 
 // Report how much of each source is recent enough for the Home feed (last 3 days).
 try {

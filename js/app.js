@@ -13,6 +13,9 @@ import { renderXFeed, mountXFeed } from './views/xfeed.js';
 import { renderTune, mountTune } from './views/tune.js';
 import { renderDev, mountDev } from './views/dev.js';
 import { MEALS_URL } from './views/home.js';
+import { renderLater, renderSavedStory } from './views/later.js';
+import * as later from './later.js';
+import * as player from './player.js';
 import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount } from './views/watch.js';
 
 let current = document.getElementById('view');
@@ -27,6 +30,7 @@ function renderMore() {
   const item = (href, ic, label, sub) => `<a class="row nav-row" href="${href}"><span class="nav-ic">${icon(ic)}</span><div class="grow"><div>${label}</div>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${icon('chevron')}</a>`;
   return `<h1 class="page-title">More</h1>
     <div class="card list">
+      ${item('#/later', 'bookmark', 'Saved for later', 'Articles, videos, news and episodes you saved')}
       ${item('#/x', 'bird', 'X', 'Posts from accounts you follow')}
       <a class="row nav-row" href="${MEALS_URL}" target="_blank" rel="noopener"><span class="nav-ic">${icon('food')}</span><div class="grow"><div>Food &amp; Macro Tracker</div><div class="muted tiny">Your live meal log in Claude</div></div>${icon('out')}</a>
       <button class="row nav-row" data-bereal><span class="nav-ic">${icon('camera')}</span><div class="grow"><div>BeReal</div><div class="muted tiny">Opens the BeReal app</div></div>${icon('out')}</button>
@@ -55,6 +59,8 @@ const ROUTES = [
   [/^bee\/(\d+)$/, 'bee', (m) => renderStory(m[1]), mountStory],
   [/^listen$/, 'listen', () => renderListen(), mountListen],
   [/^more$/, 'more', () => renderMore()],
+  [/^later$/, 'more', () => renderLater()],
+  [/^later\/bee\/(.+)$/, 'more', (m) => renderSavedStory(decodeURIComponent(m[1]))],
   [/^x$/, 'more', () => renderXFeed(), mountXFeed],
   [/^x\/archive$/, 'more', () => renderX(), mountX],
   [/^tune$/, 'more', () => renderTune(), mountTune],
@@ -122,6 +128,24 @@ document.addEventListener('click', (ev) => {
   location.href = 'bereal://';
 });
 
+// Bookmark buttons work everywhere; they only swap themselves so a playing video isn't reloaded.
+document.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('[data-later]');
+  if (b) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    await later.toggle(b.dataset.later, b.dataset.lid);
+    document.querySelectorAll(`[data-later="${b.dataset.later}"]`).forEach((x) => { if (x.dataset.lid === b.dataset.lid) x.outerHTML = later.laterBtn(x.dataset.later, x.dataset.lid); });
+    if (location.hash === '#/later') render();
+    return;
+  }
+  const p = ev.target.closest('[data-later-play]');
+  if (p) {
+    const x = later.all().find((i) => i.type === 'podcast' && i.id === p.dataset.laterPlay);
+    if (x?.data?.audio) player.play({ id: x.id, title: x.title, show: x.data.show || x.sub, image: x.image, audio: x.data.audio, secs: x.data.secs });
+  }
+}, true);
+
 // Spoiler-protected scores: reveal one at a time.
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-reveal]');
@@ -142,6 +166,11 @@ onData(() => {
 });
 onPlayer(() => { renderPlayer(document.getElementById('player')); const p = location.hash; if (p === '#/listen' || p === '' || p === '#/home') render(); });
 addEventListener('hashchange', render);
+// Keep the game-day countdown and live score fresh while Home is open.
+setInterval(() => {
+  const p = location.hash.replace(/^#\/?/, '');
+  if ((p === '' || p === 'home') && document.documentElement.classList.contains('gameday') && document.visibilityState === 'visible' && !document.activeElement?.matches('input, select, textarea')) render();
+}, 60e3);
 
 applyTheme();
 renderHeader();
