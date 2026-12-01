@@ -152,3 +152,6 @@ if ('serviceWorker' in navigator) {
 }
 navigator.storage?.persist?.().catch(() => {});
 window.addEventListener('error', (ev) => log(`error: ${ev.message}`));
+
+// No pinch-zoom (iPhone ignores the viewport setting for pinches).
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, (ev) => ev.preventDefault(), { passive: false });

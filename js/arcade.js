@@ -160,3 +160,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const status = document.getElementById('status');
 const net = () => { status.className = `status ${navigator.onLine ? '' : 'off'}`; status.textContent = navigator.onLine ? '' : 'Offline'; };
 addEventListener('online', net); addEventListener('offline', net); net();
+
+// No pinch-zoom (iPhone ignores the viewport setting for pinches).
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, (ev) => ev.preventDefault(), { passive: false });
