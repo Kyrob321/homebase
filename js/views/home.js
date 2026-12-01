@@ -43,24 +43,47 @@ function gamesStrip() {
       <div class="gc-top">${img(t.logo, 'logo sm', t.name)}<b>${e(t.short || t.name)}</b></div>${gameLine(g)}</a>`).join('')}</div>`;
 }
 
+const ms = (d) => Date.parse(d) || 0;
+
 function items() {
-  const f = get().feed;
-  const since = Date.now() - get().feedDays * 86400e3;
-  const out = [];
-  if (f.x) for (const p of xPosts()) out.push({ type: 'x', date: p.date, p });
-  if (f.videos) for (const v of videos().list) out.push({ type: 'video', date: v.date, v });
-  if (f.bee) stories().forEach((s, i) => out.push({ type: 'bee', date: s.date, s, i }));
+  const st = get();
+  const f = st.feed;
+  const since = Date.now() - st.feedDays * 86400e3;
+  const recent = (list) => list.filter((x) => ms(x.date) > since).sort((a, b) => ms(b.date) - ms(a.date));
+  const groups = [];
+  if (f.x) groups.push(recent(xPosts().map((p) => ({ type: 'x', date: p.date, p }))));
+  if (f.videos) groups.push(recent(videos().list.map((v) => ({ type: 'video', date: v.date, v }))));
+  if (f.bee) groups.push(recent(stories().map((s, i) => ({ type: 'bee', date: s.date, s, i }))));
+  // News is capped so it can't bury everything else: a few per team, a few league-wide.
   const seen = new Set();
-  const addNews = (n, who) => {
-    const k = n.url || n.title;
-    if (seen.has(k) || muted(n.title, n.desc)) return;
-    seen.add(k);
-    out.push({ type: 'news', date: n.date, n, who });
+  const news = [];
+  const addNews = (list, who, cap) => {
+    let n = 0;
+    for (const item of recent(list.map((x) => ({ ...x })))) {
+      const k = item.url || item.title;
+      if (n >= cap || seen.has(k) || muted(item.title, item.desc)) continue;
+      seen.add(k);
+      news.push({ type: 'news', date: item.date, n: item, who });
+      n++;
+    }
   };
-  if (f.teamNews) for (const t of teams()) for (const n of t.news || []) addNews(n, t.short || t.name);
-  if (f.nfl) for (const n of state.teams?.leagueNews?.nfl || []) addNews(n, 'NFL');
-  if (f.podcasts) for (const ep of allEpisodes()) out.push({ type: 'podcast', date: ep.date, ep });
-  return out.filter((x) => Date.parse(x.date) > since).sort((a, b) => b.date.localeCompare(a.date));
+  if (f.teamNews) for (const t of teams()) addNews(t.news || [], t.short || t.name, st.newsPerTeam);
+  if (f.nfl) addNews(state.teams?.leagueNews?.nfl || [], 'NFL', st.nflNews);
+  groups.push(recent(news));
+  if (f.podcasts) groups.push(recent(allEpisodes().map((ep) => ({ type: 'podcast', date: ep.date, ep }))));
+  return mix(groups.filter((g) => g.length));
+}
+
+// Newest first, but never more than 2 of the same kind in a row while other kinds are waiting.
+function mix(groups) {
+  const out = [];
+  while (groups.some((g) => g.length)) {
+    const open = groups.filter((g) => g.length).sort((a, b) => ms(b[0].date) - ms(a[0].date));
+    const streak = out.length >= 2 && out.at(-1).type === out.at(-2).type ? out.at(-1).type : null;
+    const pick = open.find((g) => g[0].type !== streak) || open[0];
+    out.push(pick.shift());
+  }
+  return out;
 }
 
 function meta(type, who, date) {

@@ -18,6 +18,8 @@ export const SOURCES = {
 export const DEFAULTS = {
   feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: false },
   feedDays: 3,
+  newsPerTeam: 3,
+  nflNews: 4,
   teams: { seahawks: true, ducks: true, blazers: true },
   teamNews: true,
   spoilers: false,

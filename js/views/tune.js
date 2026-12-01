@@ -24,6 +24,8 @@ export function renderTune() {
     <h2>Home feed</h2>
     <div class="card list">
       ${Object.entries(SOURCES).map(([k, label]) => toggle(`feed:${k}`, s.feed[k], e(label))).join('')}
+      <label class="row"><div class="grow">News per team</div><select data-n="newsPerTeam">${[0, 1, 2, 3, 5, 8].map((n) => `<option value="${n}" ${s.newsPerTeam === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="row"><div class="grow">NFL news</div><select data-n="nflNews">${[0, 2, 4, 6, 10].map((n) => `<option value="${n}" ${s.nflNews === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="row"><div class="grow">Show the last</div><select data-n="feedDays">${[1, 2, 3, 5, 7].map((n) => `<option value="${n}" ${s.feedDays === n ? 'selected' : ''}>${n === 1 ? '1 day' : `${n} days`}</option>`).join('')}</select></label>
     </div>
 
