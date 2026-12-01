@@ -49,9 +49,8 @@ async function nextFromLivestream(http, cfg, lastDate) {
   const m0 = new RegExp(`${cfg.campus}(?:(?!${cfg.campus})[\\s\\S]){0,600}?Live on`, 'i').exec(html);
   const at = m0 ? m0.index : html.search(new RegExp(cfg.campus, 'i'));
   const near = at >= 0 ? html.slice(Math.max(0, at - 2500), at + 2500) : '';
-  const link = (near.match(/href="(https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com|[\w.-]*boxcast\.[a-z]+)[^"]*)"/i) || [])[1] || '';
+  const link = (near.match(/href="(https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com|[\w.-]*boxcast\.[a-z]+|[\w-]+\.online\.church)[^"]*)"/i) || [])[1] || '';
   log(`live link for ${cfg.campus}: ${link || 'none found'}`);
-  log(`links near ${cfg.campus} (heading at ${at}, found ${!!m0}): ${[...near.matchAll(/href="([^"]+)"/g)].map((m) => `${m.index - 2500}:${m[1]}`).filter((x) => !x.includes('/assets/')).slice(0, 12).join(' ')} | iframes: ${[...html.matchAll(/(?:src|data-url|data-html)="([^"]*(?:youtube|vimeo|boxcast|live)[^"]*)"/gi)].map((m) => m[1].slice(0, 120)).slice(0, 6).join(' ')}`);
   const out = { liveUrl: link.replace(/&amp;/g, '&') };
   const ch = link.match(/youtube\.com\/(?:channel\/(UC[\w-]{22})|(@[\w.-]+))/);
   if (!ch) return out;
