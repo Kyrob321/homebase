@@ -114,6 +114,7 @@ a.row:active, a.card:active { background: var(--card2); }
 .btn.ghost { background: var(--card2); color: var(--text); }
 .btn.sm { padding: 7px 13px; font-size: 14px; margin: 0; }
 .btn.danger { color: var(--loss); }
+.danger-link { color: var(--loss); margin-right: 10px; }
 .btn:disabled { opacity: 0.4; }
 .btnrow { display: flex; flex-wrap: wrap; gap: 0; margin: 6px 0; }
 .input { width: 100%; background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 11px 13px; font: inherit; font-size: 16px; outline: none; margin: 6px 0; }

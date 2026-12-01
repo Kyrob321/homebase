@@ -19,7 +19,7 @@ async function api(http, path) {
   return j;
 }
 
-async function resolveHandle(http, handle) {
+export async function resolveHandle(http, handle) {
   const h = handle.startsWith('@') ? handle : `@${handle}`;
   if (!/^@[\w.-]+$/.test(h)) throw new Error(`"${handle}" doesn't look like a YouTube handle`);
   // With the free API key: an exact lookup that costs 1 unit.

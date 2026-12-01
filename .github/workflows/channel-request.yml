@@ -1,0 +1,50 @@
+name: Channel request
+
+# Runs when Homebase's "Add a channel" / "Remove" opens an issue. Only the repo owner's requests count.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: channel-request
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply the request
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: node --max-http-header-size=65536 scripts/channel-request.mjs
+
+      - name: Save the change
+        run: |
+          if git diff --quiet config/youtube.json; then echo "No change"; exit 0; fi
+          git config user.name "homebase-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/youtube.json
+          git commit -m "Update YouTube channels (request #${{ github.event.issue.number }})"
+          git push
+
+      - name: Reply, close, and republish
+        if: hashFiles('channel-result.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file channel-result.md
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
+          gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
