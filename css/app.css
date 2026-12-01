@@ -373,3 +373,76 @@ button.nav-row { width: 100%; text-align: left; }
   opacity: 0; pointer-events: none; transition: 0.25s;
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Bible */
+.bib-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bib-head .btn { margin: 0; }
+.jump { position: relative; margin: 4px 0 10px; }
+.jump .input { padding-left: 40px; margin: 0; font-size: 17px; }
+.jump-ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); display: flex; }
+.jump-ic .ic { width: 20px; height: 20px; }
+.bk-h { margin: 22px 4px 10px; }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.bk, .ch { background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-height: 46px; font-size: 15px; font-weight: 600; color: var(--text); display: grid; place-items: center; }
+.bk:active, .ch:active { background: var(--card2); }
+.chgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.ch.on { background: var(--accent); color: #fff; border-color: transparent; }
+.dl-card .btn { margin-top: 4px; }
+.bar { height: 6px; border-radius: 99px; background: var(--card2); overflow: hidden; margin-top: 10px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.lockbar { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 10px 4px 0; }
+.lockbar .ic { width: 16px; height: 16px; }
+.lockbar span { flex: 1; }
+.rd-top { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+.rd-top .back { padding: 0; }
+.rd-title { flex: 1; text-align: center; font-size: 19px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px; color: var(--text); min-height: 44px; }
+.rd-title .ic { width: 16px; height: 16px; color: var(--muted); }
+.outline { font-size: 13px; color: var(--muted); margin: 2px 4px 8px; text-align: center; }
+.reader { font: var(--bsize, 20px)/1.6 ui-serif, 'New York', Georgia, serif; padding: 6px 4px 10px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.vs { margin: 0 0 0.55em; border-radius: 8px; transition: background .6s; }
+.vs.hl { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.vs.noted .vn::after { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 3px; vertical-align: super; }
+.vn { font: 700 0.6em var(--font); color: var(--muted); vertical-align: super; padding: 4px 4px 4px 0; min-width: 22px; text-align: left; }
+.w { border-radius: 4px; }
+.w:active { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.rd-nav { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.rd-nav .btn { margin: 0; padding: 10px 14px; }
+.rd-help { margin: 14px 10px 20px; }
+.sheet-bg { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0); display: flex; align-items: flex-end; transition: background .2s; }
+.sheet-bg.in { background: rgba(0,0,0,.45); }
+.sheet { position: relative; width: 100%; max-height: 82vh; overflow: auto; background: var(--card); border-radius: 22px 22px 0 0; padding: 10px var(--pad) calc(20px + var(--safe-b)); transform: translateY(100%); transition: transform .22s ease-out; overscroll-behavior: contain; }
+.sheet-bg.in .sheet { transform: none; }
+.sheet-grab { width: 40px; height: 5px; border-radius: 99px; background: var(--card2); margin: 0 auto 8px; }
+.sheet-x { position: absolute; top: 8px; right: 8px; }
+.sheet-t { margin: 4px 44px 12px 0; font-size: 20px; letter-spacing: -0.015em; }
+.vtabs { margin-bottom: 12px; }
+.vtabs button { flex: 1; padding: 8px 4px; }
+.note-ta { min-height: 120px; resize: vertical; font-size: 16px; line-height: 1.5; margin-top: 8px; }
+.cmp { margin-bottom: 12px; }
+.cmp b { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.cmp p { margin: 2px 0 0; font: 17px/1.5 ui-serif, Georgia, serif; }
+.xr { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+.card .xr { padding: 12px var(--pad); border-bottom: 0; }
+.xr b { font-size: 14px; color: var(--accent); }
+.xr span { font-size: 15px; line-height: 1.4; }
+.xr mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 3px; }
+.mhc p { font-size: 16px; line-height: 1.55; margin: 6px 0 12px; }
+.mhc b { display: block; margin-top: 8px; }
+.mhc-out { margin: 0 0 8px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.lexe { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.lexe .lemma { font-size: 34px; line-height: 1.2; font-family: 'SBL Greek', 'Times New Roman', serif; }
+.lexe .xlit { font-size: 16px; font-style: italic; margin-bottom: 6px; }
+.lexe p { margin: 6px 0; font-size: 16px; line-height: 1.45; }
+.dnote { display: block; }
+.dnote summary { cursor: pointer; }
+.dnote p { white-space: pre-wrap; margin: 8px 0 0; }
+.sunday-card { border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Church mode: black, warm, quiet. Only the Bible and notes. */
+html.church { --bg: #000; --card: #0e0d0b; --card2: #1a1814; --text: #e9e1cf; --muted: #8a8170; --line: rgba(233,225,207,.09); --accent: #c9a96e !important; --shadow: none; color-scheme: dark; }
+html.church #tabs, html.church #top .iconbtn, html.church #status, html.church #player { display: none !important; }
+html.church #scroller { padding-bottom: calc(30px + var(--safe-b)); }
+html.church .reader { color: #e3d9c3; }
+html.church .rd-help, html.church .outline { opacity: .7; }
+html.church .w:active { background: rgba(201,169,110,.25); }
+html.locked #tabs { display: none !important; }

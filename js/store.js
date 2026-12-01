@@ -33,6 +33,8 @@ export const DEFAULTS = {
   theme: { mode: 'auto', accent: '#4f7cff', font: 'system', radius: 18, teamTint: true },
   dev: { unlocked: false, liveEspn: true, dataUrl: 'data/', debug: false },
   spotify: { clientId: '' },
+  // Bible: church mode on by hand, and the Sunday lock (day 0 = Sunday) that turns it on for the service.
+  bible: { church: false, lock: true, day: 0, start: '09:50', end: '11:45', size: 20 },
 };
 
 function merge(base, over) {

@@ -19,6 +19,8 @@ import * as later from './later.js';
 import * as player from './player.js';
 import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount, startAt } from './views/watch.js';
 import { renderFind, mountFind } from './views/scene.js';
+import { renderBible, mountBible, renderChapter, mountChapter, renderSearch, mountSearch, renderNotes, mountNotes } from './views/bible.js';
+import { applyChurch, lockActive, lastRead } from './bible.js';
 
 let current = document.getElementById('view');
 
@@ -32,6 +34,7 @@ function renderMore() {
   const item = (href, ic, label, sub) => `<a class="row nav-row" href="${href}"><span class="nav-ic">${icon(ic)}</span><div class="grow"><div>${label}</div>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${icon('chevron')}</a>`;
   return `<h1 class="page-title">More</h1>
     <div class="card list">
+      ${item('#/bible', 'paper', 'Bible', 'KJV with Greek and Hebrew, notes, church mode')}
       ${item('#/private', 'lock', 'Private lane', 'Macro ring and other private cards, locked to this phone')}
       ${item('#/later', 'bookmark', 'Saved for later', 'Articles, videos, news and episodes you saved')}
       ${item('#/x', 'bird', 'X', 'Posts from accounts you follow')}
@@ -63,6 +66,10 @@ const ROUTES = [
   [/^bee\/(\d+)$/, 'bee', (m) => renderStory(m[1]), mountStory],
   [/^listen$/, 'listen', () => renderListen(), mountListen],
   [/^more$/, 'more', () => renderMore()],
+  [/^bible$/, 'more', () => renderBible(), mountBible],
+  [/^bible\/search(?:\/(.*))?$/, 'more', (m) => renderSearch(m[1] != null ? decodeURIComponent(m[1]) : undefined), mountSearch],
+  [/^bible\/notes$/, 'more', () => renderNotes(), mountNotes],
+  [/^bible\/(\d+)\/(\d+)(?:\/(\d+))?$/, 'more', (m) => renderChapter(+m[1], +m[2], +m[3] || 0), mountChapter],
   [/^later$/, 'more', () => renderLater()],
   [/^private$/, 'more', () => renderPrivate(), mountPrivate],
   [/^later\/bee\/(.+)$/, 'more', (m) => renderSavedStory(decodeURIComponent(m[1]))],
@@ -78,6 +85,12 @@ async function render() {
   const path = location.hash.replace(/^#\/?/, '');
   const id = ++renderId;
   let match;
+  // Sunday lock: during the service only the Bible pages open.
+  if (lockActive() && !path.startsWith('bible')) {
+    const l = lastRead();
+    location.replace(l ? `#/bible/${l.b}/${l.c}` : '#/bible');
+    return;
+  }
   const route = ROUTES.find(([re]) => (match = path.match(re))) || ROUTES[0];
   if (!path.startsWith('watch/')) stopVideo();
   const html = await route[2](match || []);
@@ -91,6 +104,7 @@ async function render() {
   current.replaceWith(fresh);
   current = fresh;
   route[3]?.(fresh, render);
+  applyChurch();
   document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === route[1]));
   sc.scrollTop = path !== lastPath ? 0 : y;
   lastPath = path;
@@ -162,12 +176,15 @@ document.addEventListener('click', (ev) => {
 }, true);
 
 // ---- wiring
-onChange(() => { applyTheme(); });
+onChange(() => { applyTheme(); applyChurch(); });
+// The Sunday lock starts and ends on its own: check each minute.
+let wasLocked = lockActive();
+setInterval(() => { const now = lockActive(); if (now !== wasLocked) { wasLocked = now; applyChurch(); render(); } }, 30e3);
 onData(() => {
   renderHeader();
   navigator.setAppBadge?.(unseenCount()).catch?.(() => {});
   // Don't rebuild the page under a playing video or while you're typing.
-  if (!location.hash.startsWith('#/watch/') && !document.activeElement?.matches('input, select, textarea')) render();
+  if (!location.hash.startsWith('#/watch/') && !location.hash.startsWith('#/bible') && !document.activeElement?.matches('input, select, textarea')) render();
 });
 onPlayer(() => { renderPlayer(document.getElementById('player')); const p = location.hash; if (p === '#/listen' || p === '' || p === '#/home') render(); });
 addEventListener('hashchange', render);

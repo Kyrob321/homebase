@@ -1,6 +1,9 @@
 // Arcade: lists the games, saves them for offline, and plays them full screen.
 import { applyTheme } from './theme.js';
 import { e, toast } from './ui.js';
+import { lockActive } from './bible.js';
+// Sunday lock: no games during the service.
+if (lockActive()) location.replace('./#/bible');
 
 applyTheme();
 const CACHE = 'games-v1';

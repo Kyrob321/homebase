@@ -11,7 +11,7 @@ const APP = [
   'js/app.js', 'js/arcade.js', 'js/theme.js', 'js/store.js', 'js/data.js', 'js/ui.js', 'js/player.js', 'js/spotify.js',
   'js/sources/espn.js', 'js/sources/rss.js', 'js/sources/youtube.js', 'js/views/watch.js',
   'js/views/home.js', 'js/views/sports.js', 'js/views/bee.js', 'js/views/listen.js',
-  'js/views/x.js', 'js/views/xfeed.js', 'js/views/later.js', 'js/views/gameday.js', 'js/later.js', 'js/private.js', 'js/views/private.js', 'js/views/scene.js', 'js/views/tune.js', 'js/views/dev.js',
+  'js/views/x.js', 'js/views/xfeed.js', 'js/views/later.js', 'js/views/gameday.js', 'js/later.js', 'js/private.js', 'js/views/private.js', 'js/views/scene.js', 'js/views/tune.js', 'js/views/dev.js', 'js/bible.js', 'js/views/bible.js',
   'config/push.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'games/games.json',
 ];
@@ -78,7 +78,9 @@ self.addEventListener('fetch', (ev) => {
   if (same) {
     const scope = new URL(self.registration.scope).pathname;
     const path = url.pathname.startsWith(scope) ? url.pathname.slice(scope.length) : url.pathname;
-    if (path.startsWith('data/')) {
+    if (path.startsWith('bible/') && path !== 'bible/manifest.json' && !url.searchParams.has('dl')) {
+      ev.respondWith(cacheFirst(req, 'bible-v1', url.origin + url.pathname));
+    } else if (path.startsWith('data/')) {
       ev.respondWith(networkFirst(req, DATA, url.origin + url.pathname));
     } else if ((path.startsWith('games/') && path !== 'games/games.json') || path.startsWith('arcade/')) {
       ev.respondWith(cacheFirst(req, GAMES, url.origin + url.pathname + (/(\.html|\/)$/.test(url.pathname) ? '' : url.search)));
