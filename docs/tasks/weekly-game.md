@@ -16,12 +16,22 @@ Read `config/arcade.json`. If `"autoBuild"` is not `true`, stop right away and f
   The Office, Psych, cooking (Nick DiGiovanni), history (The Fat Electrician). Check `arcade/*/meta.json`
   and don't repeat a recent theme.
 
-## 2. Design rules
+## 2. Design rules (the most important part)
+- **Not for kids. Cool.** Aim for the feel of a sharp modern indie or arcade game: confident style, punchy
+  feedback, dry wit in the copy. No baby-ish cartoon cuteness, no "Great job!" tone, no bright primary
+  colors for their own sake. Think sports broadcast graphics, slick neon, gritty retro, or clean minimal.
+- **What the player does decides the outcome.** Skill (speed, accuracy, timing) and choices (which upgrade,
+  which risk) must clearly change results. Randomness adds variety (layouts, events, small swings) but never
+  decides a win or loss on its own. Reward good play visibly: combos, streaks, multipliers, faster = more.
+- **Meaningful choices.** At least one real decision each run or level: a risk/reward option, an upgrade path
+  that trades one strength for another, or a route to pick.
+- **Attractive goals to work toward**, always visible: a rank or career ladder with named tiers, milestone
+  unlocks (new modes, cosmetics, upgrades), achievements with clear targets, personal records, and a
+  "next goal" line on the title and between levels. Short-term (this level), mid-term (next rank) and
+  long-term (top rank, all achievements) goals at the same time.
 - Original game: never copy an existing game's name, characters, art, music or levels. Genre and mechanics only.
-- Learnable in five seconds, one thumb, portrait iPhone. In the vein of quick "find it" or "clean it" games.
-- Upgrades bought with an in-game currency (at least 4, each with a visible level), and endless levels that
-  ramp up slowly, with a twist every 5th level.
-- Clean content: nothing immodest, crude, or violent beyond cartoon sports contact.
+- Learnable in five seconds, one thumb, portrait iPhone. Endless levels that ramp up, with a twist every 5th.
+- Clean content: nothing immodest or crude; violence no further than sports contact.
 
 ## 3. Required in every game (the quality checklist)
 - **Tutorial**: an interactive first-run walkthrough with `Kit.tutorial` (spotlight + pointing hand, 3 steps or
@@ -32,13 +42,16 @@ Read `config/arcade.json`. If `"autoBuild"` is not `true`, stop right away and f
   Sound, Quit), between-levels result + upgrade shop.
 - **Feel**: sound effects for tap, success, miss, tick/warning, upgrade and fail; particles on success; screen
   shake and a floating "-X" on mistakes; a tween or pop when things happen. Respect prefers-reduced-motion.
-- **Art**: real art, one consistent style. Use free assets only (next section). Text in a matching font.
+- **Art**: polished and consistent, never placeholder-looking. Free assets, art drawn in code, Blender
+  renders, or a mix: decide per game what gives the coolest result (see section 4).
 - **Saving**: progress, currency, upgrades and best level persist (`Kit.store`), and "Continue · Level N".
 - **Phone details**: safe-area padding, no zoom, 44px+ touch targets, keep the bottom-left 60x60 corner clear
   (the Arcade's close button sits there), smooth at 60fps.
 
-## 4. Assets (free and properly licensed only)
-- Use **Kenney** (kenney.nl, CC0) first: `scripts/assets/kenney.sh <pack-slug> <tmp-dir>` downloads a pack the
+## 4. Assets (optional; decide per game)
+Outside assets are a tool, not a requirement. Code-drawn art (canvas/SVG/CSS, shaders) is often the cooler
+choice; use online assets only when they make the game better, and only free, properly licensed ones.
+- **Kenney** (kenney.nl, CC0): `scripts/assets/kenney.sh <pack-slug> <tmp-dir>` downloads a pack the
   way the site's Download button does. Good packs: sports-pack, ui-pack, particle-pack, interface-sounds,
   impact-sounds, digital-audio, kenney-fonts, plus the 3D packs for Blender renders.
 - Also fine: Quaternius (quaternius.com, CC0) and OpenGameArt items marked **CC0**. Nothing with an unclear or
@@ -48,7 +61,7 @@ Read `config/arcade.json`. If `"autoBuild"` is not `true`, stop right away and f
 - Copy only the files the game uses into `arcade/<slug>/assets/` (the game must work offline). Convert .ogg
   sound to AAC .m4a for iPhone: `ffmpeg -i in.ogg -ac 1 -ar 22050 -c:a aac -b:a 48k out.m4a`.
 - Keep the whole game folder under 3 MB.
-- Write `arcade/<slug>/CREDITS.md` listing every pack/source and its license.
+- Write `arcade/<slug>/CREDITS.md` listing every pack/source and its license (or "all art made in code").
 
 ## 5. Build it
 - Folder `arcade/<slug>/`: `index.html`, `kit.js` (copy of `arcade/_kit/kit.js`), `assets/`, `icon.png`
@@ -60,7 +73,8 @@ Read `config/arcade.json`. If `"autoBuild"` is not `true`, stop right away and f
 ## 6. Test like a player (required before shipping)
 In the pre-installed Chromium with Playwright at iPhone 13 size (add a `#test` hook like Fumble Finder's):
 first-run tutorial shows every step and the clock waits; winning and losing both work; the shop tip shows;
-buying an upgrade works and persists after reload; the twist level and its tip show; pause and How to play
+buying an upgrade works and persists after reload; the risk/reward choice changes the payout; skill visibly
+changes results (e.g. a clean streak raises the multiplier); rank progress and achievements update and persist; the twist level and its tip show; pause and How to play
 work; no console errors. Look at screenshots of the title, tutorial, play, success and shop screens and fix
 anything that looks off (overlaps, unreadable text, hidden targets).
 

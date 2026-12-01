@@ -27,7 +27,7 @@
   h1 { font-size: 54px; line-height: .9; margin: 6px 0 4px; color: var(--gold); text-shadow: 4px 4px 0 #0008; letter-spacing: 1px; }
   h2 { font-size: 40px; margin: 0 0 4px; }
   p { margin: 6px 0; font-size: 21px; opacity: .92; }
-  .hero { width: 70%; max-width: 240px; filter: drop-shadow(0 12px 14px #0008); animation: bob 2.4s ease-in-out infinite; }
+  .hero { width: 58%; max-width: 200px; filter: drop-shadow(0 12px 14px #0008); animation: bob 2.4s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-8px) rotate(-4deg); } }
   button { font: 26px KPixel, system-ui, sans-serif; border: 0; cursor: pointer; }
   .go { display: block; width: 100%; background: #fff; color: var(--panel); border-radius: 14px; padding: 10px; margin-top: 10px; min-height: 54px; box-shadow: 0 5px 0 #9bb9a3; }
@@ -41,22 +41,37 @@
   .buy { background: var(--gold); color: #222; border-radius: 10px; min-width: 84px; min-height: 44px; font-size: 22px; box-shadow: 0 4px 0 #b38f15; }
   .buy:disabled { opacity: .35; box-shadow: none; }
   .best { opacity: .7; font-size: 19px; }
+  .lvlwrap { justify-self: start; display: flex; flex-direction: column; line-height: 1; }
+  #mult { color: #7fe39a; font-size: 22px; }
+  .career { background: #00000040; border-radius: 14px; padding: 10px 12px; margin: 10px 0 4px; text-align: left; }
+  .career .rk { display: flex; justify-content: space-between; font-size: 24px; }
+  .career .rk b { color: var(--gold); font-weight: normal; }
+  .bar { height: 10px; background: #ffffff22; border-radius: 6px; overflow: hidden; margin: 6px 0; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd23f, #ff9a3c); }
+  .career .goal { font-size: 19px; opacity: .85; }
+  .career .ach { font-size: 18px; margin-top: 6px; color: #7fe39a; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice .go { margin-top: 10px; font-size: 22px; line-height: 1; }
+  .choice .drill { background: #ff5a4f; color: #fff; box-shadow: 0 5px 0 #a8322b; }
+  .choice small { display: block; font-size: 15px; opacity: .85; margin-top: 4px; }
   @media (prefers-reduced-motion: reduce) { .hero, #clock.low { animation: none; } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud" hidden><span id="lvl">Level 1</span><span id="clock">20</span><span class="right"><span class="coins" id="coins">0 ¢</span><button class="round" id="pauseBtn" aria-label="Pause">II</button></span></div>
+<div id="hud" hidden><span class="lvlwrap"><span id="lvl">Level 1</span><span id="mult"></span></span><span id="clock">20</span><span class="right"><span class="coins" id="coins">0 ¢</span><button class="round" id="pauseBtn" aria-label="Pause">II</button></span></div>
 <button id="xray" hidden>X-RAY ×<span id="xn">0</span></button>
 
 <div class="panel" id="title"><div class="card">
   <img class="hero" src="assets/football-hero.png" alt="">
   <h1>FUMBLE<br>FINDER</h1>
-  <p>Somebody fumbled in the equipment room. Find the football before the play clock hits zero.</p>
+  <p>Loose ball in the equipment room. Find it before the play clock hits zero. Climb from walk-on to the Hall of Fame.</p>
+  <div class="career" id="careerT"></div>
   <button class="go" id="play">Play</button>
   <button class="ghost" id="howBtn">How to play</button>
   <button class="ghost" id="soundBtn">Sound: on</button>
   <p class="best" id="bestLine"></p>
+  <button class="ghost" id="nightBtn" hidden>Field: day</button>
 </div></div>
 
 <div class="panel" id="pause" hidden><div class="card">
@@ -68,10 +83,11 @@
 </div></div>
 
 <div class="panel" id="between" hidden><div class="card">
-  <h2 id="btitle">Recovered!</h2>
+  <h2 id="btitle">Ball secured</h2>
   <p id="bsub"></p>
+  <div class="career" id="careerB"></div>
   <div class="shop" id="shop"></div>
-  <button class="go" id="next">Next level</button>
+  <div class="choice"><button class="go" id="next">Standard drive</button><button class="go drill" id="drill">Two-minute drill<small>55% clock · 2× coins & career points</small></button></div>
 </div></div>
 
 <script src="kit.js"></script>
@@ -80,7 +96,24 @@
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
-const S = Kit.store('fumble-finder-v2', { level: 1, coins: 0, best: 1, up: {}, xray: 0 });
+const S = Kit.store('fumble-finder-v2', { level: 1, coins: 0, best: 1, up: {}, xray: 0, points: 0, recoveries: 0, streak: 0, bestStreak: 0, drills: 0, ach: {}, night: false, nightOn: false });
+// Career ladder: points come from recoveries (2 in a Two-minute drill). The next rank is always on screen.
+const RANKS = [['Walk-on', 0], ['Practice squad', 5], ['Backup', 15], ['Starter', 35], ['Captain', 70], ['Pro Bowl', 120], ['All-Pro', 200], ['Hall of Fame', 350]];
+function rankOf(p) {
+  let i = 0; while (i + 1 < RANKS.length && p >= RANKS[i + 1][1]) i++;
+  const next = RANKS[i + 1];
+  return { i, name: RANKS[i][0], next: next?.[0], need: next ? next[1] - p : 0, pct: next ? (p - RANKS[i][1]) / (next[1] - RANKS[i][1]) : 1 };
+}
+const ACH = [
+  { id: 'clean5', name: 'Sure hands', goal: '5 clean recoveries in a row', test: () => save.streak >= 5, prog: () => `${Math.min(save.bestStreak, 5)}/5` },
+  { id: 'blink', name: 'Blink', goal: 'Recover the ball in under 2 seconds', test: () => lastFind < 2 },
+  { id: 'drill3', name: 'Two-minute warrior', goal: 'Win 3 Two-minute drills', test: () => save.drills >= 3, prog: () => `${Math.min(save.drills, 3)}/3` },
+  { id: 'decoy', name: 'Not fooled', goal: 'Clear a decoy level without a miss', test: () => (save.level - 1) % 5 === 0 && misses === 0 },
+  { id: 'deep', name: 'Deep run', goal: 'Reach level 25', test: () => save.level >= 25, prog: () => `${Math.min(save.best, 25)}/25` },
+  { id: 'bank', name: 'Cap space', goal: 'Hold 1,000 ¢ at once', test: () => save.coins >= 1000 },
+];
+let drill = false, misses = 0, lastFind = 99, newAch = [];
+const mult = () => 1 + 0.25 * Math.min(save.streak, 8);
 const save = S.data;
 Kit.sound.load({ found: 'assets/sfx/found.m4a', miss: 'assets/sfx/miss.m4a', click: 'assets/sfx/click.m4a', tick: 'assets/sfx/tick.m4a', upgrade: 'assets/sfx/upgrade.m4a', lose: 'assets/sfx/lose.m4a', coin: 'assets/sfx/coin.m4a', whistle: 'assets/sfx/whistle.m4a' });
 
@@ -127,9 +160,11 @@ function level(n, demo = false) {
   if (!demo) for (let i = 0; i < 2 + Math.floor(n / 4); i++) items.push({ n: sprite(), x: ball.x + (rnd() - 0.5) * 40, y: ball.y + (rnd() - 0.5) * 34, a: rnd() * 3, s: scale });
   decoys = [];
   if (!demo && n % 5 === 0) for (let i = 0; i < 3 + Math.floor(n / 10); i++) decoys.push({ x: pad + rnd() * (W - pad * 2), y: top + rnd() * (H - top - bottom), a: (rnd() - 0.5) * 2, s: scale * 1.05 });
-  total = time = 20 + lv('time') * 3 + (n % 5 === 0 ? 5 : 0);
+  total = time = Math.round((20 + lv('time') * 3 + (n % 5 === 0 ? 5 : 0)) * (drill && !demo ? 0.55 : 1));
+  misses = 0;
   found = 0; lastTick = 99;
-  $('lvl').textContent = `Lv ${n}${n % 5 === 0 ? ' · Decoys' : ''}`;
+  $('lvl').textContent = `Lv ${n}${n % 5 === 0 ? ' · Decoys' : ''}${drill && !demo ? ' · Drill' : ''}`;
+  $('mult').textContent = mult() > 1 ? `×${mult().toFixed(2).replace(/0$/, '')} streak` : '';
 }
 
 function sprite(img, o) {
@@ -139,11 +174,13 @@ function sprite(img, o) {
   ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
 }
 function field() {
-  ctx.fillStyle = '#1f7a3a'; ctx.fillRect(0, 0, W, H);
+  const night = save.nightOn;
+  ctx.fillStyle = night ? '#0f3d22' : '#1f7a3a'; ctx.fillRect(0, 0, W, H);
   const band = 64;
-  for (let y = 0, i = 0; y < H; y += band, i++) { if (i % 2) { ctx.fillStyle = '#1b6d34'; ctx.fillRect(0, y, W, band); } }
+  for (let y = 0, i = 0; y < H; y += band, i++) { if (i % 2) { ctx.fillStyle = night ? '#0c331c' : '#1b6d34'; ctx.fillRect(0, y, W, band); } }
   ctx.fillStyle = '#ffffff55';
   for (let y = 0; y < H; y += band * 2) ctx.fillRect(0, y, W, 4);
+  if (night) { const g = ctx.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H * 0.45, Math.max(W, H) * 0.75); g.addColorStop(0, 'rgba(255,250,220,.10)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   for (let y = band; y < H; y += band * 2) for (let x = W * 0.33; x < W; x += W * 0.34) ctx.fillRect(x, y - 6, 4, 12);
 }
 function draw(dt = 0) {
@@ -223,25 +260,48 @@ async function basicsTutorial(force) {
 function win() {
   state = 'won'; found = 0.001;
   Kit.sound.play('found'); Kit.fx.burst(ball.x, ball.y, { n: 26, img: IMG.star, size: 14 });
-  const coins = Math.round((10 + save.level * 2 + Math.ceil(time) * 2) * (1 + lv('magnet') * 0.25));
-  Kit.fx.text(ball.x, ball.y - 40, `+${coins} ¢`);
-  save.coins += coins; save.level += 1; save.best = Math.max(save.best, save.level); save.xray += lv('xray'); S.save();
+  lastFind = total - time;
+  save.streak = misses === 0 ? save.streak + 1 : 0;
+  save.bestStreak = Math.max(save.bestStreak, save.streak);
+  const coins = Math.round((10 + save.level * 2 + Math.ceil(time) * 2) * mult() * (drill ? 2 : 1) * (1 + lv('magnet') * 0.25));
+  Kit.fx.text(ball.x, ball.y - 40, `+${coins} ¢${mult() > 1 ? ` ×${mult().toFixed(2).replace(/0$/, '')}` : ''}`);
+  const before = rankOf(save.points).i;
+  save.coins += coins; save.points += drill ? 2 : 1; save.recoveries += 1; if (drill) save.drills += 1;
+  save.level += 1; save.best = Math.max(save.best, save.level); save.xray += lv('xray');
+  newAch = ACH.filter((a) => !save.ach[a.id] && a.test());
+  for (const a of newAch) save.ach[a.id] = Date.now();
+  const r = rankOf(save.points);
+  if (r.i > before) { newAch.unshift({ name: `Promoted: ${r.name}` }); if (r.i >= 4 && !save.night) { save.night = true; newAch.push({ name: 'Unlocked: Night game field' }); } }
+  S.save();
   setTimeout(() => between(true, coins), 900);
 }
 function lose() {
   state = 'lost';
   const coins = Math.round(save.level * 1.5);
-  save.coins += coins; S.save();
+  save.coins += coins; save.streak = 0; newAch = []; S.save();
   Kit.sound.play('lose'); Kit.fx.shake(10, 0.35);
   setTimeout(() => between(false, coins), 600);
 }
 async function between(won, coins) {
   updateXray();
-  $('btitle').textContent = won ? 'Recovered!' : 'Turnover';
-  $('bsub').textContent = won ? `+${coins} ¢ with ${Math.max(0, Math.ceil(time))}s left` : `The clock ran out. +${coins} ¢ for hustle. Try level ${save.level} again.`;
-  $('next').textContent = won ? `Level ${save.level}` : 'Try again';
+  $('btitle').textContent = won ? (lastFind < 2 ? 'Scoop and score' : 'Ball secured') : 'Turnover';
+  $('bsub').textContent = won ? `+${coins} ¢ · found in ${lastFind.toFixed(1)}s${misses ? ` · ${misses} miss${misses > 1 ? 'es' : ''}, streak reset` : save.streak > 1 ? ` · clean streak ${save.streak}` : ''}` : `Clock hit zero. +${coins} ¢ for hustle. Streak reset. Level ${save.level} again.`;
+  $('careerB').innerHTML = careerHtml(true);
   shop(); showOnly('between');
-  await Kit.tutorial([{ text: '<b>Upgrades!</b> Spend coins here before each level. Coins carry over, even if you lose.', at: '#shop' }], { key: 'ff.tut.shop' });
+  await Kit.tutorial([{ text: '<b>Upgrades.</b> Spend coins before each level. Coins carry over, even after a turnover.', at: '#shop' }], { key: 'ff.tut.shop' });
+  await Kit.tutorial([
+    { text: '<b>Your call.</b> A <b>Two-minute drill</b> gives you 55% of the clock for <b>double coins and career points</b>. A standard drive is the safe play.', at: '#drill' },
+    { text: 'Finish levels with <b>no misses</b> to build a clean streak. Each one adds <b>+0.25×</b> to your coins, up to 3×. One miss resets it.', at: '#careerB' },
+  ], { key: 'ff.tut.choice' });
+}
+function careerHtml(withNew) {
+  const r = rankOf(save.points);
+  const todo = ACH.filter((a) => !save.ach[a.id]);
+  const goal = r.next ? `Next: <b>${r.next}</b> in ${r.need} career point${r.need === 1 ? '' : 's'}` : 'Top of the ladder. Chase every record.';
+  return `<div class="rk"><span>${r.name}</span><b>${save.points} pts</b></div><div class="bar"><i style="width:${Math.round(r.pct * 100)}%"></i></div>
+    <div class="goal">${goal}${todo.length ? ` · Achievement: ${todo[0].name} (${todo[0].goal}${todo[0].prog ? `, ${todo[0].prog()}` : ''})` : ''}</div>
+    <div class="goal">${Object.keys(save.ach).length}/${ACH.length} achievements · best streak ${save.bestStreak}${save.streak > 1 ? ` · current ×${mult().toFixed(2).replace(/0$/, '')}` : ''}</div>
+    ${withNew && newAch.length ? `<div class="ach">${newAch.map((a) => `★ ${a.name}`).join('<br>')}</div>` : ''}`;
 }
 function shop() {
   $('coins').textContent = `${save.coins} ¢`;
@@ -257,7 +317,7 @@ cv.addEventListener('pointerdown', (ev) => {
   const hw = (f.width * b.s) / 2 + 8, hh = (f.height * b.s) / 2 + 8;
   const dx = x - b.x, dy = y - b.y, c = Math.cos(-b.a), s = Math.sin(-b.a);
   if (Math.abs(dx * c - dy * s) < hw && Math.abs(dx * s + dy * c) < hh) return win();
-  time -= 1; Kit.sound.play('miss', { vol: 0.7 }); Kit.fx.shake(6, 0.18); Kit.fx.text(x, y - 10, '-1s', '#ff5a4f');
+  time -= 1; misses++; if (mult() > 1) $('mult').textContent = 'streak lost'; Kit.sound.play('miss', { vol: 0.7 }); Kit.fx.shake(6, 0.18); Kit.fx.text(x, y - 10, '-1s', '#ff5a4f');
 });
 $('xray').onclick = () => { if (state !== 'play' || save.xray < 1) return; save.xray -= 1; S.save(); flashT = 1; Kit.sound.play('upgrade', { vol: 0.5, rate: 1.4 }); updateXray(); };
 document.addEventListener('click', async (ev) => {
@@ -272,20 +332,24 @@ document.addEventListener('click', async (ev) => {
 });
 const soundLabel = () => { for (const id of ['soundBtn', 'soundBtn2']) $(id).textContent = `Sound: ${Kit.sound.muted ? 'off' : 'on'}`; };
 for (const id of ['soundBtn', 'soundBtn2']) $(id).onclick = () => { Kit.sound.toggle(); soundLabel(); Kit.sound.play('click'); };
-$('play').onclick = () => { Kit.sound.play('click'); start(); };
-$('next').onclick = () => { Kit.sound.play('click'); start(); };
+$('play').onclick = () => { drill = false; Kit.sound.play('click'); start(); };
+$('next').onclick = () => { drill = false; Kit.sound.play('click'); start(); };
+$('drill').onclick = () => { drill = true; Kit.sound.play('whistle', { vol: 0.6, rate: 1.2 }); start(); };
 $('pauseBtn').onclick = () => { if (state !== 'play') return; state = 'paused'; $('xray').hidden = true; $('pause').hidden = false; Kit.sound.play('click'); };
 $('resume').onclick = () => { $('pause').hidden = true; state = 'play'; last = performance.now(); updateXray(); };
 $('quit').onclick = () => { state = 'title'; titleScreen(); };
 const how = async () => { await ready; $('title').hidden = $('pause').hidden = true; $('hud').hidden = false; const playing = state === 'paused' || state === 'play'; if (!playing) level(save.level, true); await basicsTutorial(true); if (playing) { state = 'play'; last = performance.now(); updateXray(); } else titleScreen(); };
 $('howBtn').onclick = how; $('howBtn2').onclick = how;
+$('nightBtn').onclick = () => { save.nightOn = !save.nightOn; S.save(); titleScreen(); Kit.sound.play('click'); };
 function titleScreen() {
   showOnly('title'); updateXray(); soundLabel();
   $('play').textContent = save.level > 1 ? `Continue · Level ${save.level}` : 'Play';
   $('bestLine').textContent = save.best > 1 ? `Best level ${save.best} · ${save.coins} ¢ saved` : '';
+  $('careerT').innerHTML = careerHtml(false);
+  $('nightBtn').hidden = !save.night; $('nightBtn').textContent = `Field: ${save.nightOn ? 'night' : 'day'}`;
   $('coins').textContent = `${save.coins} ¢`;
 }
-if (location.hash === '#test') window.__ff = { ball: () => ball, state: () => state }; // automated play-testing only
+if (location.hash === '#test') window.__ff = { ball: () => ball, state: () => state, save: () => save }; // automated play-testing only
 resize(); ready.then(() => { level(save.level, true); }); titleScreen(); requestAnimationFrame(frame);
 }
 </script>
