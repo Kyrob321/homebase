@@ -1,15 +1,34 @@
 // YouTube part of the hourly sync: new videos from followed creators, a thumbnail check,
 // Shorts detection, and (optional) push alerts to your phone. No API keys, no AI service:
 // the thumbnail check is a small image model that runs right here on GitHub's computer.
+// With the optional free YOUTUBE_API_KEY it also looks channels up exactly and has a backup when a feed fails.
 import { readFile } from 'node:fs/promises';
 import { channelFeed, playlistFeed, parseYouTube } from '../js/sources/youtube.js';
 import { decode } from '../js/sources/rss.js';
 
 const log = (...a) => console.log(...a);
 
+const KEY = () => process.env.YOUTUBE_API_KEY;
+const API = 'https://www.googleapis.com/youtube/v3';
+const why = (e) => `${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ''}`;
+
+async function api(http, path) {
+  const r = await http(`${API}/${path}&key=${encodeURIComponent(KEY())}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || `API HTTP ${r.status}`);
+  return j;
+}
+
 async function resolveHandle(http, handle) {
   const h = handle.startsWith('@') ? handle : `@${handle}`;
   if (!/^@[\w.-]+$/.test(h)) throw new Error(`"${handle}" doesn't look like a YouTube handle`);
+  // With the free API key: an exact lookup that costs 1 unit.
+  if (KEY()) {
+    try {
+      const id = (await api(http, `channels?part=id&forHandle=${encodeURIComponent(h)}`)).items?.[0]?.id;
+      if (id) return id;
+    } catch (e) { log(`handle lookup via API failed for ${h}: ${why(e)}`); }
+  }
   const r = await http(`https://www.youtube.com/${h}`, { headers: { 'accept-language': 'en-US,en' } });
   if (!r.ok) throw new Error(`HTTP ${r.status} for ${h}`);
   const html = await r.text();
@@ -64,9 +83,16 @@ async function fetchChannel(http, ch, old, known, keep) {
   const key = ch.handle || ch.channel || ch.playlist;
   let channelId = ch.channel || old?.channelId;
   if (!channelId && ch.handle) channelId = await resolveHandle(http, ch.handle);
-  const r = await http(ch.playlist ? playlistFeed(ch.playlist) : channelFeed(channelId));
-  if (!r.ok) throw new Error(`feed HTTP ${r.status}`);
-  const feed = parseYouTube(await r.text());
+  let feed;
+  try {
+    const r = await http(ch.playlist ? playlistFeed(ch.playlist) : channelFeed(channelId));
+    if (!r.ok) throw new Error(`feed HTTP ${r.status}`);
+    feed = parseYouTube(await r.text());
+  } catch (e) {
+    if (!KEY()) throw e;
+    log(`youtube ${key}: free feed failed (${why(e)}), using the API`);
+    feed = await feedViaApi(http, ch.playlist || `UU${channelId.slice(2)}`, keep);
+  }
   const include = (ch.include || []).map((w) => w.toLowerCase());
   const videos = [];
   const added = [];
@@ -82,6 +108,21 @@ async function fetchChannel(http, ch, old, known, keep) {
   const name = ch.name || feed.title;
   log(`youtube ${key} (${feed.title}): ${videos.length} videos (${videos.filter((v) => v.flag > 0.35).length} flagged, ${videos.filter((v) => v.short).length} shorts)`);
   return { key, name, channelId: channelId || feed.channelId, videos, added, updated: new Date().toISOString() };
+}
+
+// Same shape as the free feed, from the uploads playlist (1 unit per call).
+async function feedViaApi(http, playlistId, max) {
+  const j = await api(http, `playlistItems?part=snippet&maxResults=${Math.min(max, 50)}&playlistId=${encodeURIComponent(playlistId)}`);
+  const items = j.items || [];
+  return {
+    title: items[0]?.snippet?.channelTitle || '',
+    channelId: items[0]?.snippet?.channelId || '',
+    entries: items.map(({ snippet: sn }) => ({
+      id: sn.resourceId?.videoId, title: sn.title || '', channelId: sn.channelId, author: sn.channelTitle || '',
+      date: sn.publishedAt || '', desc: (sn.description || '').slice(0, 600),
+      thumb: sn.thumbnails?.high?.url || `https://i.ytimg.com/vi/${sn.resourceId?.videoId}/hqdefault.jpg`, views: 0, short: false,
+    })).filter((v) => v.id && v.title !== 'Private video' && v.title !== 'Deleted video'),
+  };
 }
 
 export async function syncYouTube({ http, previous, root }) {
@@ -102,7 +143,7 @@ export async function syncYouTube({ http, previous, root }) {
       out.push(c);
       if (prevData) fresh.push(...added); // nothing is "new" on the very first run
     } catch (e) {
-      log(`youtube ${key} FAILED: ${e.message}`);
+      log(`youtube ${key} FAILED: ${why(e)}`);
       out.push(old ? { ...old, stale: true } : { key, name: ch.name || key, videos: [], stale: true });
     }
   }
@@ -129,7 +170,7 @@ async function suggestions(http, cfg, prevData, known) {
           suggestedChannels.push({ key: c.key, channelId: c.channelId, videos: c.videos });
           vids.push(...c.videos);
         } catch (e) {
-          log(`for you "${name}" ${key} FAILED: ${e.message}`);
+          log(`for you "${name}" ${key} FAILED: ${why(e)}`);
           if (old) { suggestedChannels.push(old); vids.push(...old.videos); }
         }
       }

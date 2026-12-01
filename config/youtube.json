@@ -15,18 +15,12 @@
       "name": "The Fat Electrician"
     }
   ],
-  "_topics": "Watch \u2192 For you: only these topics, each built from a few hand-picked channels. No API key needed. Same filters as everything else.",
+  "_topics": "Watch \u2192 For you: only these topics. A topic is either a few hand-picked 'channels' (free feeds) or a 'query' searched with YouTube SafeSearch on strict (uses the YOUTUBE_API_KEY secret, about 100 units per search, every few hours). Same filters as everything else.",
   "topics": [
     {
       "name": "More of The Office",
-      "count": 12,
-      "perChannel": 15,
-      "channels": [
-        {
-          "handle": "@OfficeLadiesPod",
-          "name": "Office Ladies"
-        }
-      ]
+      "query": "The Office US funny clips",
+      "count": 12
     },
     {
       "name": "More from Nick",
