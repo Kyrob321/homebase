@@ -1,0 +1,71 @@
+name: Sync and publish
+
+# Runs every hour (and on every change) on GitHub's computers, for free.
+# Fetches sports, articles and podcasts, copies in the latest games, and publishes the site.
+on:
+  push:
+    branches: [main, 'claude/**']
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Copy in the games
+        run: |
+          for pair in dingerverse:Kyrob321/dingerverse blitz:Kyrob321/blacktop-blitz; do
+            id=${pair%%:*}; repo=${pair#*:}
+            git clone --depth 1 "https://github.com/$repo" "games/$id"
+            echo "VERSION_${id^^}=$(git -C "games/$id" rev-parse --short HEAD)" >> "$GITHUB_ENV"
+            rm -rf "games/$id/.git"
+          done
+          node scripts/build-games.mjs
+
+      - name: Sync sports, articles and podcasts
+        env:
+          PAGES_URL: https://kyrob321.github.io/homebase/
+        run: node scripts/sync.mjs
+
+      - name: Stamp app version
+        run: sed -i "s/__BUILD__/$(cat index.html arcade.html css/*.css js/*.js js/*/*.js | sha1sum | cut -c1-10)/" sw.js
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: .
+
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: preview-data
+          path: |
+            data/
+            games/games.json
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,4 @@
+{
+  "_help": "Podcasts the sync job checks for new episodes. Give a 'search' name (looked up in Apple's podcast directory) or an exact 'rss' feed URL. 'spotify' is optional: the show id from its open.spotify.com/show/<id> link.",
+  "shows": []
+}

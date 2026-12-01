@@ -1,0 +1,152 @@
+// Runs on GitHub Actions on a schedule. Fetches sports, articles and podcasts,
+// and writes small JSON files to data/ that the phone downloads and keeps offline.
+// No AI, no API keys. If a source fails, the last good copy from the live site is kept.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fetchTeam } from '../js/sources/espn.js';
+import { parseFeed, isoDate, textOf, durationSecs } from '../js/sources/rss.js';
+
+const ROOT = new URL('..', import.meta.url);
+const OUT = new URL('data/', ROOT);
+const PREV = process.env.PAGES_URL ? process.env.PAGES_URL.replace(/\/?$/, '/') + 'data/' : '';
+const UA = 'Mozilla/5.0 (personal feed reader; +https://github.com)';
+const log = (...a) => console.log(...a);
+
+const readConfig = async (f) => JSON.parse(await readFile(new URL(`config/${f}`, ROOT), 'utf8'));
+
+async function http(url, opts = {}) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    return await fetch(url, { ...opts, signal: ctl.signal, headers: { 'user-agent': UA, ...(opts.headers || {}) } });
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function previous(file) {
+  if (!PREV) return null;
+  try {
+    const r = await http(PREV + file);
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function save(file, obj) {
+  await writeFile(new URL(file, OUT), JSON.stringify(obj));
+  log(`wrote data/${file}`);
+}
+
+async function syncTeams() {
+  const { teams } = await readConfig('teams.json');
+  const prev = (await previous('teams.json'))?.teams || [];
+  const out = [];
+  for (const t of teams) {
+    try {
+      const r = await fetchTeam(http, t);
+      if (!r.games.length && !r.record) throw new Error('empty response: ' + r.errors.join('; '));
+      out.push(r);
+      log(`team ${t.key}: ${r.record || '-'} · ${r.games.length} games · ${r.news.length} stories`);
+    } catch (e) {
+      log(`team ${t.key} FAILED: ${e.message}`);
+      const old = prev.find((p) => p.key === t.key);
+      out.push(old ? { ...old, stale: true } : { key: t.key, name: t.name, league: t.league, id: t.id, color: t.color, games: [], news: [], stale: true });
+    }
+  }
+  await save('teams.json', { updated: new Date().toISOString(), teams: out });
+}
+
+async function syncFeeds() {
+  const { feeds } = await readConfig('feeds.json');
+  const prev = (await previous('feeds.json'))?.feeds || [];
+  const out = [];
+  for (const f of feeds) {
+    const old = prev.find((p) => p.key === f.key);
+    try {
+      const r = await http(f.url, { headers: { accept: 'application/rss+xml, application/xml, text/xml' } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const { channel, items } = parseFeed(await r.text());
+      if (!items.length) throw new Error('feed had no items');
+      const fresh = items.map((i) => ({
+        id: i.guid || i.link,
+        title: i.title,
+        url: i.link,
+        date: isoDate(i.date),
+        author: i.author,
+        tags: i.categories.slice(0, 6),
+        image: i.image,
+        summary: textOf(i.desc).slice(0, 400),
+        html: i.html,
+      }));
+      // Keep older stories we already had so the offline archive grows a little.
+      const seen = new Set(fresh.map((s) => s.id));
+      const merged = [...fresh, ...(old?.items || []).filter((s) => !seen.has(s.id))]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, f.keep || 40);
+      out.push({ key: f.key, name: f.name || channel.title, site: channel.link, items: merged, updated: new Date().toISOString() });
+      log(`feed ${f.key}: ${fresh.length} items (${fresh.filter((s) => s.html).length} with full text)`);
+    } catch (e) {
+      log(`feed ${f.key} FAILED: ${e.message}`);
+      out.push(old ? { ...old, stale: true } : { key: f.key, name: f.name, items: [], stale: true });
+    }
+  }
+  await save('feeds.json', { updated: new Date().toISOString(), feeds: out });
+}
+
+async function findRss(name) {
+  const r = await http(`https://itunes.apple.com/search?media=podcast&entity=podcast&limit=1&term=${encodeURIComponent(name)}`);
+  const j = await r.json();
+  const hit = j.results?.[0];
+  if (!hit?.feedUrl) throw new Error(`no podcast found for "${name}"`);
+  return { rss: hit.feedUrl, image: hit.artworkUrl600 || hit.artworkUrl100 || '', title: hit.collectionName };
+}
+
+async function syncPodcasts() {
+  const { shows } = await readConfig('podcasts.json');
+  const prev = (await previous('podcasts.json'))?.shows || [];
+  const out = [];
+  for (const s of shows) {
+    const key = s.rss || s.search;
+    const old = prev.find((p) => p.key === key);
+    try {
+      let rss = s.rss;
+      let found = {};
+      if (!rss) {
+        found = old?.rss ? { rss: old.rss } : await findRss(s.search);
+        rss = found.rss;
+      }
+      const r = await http(rss);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const { channel, items } = parseFeed(await r.text());
+      out.push({
+        key,
+        rss,
+        title: channel.title || found.title || s.search,
+        author: channel.author,
+        image: channel.image || found.image || '',
+        spotify: s.spotify || '',
+        episodes: items.filter((i) => i.audio).slice(0, 8).map((i) => ({
+          id: i.guid || i.audio,
+          title: i.title,
+          date: isoDate(i.date),
+          secs: durationSecs(i.duration),
+          summary: textOf(i.html || i.desc).slice(0, 300),
+          audio: i.audio,
+          image: i.image || '',
+        })),
+        updated: new Date().toISOString(),
+      });
+      log(`podcast ${key}: ${out.at(-1).episodes.length} episodes`);
+    } catch (e) {
+      log(`podcast ${key} FAILED: ${e.message}`);
+      out.push(old ? { ...old, stale: true } : { key, title: s.search || s.rss, spotify: s.spotify || '', episodes: [], stale: true });
+    }
+  }
+  await save('podcasts.json', { updated: new Date().toISOString(), shows: out });
+}
+
+await mkdir(OUT, { recursive: true });
+const results = await Promise.allSettled([syncTeams(), syncFeeds(), syncPodcasts()]);
+await save('meta.json', { synced: new Date().toISOString() });
+for (const r of results) if (r.status === 'rejected') console.error(r.reason);

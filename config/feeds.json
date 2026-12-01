@@ -1,0 +1,6 @@
+{
+  "_help": "Article feeds. Only what each feed publishes itself is kept (headline, summary, image, and body if the feed includes it).",
+  "feeds": [
+    { "key": "bee", "name": "The Babylon Bee", "url": "https://babylonbee.com/feed", "keep": 40 }
+  ]
+}

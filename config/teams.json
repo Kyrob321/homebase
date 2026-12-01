@@ -1,0 +1,8 @@
+{
+  "_help": "Teams the sync job follows. league: nfl | cfb | nba. id is ESPN's team id.",
+  "teams": [
+    { "key": "seahawks", "name": "Seattle Seahawks", "league": "nfl", "id": "26", "color": "#002244" },
+    { "key": "ducks", "name": "Oregon Ducks", "league": "cfb", "id": "2483", "color": "#154733" },
+    { "key": "blazers", "name": "Portland Trail Blazers", "league": "nba", "id": "22", "color": "#E03A3E" }
+  ]
+}
