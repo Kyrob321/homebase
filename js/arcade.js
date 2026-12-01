@@ -70,6 +70,9 @@ async function save(g) {
 }
 
 let games = [];
+// The weekly-build switch lives in config/arcade.json; shown here, changed by an owner-only request.
+let auto = null;
+fetch(`config/arcade.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).then((c) => { auto = !!c.autoBuild; draw(); }).catch(() => { auto = false; draw(); });
 const pageOf = () => games.find((g) => g.id === location.hash.slice(1).split('/')[0]);
 
 function statusOf(g, big = false) {
@@ -127,10 +130,13 @@ function draw() {
   const classics = games.filter((g) => !g.weekly);
   list.innerHTML = `
     ${week.length ? `<h2 class="sec">This week's game</h2>${week.map(card).join('')}<p class="muted tiny">Keep it to put it on your shelf for good. If you don't, it's replaced by next Friday's game.</p>` : ''}
+    <div class="card pitch switch-row"><div><b>Weekly game builds</b><p class="muted small">${auto == null ? 'Checking…' : auto ? 'On: a new game every Friday (uses your Claude plan).' : 'Off: no new games get made.'}</p></div>
+      <button class="btn sm ${auto ? '' : 'ghost'}" id="autoBtn" ${auto == null ? 'disabled' : ''}>${auto ? 'Turn off' : 'Turn on'}</button></div>
     <div class="card pitch"><b>Pitch next week's game</b><p class="muted small">A sentence is plenty: "a hot-dog eating contest", "dodge linemen to the end zone". Claude builds it for Friday. No pitch? Claude picks something you like.</p>
       <form id="pitchForm" class="inline"><input class="input" id="pitchText" maxlength="180" placeholder="Your idea" autocomplete="off"><button class="btn">Send</button></form></div>
     ${shelf.length ? `<h2 class="sec">Your shelf</h2>${shelf.map(card).join('')}` : ''}
     ${classics.length ? `<h2 class="sec">Classics</h2>${classics.map(card).join('')}` : ''}`;
+  document.getElementById('autoBtn')?.addEventListener('click', () => request(`Weekly games: ${auto ? 'off' : 'on'}`, `Sent from the Homebase Arcade. Tap Submit to turn weekly game builds ${auto ? 'off' : 'on'}.`));
   document.getElementById('pitchForm')?.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const t = document.getElementById('pitchText').value.trim();

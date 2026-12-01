@@ -5,40 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fumble Finder</title>
 <style>
-  :root { --grass: #1f7a3a; --grass2: #1a6a32; --ink: #fff; --gold: #ffd23f; --red: #ff5a4f; }
+  @font-face { font-family: KPixel; src: url(assets/font/kenney-pixel.ttf); }
+  :root { --gold: #ffd23f; --red: #ff5a4f; --turf: #1f7a3a; --panel: #10331d; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d3b1c; color: var(--ink); font: 16px/1.3 -apple-system, system-ui, sans-serif; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-  #hud { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 14px 10px 56px; background: linear-gradient(#0008, #0000); z-index: 2; font-weight: 700; }
-  #clock { font-size: 28px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; background: #000a; border-radius: 10px; padding: 2px 10px; }
-  #clock.low { color: var(--red); }
-  .stat { font-size: 15px; }
-  canvas { display: block; width: 100vw; height: 100vh; }
-  .panel { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0009; }
-  .panel[hidden] { display: none; }
-  .card { width: min(420px, 100%); background: #10331d; border: 2px solid #ffffff22; border-radius: 22px; padding: 20px; text-align: center; box-shadow: 0 20px 50px #0008; }
-  h1 { margin: 0 0 4px; font-size: 32px; letter-spacing: -.02em; }
-  h2 { margin: 0 0 6px; font-size: 24px; }
-  p { margin: 6px 0; opacity: .9; }
-  .shop { display: grid; gap: 8px; margin: 14px 0; text-align: left; }
-  .item { display: flex; align-items: center; gap: 10px; background: #ffffff10; border-radius: 14px; padding: 10px 12px; }
-  .item div { flex: 1; }
-  .item small { display: block; opacity: .75; }
-  button { font: inherit; font-weight: 800; border: 0; border-radius: 12px; cursor: pointer; }
-  .buy { background: var(--gold); color: #222; padding: 8px 12px; min-width: 76px; min-height: 40px; }
-  .buy:disabled { opacity: .35; }
-  .go { background: #fff; color: #10331d; font-size: 20px; padding: 14px 28px; margin-top: 6px; min-height: 52px; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d3b1c; color: #fff; font: 18px/1.25 KPixel, system-ui, sans-serif; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; }
+  #hud { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: linear-gradient(#000a, #0000); font-size: 26px; pointer-events: none; }
+  #hud[hidden] { display: none; }
+  #lvl { justify-self: start; }
+  #clock { font-size: 40px; min-width: 76px; text-align: center; background: #000b; border: 3px solid #fff3; border-radius: 12px; padding: 0 12px; line-height: 1.15; }
+  #clock.low { color: var(--red); border-color: var(--red); animation: pulse .5s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.08); } }
+  .right { justify-self: end; display: flex; gap: 10px; align-items: center; pointer-events: auto; }
   .coins { color: var(--gold); }
+  .round { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff6; background: #0009; color: #fff; font: 22px KPixel, sans-serif; display: grid; place-items: center; }
+  #xray { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 2; height: 54px; padding: 0 18px; border-radius: 27px; border: 3px solid #7fd3ff; background: #0b2a40e6; color: #bfe9ff; font: 24px KPixel, sans-serif; }
+  #xray[hidden] { display: none; }
+  .panel { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 18px; background: #000a; }
+  .panel[hidden] { display: none; }
+  .card { width: min(400px, 100%); max-height: 100%; overflow: auto; background: var(--panel); border: 4px solid #ffffff2a; border-radius: 22px; padding: 18px; text-align: center; box-shadow: 0 18px 50px #000a; }
+  h1 { font-size: 54px; line-height: .9; margin: 6px 0 4px; color: var(--gold); text-shadow: 4px 4px 0 #0008; letter-spacing: 1px; }
+  h2 { font-size: 40px; margin: 0 0 4px; }
+  p { margin: 6px 0; font-size: 21px; opacity: .92; }
+  .hero { width: 70%; max-width: 240px; filter: drop-shadow(0 12px 14px #0008); animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(-4deg); } }
+  button { font: 26px KPixel, system-ui, sans-serif; border: 0; cursor: pointer; }
+  .go { display: block; width: 100%; background: #fff; color: var(--panel); border-radius: 14px; padding: 10px; margin-top: 10px; min-height: 54px; box-shadow: 0 5px 0 #9bb9a3; }
+  .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #9bb9a3; }
+  .ghost { display: block; width: 100%; background: #ffffff18; color: #fff; border-radius: 14px; padding: 8px; margin-top: 8px; min-height: 48px; }
+  .shop { display: grid; gap: 8px; margin: 12px 0 4px; text-align: left; }
+  .item { display: flex; align-items: center; gap: 10px; background: #ffffff10; border-radius: 14px; padding: 8px 10px; }
+  .item div { flex: 1; font-size: 22px; line-height: 1.05; }
+  .item small { display: block; font-size: 18px; opacity: .7; }
+  .pips { color: var(--gold); letter-spacing: 2px; font-size: 16px; }
+  .buy { background: var(--gold); color: #222; border-radius: 10px; min-width: 84px; min-height: 44px; font-size: 22px; box-shadow: 0 4px 0 #b38f15; }
+  .buy:disabled { opacity: .35; box-shadow: none; }
+  .best { opacity: .7; font-size: 19px; }
+  @media (prefers-reduced-motion: reduce) { .hero, #clock.low { animation: none; } }
 </style>
 </head>
 <body>
-<div id="hud"><span class="stat" id="lvl">Level 1</span><span id="clock">20</span><span class="stat coins" id="coins">0 ¢</span></div>
 <canvas id="c"></canvas>
+<div id="hud" hidden><span id="lvl">Level 1</span><span id="clock">20</span><span class="right"><span class="coins" id="coins">0 ¢</span><button class="round" id="pauseBtn" aria-label="Pause">II</button></span></div>
+<button id="xray" hidden>X-RAY ×<span id="xn">0</span></button>
 
-<div class="panel" id="start"><div class="card">
-  <h1>Fumble Finder</h1>
-  <p>Somebody fumbled. The ball is buried in the practice pile.</p>
-  <p>Tap the <b>football</b> before the play clock runs out. Wrong taps cost a second. Every level the pile gets bigger, and every 5th level has decoys.</p>
+<div class="panel" id="title"><div class="card">
+  <img class="hero" src="assets/football-hero.png" alt="">
+  <h1>FUMBLE<br>FINDER</h1>
+  <p>Somebody fumbled in the equipment room. Find the football before the play clock hits zero.</p>
   <button class="go" id="play">Play</button>
+  <button class="ghost" id="howBtn">How to play</button>
+  <button class="ghost" id="soundBtn">Sound: on</button>
+  <p class="best" id="bestLine"></p>
+</div></div>
+
+<div class="panel" id="pause" hidden><div class="card">
+  <h2>Timeout</h2>
+  <button class="go" id="resume">Resume</button>
+  <button class="ghost" id="howBtn2">How to play</button>
+  <button class="ghost" id="soundBtn2">Sound: on</button>
+  <button class="ghost" id="quit">Quit to title</button>
 </div></div>
 
 <div class="panel" id="between" hidden><div class="card">
@@ -48,163 +74,219 @@
   <button class="go" id="next">Next level</button>
 </div></div>
 
+<script src="kit.js"></script>
 <script>
 {
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const $ = (id) => document.getElementById(id);
-const SAVE = 'fumble-finder-v1';
+const S = Kit.store('fumble-finder-v2', { level: 1, coins: 0, best: 1, up: {}, xray: 0 });
+const save = S.data;
+Kit.sound.load({ found: 'assets/sfx/found.m4a', miss: 'assets/sfx/miss.m4a', click: 'assets/sfx/click.m4a', tick: 'assets/sfx/tick.m4a', upgrade: 'assets/sfx/upgrade.m4a', lose: 'assets/sfx/lose.m4a', coin: 'assets/sfx/coin.m4a', whistle: 'assets/sfx/whistle.m4a' });
+
 const UPG = [
-  { id: 'time', name: 'Longer play clock', desc: '+3 seconds per level', base: 15, max: 10 },
-  { id: 'spot', name: 'Spotter', desc: 'Circles where the ball is after a few seconds', base: 40, max: 5 },
+  { id: 'time', name: 'Longer play clock', desc: '+3 seconds every level', base: 15, max: 10 },
+  { id: 'spot', name: 'Spotter', desc: 'Circles the ball\'s area after a few seconds', base: 40, max: 5 },
+  { id: 'xray', name: 'X-ray', desc: '+1 X-ray per level: tap to flash the ball', base: 60, max: 3 },
   { id: 'magnet', name: 'Coin magnet', desc: '+25% coins per recovery', base: 25, max: 8 },
   { id: 'slow', name: 'Slow-mo whistle', desc: 'Play clock runs 8% slower', base: 30, max: 5 },
 ];
-let save = { level: 1, coins: 0, best: 1, up: {} };
-try { save = { ...save, ...JSON.parse(localStorage.getItem(SAVE) || '{}') }; } catch {}
-const store = () => { try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch {} };
-const lvlOf = (id) => save.up[id] || 0;
-const cost = (u) => Math.round(u.base * Math.pow(1.6, lvlOf(u.id)));
+const lv = (id) => save.up[id] || 0;
+const cost = (u) => Math.round(u.base * 1.6 ** lv(u.id));
 
-let W, H, dpr, items = [], ball, decoys = [], time = 0, total = 0, running = false, last = 0, flash = [], found = null, seed = 1;
+// ---- art: Kenney Sports Pack sprites (CC0), drawn pixel-sharp
+const NAMES = ['ball_basket1', 'ball_soccer1', 'ball_volley1', 'ball_tennis1', 'ball_bowling1', 'ball_generic1', 'bat_wood', 'bat_metal', 'boxing_glove', 'card_red', 'card_yellow', 'flag_checkered', 'flag_green', 'flag_white', 'golf_club', 'helmet_white1', 'helmet_white2', 'helmet_white3', 'racket_wood', 'racket_metal'];
+const IMG = {};
+const loadImg = (n, src) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = src; IMG[n] = i; });
+const ready = Promise.all([...NAMES.map((n) => loadImg(n, `assets/sprites/${n}.png`)), loadImg('football', 'assets/sprites/ball_football.png'), loadImg('star', 'assets/fx/star.png')]);
+let practiceBall = null; // grey "practice ball" decoy made from the football sprite
+ready.then(() => {
+  const f = IMG.football, c = document.createElement('canvas'); c.width = f.width; c.height = f.height;
+  const g = c.getContext('2d'); g.drawImage(f, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(210,205,190,.78)'; g.fillRect(0, 0, c.width, c.height);
+  practiceBall = c;
+});
+
+let reveal = null; // during a tutorial tip, lift what it points at above the pile
+let W, H, dpr, items = [], ball, decoys = [], time = 0, total = 0, state = 'title', last = 0, found = 0, seed = 1, lastTick = 99, flashT = 0, scale = 3;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
 function resize() {
-  dpr = Math.min(2, devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight;
-  cv.width = W * dpr; cv.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
 }
-addEventListener('resize', () => { resize(); if (!running) draw(); });
+addEventListener('resize', () => { resize(); draw(); });
 
-// Gear in the pile: drawn shapes, nothing loaded from outside.
-const KINDS = ['helmet', 'cone', 'bottle', 'towel', 'shoe', 'pad', 'whistle', 'flag'];
-const COLORS = ['#e8e8e8', '#ff7a1a', '#3a7bd5', '#d93a3a', '#f2c230', '#6b4fbb', '#2db37c', '#222'];
-
-function level(n) {
+function level(n, demo = false) {
   seed = n * 7919 + 13;
-  const count = Math.min(26 + n * 9, 260);
-  const top = 70, pad = 16;
-  const size = Math.max(16, 34 - n * 0.6);
+  scale = Math.max(2.2, 3.4 - n * 0.04);
+  const count = demo ? 18 : Math.min(30 + n * 10, 280);
+  const top = 86, pad = 22, bottom = 90;
+  const sprite = () => NAMES[Math.floor(rnd() * NAMES.length)];
   items = [];
-  for (let i = 0; i < count; i++) {
-    items.push({ k: KINDS[Math.floor(rnd() * KINDS.length)], c: COLORS[Math.floor(rnd() * COLORS.length)], x: pad + rnd() * (W - pad * 2), y: top + rnd() * (H - top - pad), r: size * (0.8 + rnd() * 0.6), a: rnd() * Math.PI * 2 });
-  }
-  ball = { x: pad + 20 + rnd() * (W - pad * 2 - 40), y: top + 20 + rnd() * (H - top - pad - 40), r: Math.max(13, 24 - n * 0.35), a: rnd() * Math.PI };
-  // Hide it: some gear lands partly on top of it.
-  for (let i = 0; i < 3; i++) items.push({ ...items[i], x: ball.x + (rnd() - 0.5) * ball.r * 2.2, y: ball.y + (rnd() - 0.5) * ball.r * 2.2 });
+  for (let i = 0; i < count; i++) items.push({ n: sprite(), x: pad + rnd() * (W - pad * 2), y: top + rnd() * (H - top - bottom), a: (rnd() - 0.5) * 1.6, s: scale * (0.85 + rnd() * 0.4) });
+  ball = { x: pad + 30 + rnd() * (W - pad * 2 - 60), y: top + 40 + rnd() * (H - top - bottom - 80), a: (rnd() - 0.5) * 2, s: scale * 1.05, pop: 0 };
+  if (!demo) for (let i = 0; i < 2 + Math.floor(n / 4); i++) items.push({ n: sprite(), x: ball.x + (rnd() - 0.5) * 40, y: ball.y + (rnd() - 0.5) * 34, a: rnd() * 3, s: scale });
   decoys = [];
-  if (n % 5 === 0) for (let i = 0; i < 2 + Math.floor(n / 10); i++) decoys.push({ x: pad + rnd() * (W - pad * 2), y: top + rnd() * (H - top - pad), r: ball.r, a: rnd() * Math.PI, rugby: i % 2 === 0 });
-  total = time = 20 + lvlOf('time') * 3 + (n % 5 === 0 ? 5 : 0);
-  found = null; flash = [];
-  $('lvl').textContent = `Level ${n}${n % 5 === 0 ? ' · Decoys' : ''}`;
+  if (!demo && n % 5 === 0) for (let i = 0; i < 3 + Math.floor(n / 10); i++) decoys.push({ x: pad + rnd() * (W - pad * 2), y: top + rnd() * (H - top - bottom), a: (rnd() - 0.5) * 2, s: scale * 1.05 });
+  total = time = 20 + lv('time') * 3 + (n % 5 === 0 ? 5 : 0);
+  found = 0; lastTick = 99;
+  $('lvl').textContent = `Lv ${n}${n % 5 === 0 ? ' · Decoys' : ''}`;
 }
 
-function gear(o) {
-  ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a); ctx.fillStyle = o.c; ctx.strokeStyle = '#0006'; ctx.lineWidth = 2;
-  const r = o.r;
-  switch (o.k) {
-    case 'helmet': ctx.beginPath(); ctx.arc(0, 0, r * 0.7, Math.PI, 0); ctx.lineTo(r * 0.7, r * 0.2); ctx.lineTo(-r * 0.4, r * 0.2); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#ccc'; ctx.beginPath(); ctx.moveTo(r * 0.3, 0); ctx.lineTo(r * 0.9, 0); ctx.moveTo(r * 0.3, r * 0.15); ctx.lineTo(r * 0.9, r * 0.15); ctx.stroke(); break;
-    case 'cone': ctx.beginPath(); ctx.moveTo(0, -r * 0.7); ctx.lineTo(r * 0.45, r * 0.5); ctx.lineTo(-r * 0.45, r * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff8'; ctx.fillRect(-r * 0.25, 0, r * 0.5, r * 0.12); break;
-    case 'bottle': ctx.fillRect(-r * 0.2, -r * 0.6, r * 0.4, r * 1.2); ctx.strokeRect(-r * 0.2, -r * 0.6, r * 0.4, r * 1.2); ctx.fillStyle = '#fff'; ctx.fillRect(-r * 0.1, -r * 0.75, r * 0.2, r * 0.15); break;
-    case 'towel': ctx.fillRect(-r * 0.6, -r * 0.35, r * 1.2, r * 0.7); ctx.fillStyle = '#fff4'; ctx.fillRect(-r * 0.6, -r * 0.1, r * 1.2, r * 0.1); break;
-    case 'shoe': ctx.beginPath(); ctx.ellipse(0, 0, r * 0.6, r * 0.25, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; for (let i = -2; i <= 2; i++) ctx.fillRect(i * r * 0.2 - 1, r * 0.22, 3, 4); break;
-    case 'pad': ctx.beginPath(); ctx.ellipse(-r * 0.3, 0, r * 0.35, r * 0.5, 0, 0, Math.PI * 2); ctx.ellipse(r * 0.3, 0, r * 0.35, r * 0.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); break;
-    case 'whistle': ctx.beginPath(); ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(0, -r * 0.3, r * 0.6, r * 0.25); break;
-    case 'flag': ctx.fillStyle = '#ffd21f'; ctx.beginPath(); ctx.moveTo(-r * 0.5, -r * 0.4); ctx.quadraticCurveTo(0, -r * 0.1, r * 0.5, -r * 0.4); ctx.lineTo(r * 0.4, r * 0.4); ctx.quadraticCurveTo(0, r * 0.1, -r * 0.4, r * 0.4); ctx.closePath(); ctx.fill(); break;
-  }
-  ctx.restore();
+function sprite(img, o) {
+  if (!img) return;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.a);
+  const w = img.width * o.s, h = img.height * o.s;
+  ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
 }
-
-function football(b, decoy) {
-  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
-  if (decoy?.rugby === false) { ctx.fillStyle = '#e26b1f'; ctx.beginPath(); ctx.arc(0, 0, b.r * 0.7, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#3a1a08'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-b.r * 0.7, 0); ctx.lineTo(b.r * 0.7, 0); ctx.moveTo(0, -b.r * 0.7); ctx.lineTo(0, b.r * 0.7); ctx.stroke(); ctx.restore(); return; }
-  ctx.fillStyle = decoy ? '#e9e2cf' : '#8a4a20';
-  ctx.beginPath(); ctx.ellipse(0, 0, b.r, b.r * 0.6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#0005'; ctx.lineWidth = 2; ctx.stroke();
-  if (!decoy) {
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(-b.r * 0.45, 0); ctx.lineTo(b.r * 0.45, 0); ctx.stroke();
-    for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * b.r * 0.18, -b.r * 0.14); ctx.lineTo(i * b.r * 0.18, b.r * 0.14); ctx.stroke(); }
-  } else { ctx.strokeStyle = '#1f4fa8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-b.r * 0.3, -b.r * 0.55); ctx.lineTo(-b.r * 0.3, b.r * 0.55); ctx.moveTo(b.r * 0.3, -b.r * 0.55); ctx.lineTo(b.r * 0.3, b.r * 0.55); ctx.stroke(); }
-  ctx.restore();
-}
-
 function field() {
   ctx.fillStyle = '#1f7a3a'; ctx.fillRect(0, 0, W, H);
-  const stripe = Math.max(60, H / 8);
-  for (let y = 0, i = 0; y < H; y += stripe, i++) { if (i % 2) { ctx.fillStyle = '#1a6a32'; ctx.fillRect(0, y, W, stripe); } ctx.fillStyle = '#ffffff55'; ctx.fillRect(0, y, W, 2); }
+  const band = 64;
+  for (let y = 0, i = 0; y < H; y += band, i++) { if (i % 2) { ctx.fillStyle = '#1b6d34'; ctx.fillRect(0, y, W, band); } }
+  ctx.fillStyle = '#ffffff55';
+  for (let y = 0; y < H; y += band * 2) ctx.fillRect(0, y, W, 4);
+  for (let y = band; y < H; y += band * 2) for (let x = W * 0.33; x < W; x += W * 0.34) ctx.fillRect(x, y - 6, 4, 12);
 }
-
-function draw() {
+function draw(dt = 0) {
+  ctx.save();
+  Kit.fx.applyShake(ctx);
   field();
-  // ball first so gear can cover part of it
-  if (ball) football(ball);
-  for (const d of decoys) football(d, d);
-  for (const o of items) gear(o);
-  const spotAfter = 8 - lvlOf('spot');
-  if (running && lvlOf('spot') && total - time > spotAfter) {
-    const R = 90 - lvlOf('spot') * 10;
-    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
-    ctx.beginPath(); ctx.arc(ball.x + ((seed % 7) - 3) * 6, ball.y + ((seed % 5) - 2) * 6, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  const b = ball;
+  if (b) {
+    const k = found ? 1 + Kit.fx.ease.back(Math.min(1, found)) * 0.9 : 1;
+    sprite(IMG.football, { ...b, s: b.s * k });
   }
-  for (const f of flash) { ctx.fillStyle = `rgba(255,90,79,${f.t})`; ctx.beginPath(); ctx.arc(f.x, f.y, 18, 0, Math.PI * 2); ctx.fill(); }
-  if (found) { ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r * 1.8, 0, Math.PI * 2); ctx.stroke(); }
+  for (const d of decoys) sprite(practiceBall, d);
+  if (!found) for (const o of items) sprite(IMG[o.n], o);
+  if (found && b) sprite(IMG.football, { ...b, s: b.s * (1 + Kit.fx.ease.back(Math.min(1, found)) * 0.9) });
+  if (reveal === 'ball' && b) sprite(IMG.football, { ...b, s: b.s * 1.25 });
+  if (reveal === 'decoys') { for (const d of decoys) sprite(practiceBall, { ...d, s: d.s * 1.25 }); if (b) sprite(IMG.football, { ...b, s: b.s * 1.25 }); }
+  // Spotter: a dashed circle near (not exactly on) the ball after a few seconds
+  if (state === 'play' && lv('spot') && total - time > 8 - lv('spot')) {
+    const R = 100 - lv('spot') * 12, ox = Math.sin(seed) * R * 0.45, oy = Math.cos(seed) * R * 0.45;
+    ctx.setLineDash([10, 8]); ctx.lineWidth = 4; ctx.strokeStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(b.x + ox, b.y + oy, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (flashT > 0) { // X-ray flash
+    ctx.fillStyle = `rgba(10,40,70,${0.55 * flashT})`; ctx.fillRect(0, 0, W, H);
+    sprite(IMG.football, { ...b, s: b.s * 1.3 });
+    ctx.strokeStyle = `rgba(127,211,255,${flashT})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(b.x, b.y, 40, 0, Math.PI * 2); ctx.stroke();
+  }
+  Kit.fx.draw(ctx, '28px KPixel, sans-serif');
+  ctx.restore();
 }
 
-function tick(t) {
-  if (!running) return;
-  const dt = Math.min(0.1, (t - last) / 1000); last = t;
-  time -= dt * (1 - lvlOf('slow') * 0.08);
-  flash = flash.map((f) => ({ ...f, t: f.t - dt * 2 })).filter((f) => f.t > 0);
-  $('clock').textContent = Math.max(0, Math.ceil(time));
-  $('clock').classList.toggle('low', time < 5);
-  draw();
-  if (time <= 0) return end(false);
-  requestAnimationFrame(tick);
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+  Kit.fx.update(dt);
+  if (state === 'play') {
+    time -= dt * (1 - lv('slow') * 0.08);
+    const sec = Math.ceil(time);
+    $('clock').textContent = Math.max(0, sec);
+    $('clock').classList.toggle('low', time < 5);
+    if (time < 5 && sec < lastTick && sec > 0) { lastTick = sec; Kit.sound.play('tick', { vol: 0.6 }); }
+    if (time <= 0) lose();
+  }
+  if (found) found += dt * 2.5;
+  flashT = Math.max(0, flashT - dt * 1.4);
+  draw(dt);
+  requestAnimationFrame(frame);
 }
 
-function start() {
-  ['start', 'between'].forEach((id) => ($(id).hidden = true));
-  level(save.level); running = true; last = performance.now(); requestAnimationFrame(tick);
+function showOnly(id) { for (const p of ['title', 'pause', 'between']) $(p).hidden = p !== id; $('hud').hidden = id === 'title'; }
+function updateXray() { $('xray').hidden = !(state === 'play' && lv('xray')); $('xn').textContent = save.xray; }
+
+async function start() {
+  await ready;
+  showOnly(null); level(save.level); state = 'play'; updateXray();
+  Kit.sound.play('whistle', { vol: 0.5 });
+  // First-time walkthrough: the clock waits while it's on screen.
+  if (save.level === 1 && localStorage.getItem('ff.tut.basics') !== '1') await basicsTutorial(false);
+  if (save.level % 5 === 0 && save.level >= 5) {
+    state = 'paused';
+    reveal = 'decoys';
+    await Kit.tutorial([{ text: '<b>Decoy level!</b> Grey practice balls are hiding in the pile too. Only the <b>brown game ball</b> counts.', at: () => ({ x: decoys[0].x, y: decoys[0].y, r: 34 }) }], { key: 'ff.tut.decoys' });
+    reveal = null;
+    state = 'play';
+  }
+}
+async function basicsTutorial(force) {
+  const was = state; state = 'paused';
+  await Kit.tutorial([
+    { text: '<b>Somebody fumbled!</b> The football is buried in this pile of gear. <b>Tap the football</b> to recover it.', at: () => ({ x: ball.x, y: ball.y, r: 38 }) },
+    { text: 'Beat the <b>play clock</b>. Every wrong tap costs <b>1 second</b>, so look before you tap.', at: '#clock' },
+    { text: 'Recoveries earn <b>coins</b>. Spend them on upgrades between levels. The pile grows every level, forever.', at: '#coins' },
+  ], { key: 'ff.tut.basics', force, onStep: (i) => { reveal = i === 0 ? 'ball' : null; } });
+  reveal = null;
+  state = was === 'paused' ? 'play' : was;
+  last = performance.now();
 }
 
-function end(won) {
-  running = false; draw();
-  const coins = won ? Math.round((10 + save.level * 2 + Math.ceil(time) * 2) * (1 + lvlOf('magnet') * 0.25)) : Math.round(save.level * 1.5);
-  save.coins += coins;
-  if (won) { save.level += 1; save.best = Math.max(save.best, save.level); }
-  store();
+function win() {
+  state = 'won'; found = 0.001;
+  Kit.sound.play('found'); Kit.fx.burst(ball.x, ball.y, { n: 26, img: IMG.star, size: 14 });
+  const coins = Math.round((10 + save.level * 2 + Math.ceil(time) * 2) * (1 + lv('magnet') * 0.25));
+  Kit.fx.text(ball.x, ball.y - 40, `+${coins} ¢`);
+  save.coins += coins; save.level += 1; save.best = Math.max(save.best, save.level); save.xray += lv('xray'); S.save();
+  setTimeout(() => between(true, coins), 900);
+}
+function lose() {
+  state = 'lost';
+  const coins = Math.round(save.level * 1.5);
+  save.coins += coins; S.save();
+  Kit.sound.play('lose'); Kit.fx.shake(10, 0.35);
+  setTimeout(() => between(false, coins), 600);
+}
+async function between(won, coins) {
+  updateXray();
   $('btitle').textContent = won ? 'Recovered!' : 'Turnover';
-  $('bsub').innerHTML = won ? `+${coins} ¢ · ${Math.ceil(time)}s left on the clock` : `The clock ran out. +${coins} ¢ for the effort. Try level ${save.level} again.`;
+  $('bsub').textContent = won ? `+${coins} ¢ with ${Math.max(0, Math.ceil(time))}s left` : `The clock ran out. +${coins} ¢ for hustle. Try level ${save.level} again.`;
   $('next').textContent = won ? `Level ${save.level}` : 'Try again';
-  shop(); $('between').hidden = false;
+  shop(); showOnly('between');
+  await Kit.tutorial([{ text: '<b>Upgrades!</b> Spend coins here before each level. Coins carry over, even if you lose.', at: '#shop' }], { key: 'ff.tut.shop' });
 }
-
 function shop() {
   $('coins').textContent = `${save.coins} ¢`;
   $('shop').innerHTML = UPG.map((u) => {
-    const lv = lvlOf(u.id), maxed = lv >= u.max;
-    return `<div class="item"><div><b>${u.name}</b> <span class="coins">${'●'.repeat(lv)}</span><small>${u.desc}</small></div><button class="buy" data-buy="${u.id}" ${maxed || save.coins < cost(u) ? 'disabled' : ''}>${maxed ? 'Max' : cost(u) + ' ¢'}</button></div>`;
-  }).join('') + `<p style="text-align:center;opacity:.7">Best level: ${save.best}</p>`;
+    const l = lv(u.id), maxed = l >= u.max;
+    return `<div class="item"><div>${u.name} <span class="pips">${'■'.repeat(l)}${'□'.repeat(u.max - l)}</span><small>${u.desc}</small></div><button class="buy" data-buy="${u.id}" ${maxed || save.coins < cost(u) ? 'disabled' : ''}>${maxed ? 'MAX' : cost(u) + ' ¢'}</button></div>`;
+  }).join('') + `<p class="best">Coins: <span class="coins">${save.coins} ¢</span> · Best level ${save.best}</p>`;
 }
 
 cv.addEventListener('pointerdown', (ev) => {
-  if (!running) return;
-  const x = ev.clientX, y = ev.clientY;
-  const hit = Math.hypot((x - ball.x) / (ball.r * 1.25), (y - ball.y) / (ball.r * 0.95)) < 1;
-  if (hit) { found = true; draw(); return setTimeout(() => end(true), 350); }
-  time -= 1; flash.push({ x, y, t: 1 });
+  if (state !== 'play') return;
+  const x = ev.clientX, y = ev.clientY, b = ball, f = IMG.football;
+  const hw = (f.width * b.s) / 2 + 8, hh = (f.height * b.s) / 2 + 8;
+  const dx = x - b.x, dy = y - b.y, c = Math.cos(-b.a), s = Math.sin(-b.a);
+  if (Math.abs(dx * c - dy * s) < hw && Math.abs(dx * s + dy * c) < hh) return win();
+  time -= 1; Kit.sound.play('miss', { vol: 0.7 }); Kit.fx.shake(6, 0.18); Kit.fx.text(x, y - 10, '-1s', '#ff5a4f');
 });
-document.addEventListener('click', (ev) => {
+$('xray').onclick = () => { if (state !== 'play' || save.xray < 1) return; save.xray -= 1; S.save(); flashT = 1; Kit.sound.play('upgrade', { vol: 0.5, rate: 1.4 }); updateXray(); };
+document.addEventListener('click', async (ev) => {
   const b = ev.target.closest('[data-buy]');
-  if (b) { const u = UPG.find((x) => x.id === b.dataset.buy); if (save.coins >= cost(u)) { save.coins -= cost(u); save.up[u.id] = lvlOf(u.id) + 1; store(); shop(); } }
+  if (b) {
+    const u = UPG.find((x) => x.id === b.dataset.buy);
+    if (save.coins >= cost(u) && lv(u.id) < u.max) {
+      save.coins -= cost(u); save.up[u.id] = lv(u.id) + 1; if (u.id === 'xray') save.xray += 1; S.save(); shop(); Kit.sound.play('upgrade');
+      if (u.id === 'xray') { $('between').hidden = true; await Kit.tutorial([{ text: '<b>X-ray</b> shows where the ball is for a moment. You get charges every level; the button sits bottom-right during play.' }], { key: 'ff.tut.xray' }); $('between').hidden = false; }
+    }
+  }
 });
-$('play').onclick = start;
-$('next').onclick = start;
-if (location.hash === '#test') window.__ball = () => ball; // for automated play-testing only
-resize(); level(save.level); draw(); $('coins').textContent = `${save.coins} ¢`;
-if (save.level > 1) $('play').textContent = `Continue · Level ${save.level}`;
+const soundLabel = () => { for (const id of ['soundBtn', 'soundBtn2']) $(id).textContent = `Sound: ${Kit.sound.muted ? 'off' : 'on'}`; };
+for (const id of ['soundBtn', 'soundBtn2']) $(id).onclick = () => { Kit.sound.toggle(); soundLabel(); Kit.sound.play('click'); };
+$('play').onclick = () => { Kit.sound.play('click'); start(); };
+$('next').onclick = () => { Kit.sound.play('click'); start(); };
+$('pauseBtn').onclick = () => { if (state !== 'play') return; state = 'paused'; $('xray').hidden = true; $('pause').hidden = false; Kit.sound.play('click'); };
+$('resume').onclick = () => { $('pause').hidden = true; state = 'play'; last = performance.now(); updateXray(); };
+$('quit').onclick = () => { state = 'title'; titleScreen(); };
+const how = async () => { await ready; $('title').hidden = $('pause').hidden = true; $('hud').hidden = false; const playing = state === 'paused' || state === 'play'; if (!playing) level(save.level, true); await basicsTutorial(true); if (playing) { state = 'play'; last = performance.now(); updateXray(); } else titleScreen(); };
+$('howBtn').onclick = how; $('howBtn2').onclick = how;
+function titleScreen() {
+  showOnly('title'); updateXray(); soundLabel();
+  $('play').textContent = save.level > 1 ? `Continue · Level ${save.level}` : 'Play';
+  $('bestLine').textContent = save.best > 1 ? `Best level ${save.best} · ${save.coins} ¢ saved` : '';
+  $('coins').textContent = `${save.coins} ¢`;
+}
+if (location.hash === '#test') window.__ff = { ball: () => ball, state: () => state }; // automated play-testing only
+resize(); ready.then(() => { level(save.level, true); }); titleScreen(); requestAnimationFrame(frame);
 }
 </script>
 </body>

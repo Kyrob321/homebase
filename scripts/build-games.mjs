@@ -64,7 +64,7 @@ for (const ent of await readdir(arcadeRoot, { withFileTypes: true }).catch(() =>
   const info = await processDir(dir);
   const version = `${meta.week || ''}-${info.bytes}`;
   await writeFile(join(dir, 'files.json'), JSON.stringify({ version, files: info.rel, cdn: info.cdn }));
-  list.push({ id: ent.name, name: meta.name, tagline: meta.tagline, color: meta.color || '#4f7cff', path: `arcade/${ent.name}/`, icon: `arcade/${ent.name}/icon.svg`, version, bytes: info.bytes, count: info.rel.length, weekly: true, status: meta.status || 'new', week: meta.week || '' });
+  list.push({ id: ent.name, name: meta.name, tagline: meta.tagline, color: meta.color || '#4f7cff', path: `arcade/${ent.name}/`, icon: `arcade/${ent.name}/${info.rel.includes('icon.png') ? 'icon.png' : 'icon.svg'}`, version, bytes: info.bytes, count: info.rel.length, weekly: true, status: meta.status || 'new', week: meta.week || '' });
   console.log(`weekly ${ent.name}: ${meta.status || 'new'}, ${info.rel.length} files`);
 }
 await writeFile(join(root, 'games.json'), JSON.stringify({ games: list }, null, 1));

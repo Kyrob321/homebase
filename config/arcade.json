@@ -1,0 +1,4 @@
+{
+  "_help": "Arcade settings. autoBuild: whether the Friday task builds a new game. Change it from the Arcade's switch (owner-only request) or here.",
+  "autoBuild": false
+}

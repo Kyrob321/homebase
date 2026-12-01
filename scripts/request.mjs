@@ -3,6 +3,7 @@
 //   "Unpair phone: <kid>"                                      -> removes it
 //   "Keep game: <slug>" / "Trash game: <slug>"                 -> arcade/<slug>
 //   "Game idea: <text>"                                        -> left open for the Friday build
+//   "Weekly games: on|off"                                     -> config/arcade.json autoBuild
 // Titles and bodies are untrusted text: parsed here, never run.
 import { readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
@@ -53,6 +54,12 @@ if ((m = title.match(/^pair phone:\s*([0-9a-f]{16})\s*$/i))) {
     await writeFile(mf, JSON.stringify(meta, null, 2) + '\n');
     await done(`Kept ${meta.name}. It's on your shelf in the Arcade for good.`, true);
   }
+} else if ((m = title.match(/^weekly games:\s*(on|off)\s*$/i))) {
+  const f = new URL('config/arcade.json', ROOT);
+  const cfg = JSON.parse(await readFile(f, 'utf8'));
+  cfg.autoBuild = m[1].toLowerCase() === 'on';
+  await writeFile(f, JSON.stringify(cfg, null, 2) + '\n');
+  await done(cfg.autoBuild ? 'Weekly game builds are **on**. A new game arrives each Friday afternoon.' : 'Weekly game builds are **off**. No new games get made until you turn it back on.', true);
 } else if ((m = title.match(/^game idea:\s*(.{3,200})$/i))) {
   await done(`Got it: "${m[1].trim()}". It goes into Friday's build. Leave this open; Claude closes it when the game is ready.`, true, true);
 } else {
