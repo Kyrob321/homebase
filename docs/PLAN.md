@@ -51,6 +51,12 @@ Private lane · Weekly Arcade game
 ## Church side (replacing Blue Letter Bible), started Dec 1
 - Round 1 ideas page: https://claude.ai/artifact/JbUaXB2ydvfL69YpgdM6rL (owner-only). Waiting on picks.
 - Locked in (Dec 1): Gladstone campus; KJV translation (offline); service Sunday 10:00 (church mode on around then).
+- Round 1 picks (all Yes): Sunday brief, Next-passage finder, Five-day lead-up, Church mode, Instant verse jump,
+  Notes that stick to verses, Hold to compare, Tap a word for Greek/Hebrew, Cross-references, Classic commentaries,
+  Offline search, Every New Life sermon by passage, Monday recap card, Sunday morning lock.
+- Rule: no AI, fully offline, no data use (Bible packs download once on Wi-Fi; only a tiny weekly church update).
+- Build plan: https://claude.ai/artifact/XaQ4iYNE3ETbaaTGAZ9rkK — phases: 1 Bible core, 2 study tools, 3 New Life week.
+  Waiting on 3 answers: weekly update auto/manual, commentary concise/full/none, build pace.
 - Facts: New Life Church (newlifenw.com) has West Linn, Oregon City, Gladstone and Wilsonville campuses;
   sermons are posted after the service with passage, pastor, audio, video and a talk sheet; series "One Story".
   newlifenw.com is blocked from Claude's sandbox but reachable from GitHub Actions.
