@@ -45,11 +45,13 @@ async function nextFromLivestream(http, cfg, lastDate) {
   const r = await http(cfg.livePage);
   if (!r.ok) throw new Error(`live page HTTP ${r.status}`);
   const html = await r.text();
-  const at = html.search(new RegExp(cfg.campus, 'i'));
-  const near = at >= 0 ? html.slice(at, at + 4000) : '';
+  // the campus's own block on the page (the nav menu mentions every campus first)
+  const m0 = new RegExp(`${cfg.campus}(?:(?!${cfg.campus})[\\s\\S]){0,600}?Live on`, 'i').exec(html);
+  const at = m0 ? m0.index : html.search(new RegExp(cfg.campus, 'i'));
+  const near = at >= 0 ? html.slice(Math.max(0, at - 2500), at + 2500) : '';
   const link = (near.match(/href="(https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|vimeo\.com|[\w.-]*boxcast\.[a-z]+)[^"]*)"/i) || [])[1] || '';
   log(`live link for ${cfg.campus}: ${link || 'none found'}`);
-  if (!link) log(`links near ${cfg.campus}: ${[...near.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).slice(0, 8).join(' ')} | iframes: ${[...html.matchAll(/(?:src|data-url|data-html)="([^"]*(?:youtube|vimeo|boxcast|live)[^"]*)"/gi)].map((m) => m[1].slice(0, 120)).slice(0, 6).join(' ')}`);
+  log(`links near ${cfg.campus} (heading at ${at}, found ${!!m0}): ${[...near.matchAll(/href="([^"]+)"/g)].map((m) => `${m.index - 2500}:${m[1]}`).filter((x) => !x.includes('/assets/')).slice(0, 12).join(' ')} | iframes: ${[...html.matchAll(/(?:src|data-url|data-html)="([^"]*(?:youtube|vimeo|boxcast|live)[^"]*)"/gi)].map((m) => m[1].slice(0, 120)).slice(0, 6).join(' ')}`);
   const out = { liveUrl: link.replace(/&amp;/g, '&') };
   const ch = link.match(/youtube\.com\/(?:channel\/(UC[\w-]{22})|(@[\w.-]+))/);
   if (!ch) return out;
