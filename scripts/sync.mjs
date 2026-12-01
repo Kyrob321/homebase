@@ -171,6 +171,12 @@ const keepLast = (file) => async (e) => {
   if (old) await save(file, { ...old, stale: true });
 };
 
+// Which optional keys this run can see (never their values), to make setup problems easy to spot.
+for (const k of ['YOUTUBE_API_KEY', 'VAPID_PRIVATE_KEY', 'PUSH_SUBSCRIPTIONS', 'X_BEARER_TOKEN']) {
+  const v = (process.env[k] || '').trim();
+  log(`key check: ${k} ${v ? `found (${v.length} characters)` : 'not found'}`);
+}
+
 await mkdir(OUT, { recursive: true });
 const results = await Promise.allSettled([
   syncTeams(),
