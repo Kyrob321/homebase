@@ -145,6 +145,9 @@ async function downloadAllowed(url) {
   return false;
 }
 
+// Show notes as plain text, keeping paragraph breaks.
+const paras = (html) => String(html || '').replace(/<\s*(br|\/p|\/li|\/h\d)[^>]*>/gi, '\n').split('\n').map((x) => textOf(x)).filter(Boolean).join('\n\n');
+
 async function syncPodcasts() {
   const { shows } = await readConfig('podcasts.json');
   const prev = (await previous('podcasts.json'))?.shows || [];
@@ -169,12 +172,12 @@ async function syncPodcasts() {
         author: channel.author,
         image: channel.image || found.image || '',
         spotify: s.spotify || '',
-        episodes: items.filter((i) => i.audio).slice(0, 8).map((i) => ({
+        episodes: items.filter((i) => i.audio).slice(0, 8).map((i, n) => ({
           id: i.guid || i.audio,
           title: i.title,
           date: isoDate(i.date),
           secs: durationSecs(i.duration),
-          summary: textOf(i.html || i.desc).slice(0, 300),
+          summary: paras(i.html || i.desc).slice(0, n < 3 ? 3000 : 600),
           audio: i.audio,
           image: i.image || '',
         })),

@@ -32,6 +32,7 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           node --max-http-header-size=65536 scripts/channel-request.mjs
+          [ -f channel-result.md ] || node scripts/podcast-request.mjs
           [ -f channel-result.md ] || node scripts/request.mjs
 
       - name: Save the change

@@ -77,24 +77,35 @@ async function api(path, opts = {}) {
 
 // Newest episodes from every show you follow on Spotify. Saved on the phone for offline viewing.
 export async function newEpisodes() {
-  const shows = (await api('/me/shows?limit=50'))?.items || [];
-  const eps = [];
-  for (const { show } of shows.slice(0, 25)) {
-    try {
-      const j = await api(`/shows/${show.id}/episodes?limit=3&market=from_token`);
-      for (const ep of j?.items || []) {
-        if (!ep) continue;
-        eps.push({
-          id: ep.id, title: ep.name, show: show.name, date: ep.release_date, secs: Math.round((ep.duration_ms || 0) / 1000),
-          image: ep.images?.[1]?.url || ep.images?.[0]?.url || show.images?.[0]?.url || '',
-          url: ep.external_urls?.spotify || `https://open.spotify.com/episode/${ep.id}`,
-          summary: (ep.description || '').slice(0, 240), played: !!ep.resume_point?.fully_played,
-        });
-      }
-    } catch { /* skip a show that fails */ }
+  // every show you follow (Spotify pages them 50 at a time)
+  const shows = [];
+  for (let url = '/me/shows?limit=50'; url && shows.length < 500;) {
+    const j = await api(url);
+    shows.push(...(j?.items || []).map((x) => x.show).filter(Boolean));
+    url = j?.next ? j.next.replace('https://api.spotify.com/v1', '') : '';
   }
+  const eps = [];
+  const queue = [...shows];
+  async function worker() {
+    while (queue.length) {
+      const show = queue.shift();
+      try {
+        const j = await api(`/shows/${show.id}/episodes?limit=3&market=from_token`);
+        for (const ep of j?.items || []) {
+          if (!ep) continue;
+          eps.push({
+            id: ep.id, title: ep.name, show: show.name, showId: show.id, date: ep.release_date, secs: Math.round((ep.duration_ms || 0) / 1000),
+            image: ep.images?.[1]?.url || ep.images?.[0]?.url || show.images?.[0]?.url || '',
+            url: ep.external_urls?.spotify || `https://open.spotify.com/episode/${ep.id}`,
+            summary: (ep.description || '').slice(0, 3000), played: !!ep.resume_point?.fully_played,
+          });
+        }
+      } catch { /* skip a show that fails */ }
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
   eps.sort((a, b) => b.date.localeCompare(a.date));
-  const out = { updated: new Date().toISOString(), episodes: eps.slice(0, 40) };
+  const out = { updated: new Date().toISOString(), episodes: eps.slice(0, 80), shows: shows.map((x) => ({ id: x.id, name: x.name, publisher: x.publisher || '' })) };
   cache.set('spotify', out);
   return out;
 }

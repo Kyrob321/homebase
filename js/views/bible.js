@@ -1,26 +1,13 @@
 // Bible pages: home (jump, books, church mode), the chapter reader, search, notes.
 import { get, set } from '../store.js';
-import { e, icon, toast } from '../ui.js';
+import { e, icon, toast, sheet } from '../ui.js';
 import * as B from '../bible.js';
 import { sermonsFor, indexSermons } from './church.js';
 
 const sizeVar = () => `--bsize:${get().bible.size}px`;
 const NT = 40;
 
-// ---------- small bottom sheet
-function sheet(html, mount) {
-  closeSheet();
-  const bg = document.createElement('div');
-  bg.className = 'sheet-bg';
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-grab"></div><button class="iconbtn sheet-x" aria-label="Close">${icon('bird')}</button><div class="sheet-body">${html}</div></div>`;
-  document.body.appendChild(bg);
-  requestAnimationFrame(() => bg.classList.add('in'));
-  bg.addEventListener('click', (ev) => { if (ev.target === bg || ev.target.closest('.sheet-x')) closeSheet(); });
-  mount?.(bg.querySelector('.sheet-body'));
-  return bg;
-}
-export function closeSheet() { document.querySelectorAll('.sheet-bg').forEach((x) => x.remove()); }
-addEventListener('hashchange', closeSheet);
+
 
 const lockBanner = () => (B.lockActive() ? `<div class="lockbar">${icon('lock')}<span>Sunday lock until ${e(fmtTime(get().bible.end))}. Only the Bible and notes open.</span><button class="link" data-endlock>End now</button></div>` : '');
 const fmtTime = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };

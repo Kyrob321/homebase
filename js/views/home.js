@@ -120,8 +120,8 @@ function render(it, have) {
       return `<a class="card fitem" href="${e(it.n.url)}" target="_blank" rel="noopener">${meta('news', it.who, it.n.date, laterBtn('news', it.n.url || it.n.id))}
         <div class="frow"><div class="grow"><div class="title">${e(it.n.title)}</div>${it.n.desc ? `<div class="muted small clamp2">${e(it.n.desc)}</div>` : ''}</div>${img(it.n.image, 'thumb')}</div></a>`;
     case 'spotify':
-      return `<a class="card fitem" href="${e(it.sp.url)}" target="_blank" rel="noopener">${meta('podcast', it.sp.show, it.sp.date)}
-        <div class="frow">${img(it.sp.image, 'art')}<div class="grow"><div class="title">${e(it.sp.title)}</div><div class="muted small">Open in Spotify</div></div></div></a>`;
+      return `<div class="card fitem tappable" data-epinfo="${e(it.sp.id)}" data-src="sp">${meta('podcast', it.sp.show, it.sp.date)}
+        <div class="frow">${img(it.sp.image, 'art')}<div class="grow"><div class="title">${e(it.sp.title)}</div>${it.sp.summary ? `<div class="muted small clamp2">${e(it.sp.summary)}</div>` : ''}</div></div></div>`;
     case 'podcast':
       return `<div class="card fitem">${meta('podcast', it.ep.show, it.ep.date)}<div class="list">${episodeRow(it.ep, have)}</div></div>`;
   }

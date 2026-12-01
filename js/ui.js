@@ -123,3 +123,18 @@ export function img(src, cls = '', alt = '') {
 
 // The bottom of every list: no endless scrolling.
 export const endCard = (what, sub = '') => `<div class="end-card">${icon('check')}<b>You're out of ${e(what)}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+
+// A bottom sheet over the page (closes on the X, a tap outside, or leaving the page).
+export function sheet(html, mount) {
+  closeSheet();
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="sheet-grab"></div><button class="iconbtn sheet-x" aria-label="Close">${icon('bird')}</button><div class="sheet-body">${html}</div></div>`;
+  document.body.appendChild(bg);
+  requestAnimationFrame(() => bg.classList.add('in'));
+  bg.addEventListener('click', (ev) => { if (ev.target === bg || ev.target.closest('.sheet-x')) closeSheet(); });
+  mount?.(bg.querySelector('.sheet-body'));
+  return bg;
+}
+export function closeSheet() { document.querySelectorAll('.sheet-bg').forEach((x) => x.remove()); }
+addEventListener('hashchange', closeSheet);

@@ -460,3 +460,13 @@ html.locked #tabs { display: none !important; }
 .preached a { color: var(--accent); }
 .sermon .title { color: var(--text); }
 #carryIn { margin-top: 10px; }
+/* podcast episode details */
+.ep-info { text-align: left; color: inherit; display: block; padding: 0; }
+.tappable { cursor: pointer; }
+.ep-head { display: flex; gap: 12px; align-items: center; margin-right: 40px; }
+.art.lg { width: 72px; height: 72px; }
+.ep-title { font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; margin: 12px 0 10px; }
+.ep-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.ep-actions-row .btn { margin: 0; }
+.ep-notes p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.ep-notes a { color: var(--accent); }
