@@ -94,6 +94,22 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/story/_/id/50648733/week-13-seven-things-solak-thinks-mendoza-gibbs-mvp",
+   "title": "Seven things Solak thinks for NFL Week 13: Takes on Mendoza, Gibbs, Steelers, more",
+   "url": "https://www.espn.com/nfl/story/_/id/50648733/week-13-seven-things-solak-thinks-mendoza-gibbs-mvp",
+   "date": "2026-12-01T22:28:56Z",
+   "desc": "Get ready for Week 13 with takes on Fernando Mendoza's first three starts, Jahmyr Gibbs' incredible season, the Steelers' post-Rodgers glow ending and more.",
+   "who": "Seahawks"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50656993/ngata-suffered-medical-emergency-home-prior-death",
+   "title": "Ngata suffered medical emergency at home before his death",
+   "url": "https://www.espn.com/nfl/story/_/id/50656993/ngata-suffered-medical-emergency-home-prior-death",
+   "date": "2026-12-01T22:27:58Z",
+   "desc": "Former Baltimore Ravens player Haloti Ngata suffered a medical emergency and died at his Utah home, according to the Summit County Sheriff's Department.",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
    "title": "Fantasy football buzz: How Shough injury affects Olave, Tyson and others",
    "url": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
@@ -107,14 +123,6 @@
    "url": "https://www.espn.com/nfl/story/_/id/50657236/seahawks-put-qb-drew-lock-ir-due-lingering-elbow-injury",
    "date": "2026-12-01T22:24:29Z",
    "desc": "The Seahawks placed quarterback Drew Lock on injured reserve Tuesday due to an elbow injury that has had him on the injury list since Week 6.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50656993/ngata-suffered-medical-emergency-home-prior-death",
-   "title": "Ngata suffered medical emergency at home before his death",
-   "url": "https://www.espn.com/nfl/story/_/id/50656993/ngata-suffered-medical-emergency-home-prior-death",
-   "date": "2026-12-01T22:22:04Z",
-   "desc": "Former Baltimore Ravens player Haloti Ngata suffered a medical emergency and died at his Utah home, according to the Summit County Sheriff's Department.",
    "who": "NFL"
   },
   {
@@ -348,14 +356,6 @@
    "date": "2026-12-01T17:27:35Z",
    "desc": "Ranking each team's remaining schedule and how it might impact every position's fantasy performance.",
    "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50648733/week-13-seven-things-solak-thinks-mendoza-gibbs-mvp",
-   "title": "Seven things Solak thinks for NFL Week 13: Takes on Mendoza, Gibbs, Steelers, more",
-   "url": "https://www.espn.com/nfl/story/_/id/50648733/week-13-seven-things-solak-thinks-mendoza-gibbs-mvp",
-   "date": "2026-12-01T17:21:21Z",
-   "desc": "Get ready for Week 13 with takes on Fernando Mendoza's first three starts, Jahmyr Gibbs' incredible season, the Seahawks' QB conundrum and more.",
-   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
