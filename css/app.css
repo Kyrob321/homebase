@@ -240,6 +240,9 @@ details { margin-top: 8px; }
 .vthumb { position: relative; width: 132px; aspect-ratio: 16 / 9; border-radius: calc(var(--r) * 0.5); overflow: hidden; background: var(--card2); flex: none; }
 .vthumb img { width: 100%; height: 100%; object-fit: cover; }
 .vthumb.big { width: 100%; border-radius: 0; }
+.vprog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0,0,0,.45); }
+.vprog i { display: block; height: 100%; background: #ff3b30; }
+.resume { color: var(--accent); font-weight: 600; }
 .new-dot { position: absolute; left: 6px; top: 6px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 5px; border-radius: 5px; }
 .playglyph { position: absolute; inset: 0; display: grid; place-items: center; }
 .playglyph .ic { width: 56px; height: 56px; color: #fff; background: rgba(0,0,0,.45); border-radius: 50%; padding: 14px 12px 14px 16px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }

@@ -40,13 +40,31 @@ export function unseenCount() {
   return videos().list.filter((v) => !s.has(v.id) && Date.parse(v.date) > week).length;
 }
 
+// Where you stopped in each video, so it picks up there next time. Kept on this phone.
+const POS = 'homebase.yt.pos';
+const positions = () => { try { return JSON.parse(localStorage.getItem(POS) || '{}'); } catch { return {}; } };
+export function savedPos(id) { return positions()[id] || null; }
+function setPos(id, t, d) {
+  const all = positions();
+  if (!t || t < 5 || (d && t > d - 15)) delete all[id]; // barely started, or finished
+  else all[id] = { t: Math.floor(t), d: Math.floor(d || 0), at: Date.now() };
+  const keep = Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, 300);
+  try { localStorage.setItem(POS, JSON.stringify(Object.fromEntries(keep))); } catch {}
+}
+const clockOf = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
 export function videoRow(v, s = seen()) {
   const fresh = !s.has(v.id) && Date.parse(v.date) > Date.now() - 7 * 86400e3;
   return `<a class="row video" href="#/watch/${e(v.id)}">
-    <div class="vthumb">${img(v.thumb, '', v.title)}${fresh ? '<span class="new-dot">NEW</span>' : ''}</div>
+    <div class="vthumb">${img(v.thumb, '', v.title)}${fresh && !savedPos(v.id) ? '<span class="new-dot">NEW</span>' : ''}${progressBar(v.id)}</div>
     <div class="grow"><div class="title two">${e(v.title)}</div>
-    <div class="muted tiny">${e([v.channel, ago(v.date), v.views ? `${fmtViews(v.views)} views` : ''].filter(Boolean).join(' · '))}</div></div>
+    <div class="muted tiny">${savedPos(v.id) ? `<b class="resume">Resume at ${clockOf(savedPos(v.id).t)}</b> · ` : ''}${e([v.channel, ago(v.date), v.views ? `${fmtViews(v.views)} views` : ''].filter(Boolean).join(' · '))}</div></div>
   </a>`;
+}
+
+export function progressBar(id) {
+  const p = savedPos(id);
+  return p && p.d ? `<span class="vprog"><i style="width:${Math.min(100, Math.round((p.t / p.d) * 100))}%"></i></span>` : '';
 }
 
 const fmtViews = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n));
@@ -124,10 +142,21 @@ function loadApi() {
 }
 
 let ytPlayer = null;
+let ytId = null;
+let ytTimer = null;
+function savePlayer() {
+  try { if (ytPlayer && ytId && ytPlayer.getCurrentTime) setPos(ytId, ytPlayer.getCurrentTime(), ytPlayer.getDuration()); } catch {}
+}
 export function stopVideo() {
+  savePlayer();
+  clearInterval(ytTimer);
   try { ytPlayer?.destroy(); } catch {}
   ytPlayer = null;
+  ytId = null;
 }
+// Save when the app goes to the background or closes, too.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') savePlayer(); });
+addEventListener('pagehide', savePlayer);
 
 export function renderVideo(id) {
   const all = [...videos().list, ...suggested().groups.flatMap((g) => g.list)];
@@ -143,6 +172,8 @@ export function renderVideo(id) {
         <a class="back" href="#/watch">${icon('back')} Watch</a>
         <h1>${e(v.title)}</h1>
         <div class="muted small">${e([v.channel, ago(v.date), v.views ? `${fmtViews(v.views)} views` : ''].filter(Boolean).join(' · '))}</div>
+        ${savedPos(v.id) ? `<p class="muted small">Picking up where you stopped (${clockOf(savedPos(v.id).t)}).</p>` : ''}
+        <details class="desc pip"><summary class="small">Keep watching in other apps</summary><p class="small">Tap the full-screen button in the player, then swipe up to go home. The video should keep playing in a small window you can move around. iPhone decides whether to allow it, so it may not work on every iOS version.</p></details>
         ${v.desc ? `<details class="desc"><summary class="small">Description</summary><p class="small">${e(v.desc)}</p></details>` : ''}
       </div>
     </div>
@@ -165,14 +196,25 @@ export async function mountVideo(root) {
     const YT = await loadApi();
     if (!document.body.contains(box)) return;
     box.innerHTML = '<div id="ytframe"></div>';
+    const resumeAt = savedPos(id)?.t || 0;
+    ytId = id;
     ytPlayer = new YT.Player('ytframe', {
       host: 'https://www.youtube-nocookie.com',
       videoId: id,
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, origin: location.origin },
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, origin: location.origin, start: Math.max(0, resumeAt - 3) },
       events: {
+        onReady: (ev) => {
+          // Let iPhone offer Picture in Picture and full screen for this player.
+          try { ev.target.getIframe().setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); } catch {}
+          clearInterval(ytTimer);
+          ytTimer = setInterval(() => { if (ytPlayer?.getPlayerState?.() === 1) savePlayer(); }, 5000);
+        },
         // When a video ends, remove YouTube's player before it can show its suggestion grid.
         onStateChange: (ev) => {
+          if (ev.data === 2) savePlayer(); // paused
           if (ev.data !== 0) return;
+          setPos(id, 0, 0); // finished: start from the beginning next time
+          ytId = null;
           stopVideo();
           const list = videos().list;
           const k = list.findIndex((x) => x.id === id);

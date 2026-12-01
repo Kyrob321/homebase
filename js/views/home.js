@@ -8,7 +8,7 @@ import { stories } from './bee.js';
 import { allEpisodes, episodeRow } from './listen.js';
 import { savedEpisodes as spotifySaved } from '../spotify.js';
 import * as player from '../player.js';
-import { videos } from './watch.js';
+import { videos, progressBar } from './watch.js';
 import { xPosts, postBody } from './xfeed.js';
 
 // Your Food & Macro Tracker (a Claude Sheet). It updates itself whenever you log a meal with Claude.
@@ -107,7 +107,7 @@ function render(it, have) {
       return `<div class="card fitem">${meta('x', '', it.p.date)}${postBody(it.p)}</div>`;
     case 'video':
       return `<a class="card fitem" href="#/watch/${e(it.v.id)}">${meta('video', it.v.channel, it.v.date)}
-        <div class="vthumb big round">${img(it.v.thumb, '', it.v.title)}<span class="playglyph">${icon('play')}</span></div>
+        <div class="vthumb big round">${img(it.v.thumb, '', it.v.title)}<span class="playglyph">${icon('play')}</span>${progressBar(it.v.id)}</div>
         <div class="title">${e(it.v.title)}</div></a>`;
     case 'bee':
       return `<a class="card fitem" href="#/bee/${it.i}">${meta('bee', it.s.tags[0], it.s.date)}
