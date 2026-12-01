@@ -112,11 +112,15 @@ async function syncFeeds() {
   await save('feeds.json', { updated: new Date().toISOString(), feeds: out });
 }
 
+// Names must really match: a loose search once matched "Max the Meat Guy" to a different show.
+const norm = (t) => String(t || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const sameShow = (a, b) => { const x = norm(a); const y = norm(b); return !!x && !!y && (x === y || x.startsWith(y) || y.startsWith(x)); };
+
 async function findRss(name) {
-  const r = await http(`https://itunes.apple.com/search?media=podcast&entity=podcast&limit=1&term=${encodeURIComponent(name)}`);
+  const r = await http(`https://itunes.apple.com/search?media=podcast&entity=podcast&limit=10&term=${encodeURIComponent(name)}`);
   const j = await r.json();
-  const hit = j.results?.[0];
-  if (!hit?.feedUrl) throw new Error(`no podcast found for "${name}"`);
+  const hit = (j.results || []).find((h) => h.feedUrl && sameShow(h.collectionName, name));
+  if (!hit) throw Object.assign(new Error(`"${name}" isn't listed outside Spotify`), { spotifyOnly: true });
   return { rss: hit.feedUrl, image: hit.artworkUrl600 || hit.artworkUrl100 || '', title: hit.collectionName };
 }
 
@@ -150,7 +154,7 @@ async function syncPodcasts() {
       let rss = s.rss;
       let found = {};
       if (!rss) {
-        found = old?.rss ? { rss: old.rss } : await findRss(s.search);
+        found = old?.rss && sameShow(old.title, s.search) ? { rss: old.rss } : await findRss(s.search);
         rss = found.rss;
       }
       const r = await http(rss);
@@ -179,7 +183,8 @@ async function syncPodcasts() {
       log(`podcast ${key} (${out.at(-1).title}): ${out.at(-1).episodes.length} episodes, ${out.at(-1).downloadable ? 'downloads OK' : 'host blocks downloads'}`);
     } catch (e) {
       log(`podcast ${key} FAILED: ${e.message}`);
-      out.push(old ? { ...old, stale: true } : { key, title: s.search || s.rss, spotify: s.spotify || '', episodes: [], stale: true });
+      if (e.spotifyOnly) out.push({ key, title: s.search, spotify: s.spotify || '', episodes: [], spotifyOnly: true });
+      else out.push(old && sameShow(old.title, s.search || old.title) ? { ...old, stale: true } : { key, title: s.search || s.rss, spotify: s.spotify || '', episodes: [], stale: true });
     }
   }
   await save('podcasts.json', { updated: new Date().toISOString(), shows: out });

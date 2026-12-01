@@ -77,6 +77,7 @@ export async function renderListen() {
     ${eps.length ? `<div class="card list">${eps.slice(0, 25).map((ep) => episodeRow(ep, have)).join('')}</div>${endCard('episodes')}`
       : `<div class="card pad"><p class="small">${shows.length ? 'No episodes saved yet. Open Homebase with signal to check for new ones.'
         : 'No podcasts added yet. Add show names to <code>config/podcasts.json</code> in the repo (or ask Claude to), and new episodes will sync automatically.'}</p></div>`}
+    ${(() => { const only = shows.filter((x) => x.spotifyOnly && x.spotify); return only.length ? `<h2>Only on Spotify</h2><div class="card pad"><p class="muted small">These shows don't publish a public feed, so new episodes show up under From Spotify and on Home instead.</p><div class="chips">${only.map((x) => `<a class="chip" href="https://open.spotify.com/show/${e(x.spotify)}" target="_blank" rel="noopener">${e(x.title)} ↗</a>`).join('')}</div></div>` : ''; })()}
     ${spotifyBlock()}
     <p class="muted tiny">${icon('download')} saves an episode on this phone for offline. Some podcasts' servers don't allow that from a web app; those show a <b>Spotify</b> button instead, which opens the show in Spotify so you can download the episode there.</p>`;
 }
