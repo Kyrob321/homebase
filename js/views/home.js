@@ -6,6 +6,7 @@ import { teams, state, lastSync } from '../data.js';
 import { gameLine } from './sports.js';
 import { gameDayCard } from './gameday.js';
 import { laterBtn } from '../later.js';
+import { macroCard } from './private.js';
 import { stories } from './bee.js';
 import { allEpisodes, episodeRow } from './listen.js';
 import { savedEpisodes as spotifySaved } from '../spotify.js';
@@ -137,6 +138,7 @@ export async function renderHome() {
     </div>
     <div class="quick"><a class="chip bereal" href="${MEALS_URL}" target="_blank" rel="noopener">${icon('food')} Food log</a><button class="chip bereal" data-bereal>${icon('camera')} Open BeReal</button></div>
     ${gameDayCard()}
+    ${await macroCard().catch(() => '')}
     ${get().feed.games ? gamesStrip() : ''}
     ${list.length ? list.map((it) => render(it, have)).join('')
       : `<div class="card empty">${icon('sparkle')}<p>${synced ? 'Nothing new right now.' : 'Nothing saved yet.'}</p><p class="muted small">${synced ? 'Check the other pages, or loosen your filters in Tune.' : 'Open Homebase with signal once and it saves everything for offline.'}</p></div>`}

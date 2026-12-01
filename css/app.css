@@ -259,6 +259,26 @@ details { margin-top: 8px; }
 .watch-info h1 { font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; margin: 10px 0 6px; }
 .desc p { white-space: pre-wrap; color: var(--muted); }
 
+/* macro ring */
+.macro { display: flex; align-items: center; gap: 16px; }
+.ring { position: relative; width: 112px; height: 112px; flex: none; }
+.ring svg { width: 100%; height: 100%; }
+.ring-bg { fill: none; stroke: var(--card2); stroke-width: 11; }
+.ring-fg { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; transition: stroke-dasharray .6s ease; }
+.ring-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ring-mid b { font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ring-mid span { font-size: 11px; color: var(--muted); }
+.macro-bars { display: flex; flex-direction: column; gap: 7px; }
+.mb-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.mb-top i { font-style: normal; color: var(--muted); font-weight: 400; }
+.mb-bar { height: 6px; border-radius: 99px; background: var(--card2); overflow: hidden; }
+.mb-bar i { display: block; height: 100%; background: var(--win); border-radius: 99px; }
+.mb-bar.over i { background: var(--loss); }
+.macro-setup { display: flex; align-items: center; gap: 12px; }
+.macro-setup > .ic:first-child { color: var(--accent); }
+.macro-lock b { display: flex; align-items: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .ring-fg { transition: none; } }
+
 /* save for later */
 .save-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--muted); flex: none; margin-left: 2px; }
 .save-btn .ic { width: 19px; height: 19px; }

@@ -36,7 +36,9 @@ export function gameDayCard() {
   if (!gd || !get().feed.games) { root.classList.remove('gameday'); return ''; }
   const { t, g } = gd;
   root.classList.add('gameday');
-  root.style.setProperty('--gameday', t.color || '#4f7cff');
+  // Use the team's brighter color for small marks, so navy doesn't vanish on a dark screen.
+  const lum = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return 0; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+  root.style.setProperty('--gameday', lum(t.color) < 0.3 && lum(t.alt) > lum(t.color) ? t.alt : t.color || '#4f7cff');
   const hide = get().spoilers && !revealed.has(g.id);
   const score = g.me?.score != null && g.opp?.score != null
     ? (hide ? `<button class="reveal" data-reveal="${e(g.id)}">${icon('lock')} Score hidden · tap</button>` : `<div class="gd-score">${e(g.me.score)}<i>–</i>${e(g.opp.score)}</div>`) : '';

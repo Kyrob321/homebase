@@ -7,6 +7,7 @@ const KEY = 'homebase.settings.v1';
 // What can appear in the Home feed. Each also has its own page.
 export const SOURCES = {
   games: 'Games (live, today, results)',
+  macros: 'Macro ring (private)',
   x: 'Posts on X',
   videos: 'New videos from creators',
   bee: 'The Babylon Bee',
@@ -16,7 +17,7 @@ export const SOURCES = {
 };
 
 export const DEFAULTS = {
-  feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: true },
+  feed: { games: true, macros: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: true },
   schema: 2,
   feedDays: 3,
   podcastsMax: 8,

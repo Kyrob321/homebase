@@ -14,6 +14,7 @@ import { renderTune, mountTune } from './views/tune.js';
 import { renderDev, mountDev } from './views/dev.js';
 import { MEALS_URL } from './views/home.js';
 import { renderLater, renderSavedStory } from './views/later.js';
+import { renderPrivate, mountPrivate, mountMacro } from './views/private.js';
 import * as later from './later.js';
 import * as player from './player.js';
 import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount } from './views/watch.js';
@@ -30,6 +31,7 @@ function renderMore() {
   const item = (href, ic, label, sub) => `<a class="row nav-row" href="${href}"><span class="nav-ic">${icon(ic)}</span><div class="grow"><div>${label}</div>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${icon('chevron')}</a>`;
   return `<h1 class="page-title">More</h1>
     <div class="card list">
+      ${item('#/private', 'lock', 'Private lane', 'Macro ring and other private cards, locked to this phone')}
       ${item('#/later', 'bookmark', 'Saved for later', 'Articles, videos, news and episodes you saved')}
       ${item('#/x', 'bird', 'X', 'Posts from accounts you follow')}
       <a class="row nav-row" href="${MEALS_URL}" target="_blank" rel="noopener"><span class="nav-ic">${icon('food')}</span><div class="grow"><div>Food &amp; Macro Tracker</div><div class="muted tiny">Your live meal log in Claude</div></div>${icon('out')}</a>
@@ -50,7 +52,7 @@ function renderMore() {
 }
 
 const ROUTES = [
-  [/^$|^home$/, 'home', () => renderHome(), (r, rr) => mountListen(r, rr)],
+  [/^$|^home$/, 'home', () => renderHome(), (r, rr) => { mountListen(r, rr); mountMacro(r, rr); }],
   [/^sports$/, 'sports', () => renderSports()],
   [/^watch$/, 'watch', () => renderWatch(), mountWatch],
   [/^watch\/([\w-]+)$/, 'watch', (m) => renderVideo(m[1]), mountVideo],
@@ -60,6 +62,7 @@ const ROUTES = [
   [/^listen$/, 'listen', () => renderListen(), mountListen],
   [/^more$/, 'more', () => renderMore()],
   [/^later$/, 'more', () => renderLater()],
+  [/^private$/, 'more', () => renderPrivate(), mountPrivate],
   [/^later\/bee\/(.+)$/, 'more', (m) => renderSavedStory(decodeURIComponent(m[1]))],
   [/^x$/, 'more', () => renderXFeed(), mountXFeed],
   [/^x\/archive$/, 'more', () => renderX(), mountX],

@@ -1,6 +1,7 @@
-name: Channel request
+name: Homebase request
 
-# Runs when Homebase's "Add a channel" / "Remove" opens an issue. Only the repo owner's requests count.
+# Runs when Homebase opens a request (channels, phone pairing, Arcade keep/trash, game ideas).
+# Only the repo owner's requests count.
 on:
   issues:
     types: [opened]
@@ -28,15 +29,19 @@ jobs:
       - name: Apply the request
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
-        run: node --max-http-header-size=65536 scripts/channel-request.mjs
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node --max-http-header-size=65536 scripts/channel-request.mjs
+          [ -f channel-result.md ] || node scripts/request.mjs
 
       - name: Save the change
         run: |
-          if git diff --quiet config/youtube.json; then echo "No change"; exit 0; fi
+          git add -A config arcade
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git config user.name "homebase-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config/youtube.json
-          git commit -m "Update YouTube channels (request #${{ github.event.issue.number }})"
+          git commit -m "Homebase request #${{ github.event.issue.number }}"
+          git pull -q --rebase origin main
           git push
 
       - name: Reply, close, and republish
@@ -46,5 +51,5 @@ jobs:
           NUMBER: ${{ github.event.issue.number }}
         run: |
           gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file channel-result.md
-          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
+          [ -f keep-open ] || gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
           gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main

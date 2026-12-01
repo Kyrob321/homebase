@@ -1,0 +1,4 @@
+{
+  "_help": "Public keys of phones paired with the Private lane (Homebase → More → Private lane → Pair this phone). Public halves only; each phone keeps its private key to itself. Added and removed by owner-only GitHub requests.",
+  "keys": []
+}
