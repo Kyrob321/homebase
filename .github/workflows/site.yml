@@ -54,7 +54,8 @@ jobs:
           # Optional: suggested videos (free Google key) and X posts (paid X API).
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           X_BEARER_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.X_BEARER_TOKEN || '' }}
-        run: node scripts/sync.mjs
+        # YouTube pages send very large headers; allow them.
+        run: node --max-http-header-size=65536 scripts/sync.mjs
 
       - name: Stamp app version
         run: sed -i "s/__BUILD__/$(cat index.html arcade.html css/*.css js/*.js js/*/*.js | sha1sum | cut -c1-10)/" sw.js
