@@ -4,7 +4,7 @@ import { get, cache } from './store.js';
 import { fetchTeam } from './sources/espn.js';
 import * as spotify from './spotify.js';
 
-const FILES = ['teams', 'feeds', 'podcasts', 'youtube', 'x', 'meta'];
+const FILES = ['teams', 'feeds', 'podcasts', 'youtube', 'x', 'meta', 'church'];
 export const state = { teams: null, feeds: null, podcasts: null, youtube: null, x: null, meta: null, live: {}, online: navigator.onLine, loading: false, log: [] };
 
 const subs = new Set();

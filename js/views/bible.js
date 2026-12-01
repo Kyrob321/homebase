@@ -2,6 +2,7 @@
 import { get, set } from '../store.js';
 import { e, icon, toast } from '../ui.js';
 import * as B from '../bible.js';
+import { sermonsFor, indexSermons } from './church.js';
 
 const sizeVar = () => `--bsize:${get().bible.size}px`;
 const NT = 40;
@@ -47,6 +48,7 @@ export async function renderBible() {
     ${last ? `<a class="card row nav-row" href="${B.refHash(last)}"><span class="nav-ic">${icon('paper')}</span><div class="grow"><div>Continue reading</div><div class="muted tiny">${e(await B.refLabel(last))}</div></div>${icon('chevron')}</a>` : ''}
     <div class="card list">
       <a class="row nav-row" href="#/bible/notes"><span class="nav-ic">${icon('bookmark')}</span><div class="grow"><div>Notes</div><div class="muted tiny">Today's sermon notes and notes on verses</div></div>${icon('chevron')}</a>
+      <a class="row nav-row" href="#/bible/sermons"><span class="nav-ic">${icon('headphones')}</span><div class="grow"><div>New Life sermons</div><div class="muted tiny">Every Gladstone sermon by passage</div></div>${icon('chevron')}</a>
       <a class="row nav-row" href="#/bible/search"><span class="nav-ic">${icon('search')}</span><div class="grow"><div>Search the Bible</div><div class="muted tiny">Words, "a phrase", or a Strong's number like G25</div></div>${icon('chevron')}</a>
     </div>
     <h2 class="bk-h">Old Testament</h2><div class="books">${list.slice(0, NT - 1).map(bookBtn).join('')}</div>
@@ -134,11 +136,14 @@ export async function renderChapter(b, c, v) {
   try { mhc = (await B.commentary(b)).ch[c - 1]; } catch { mhc = null; }
   const notes = await B.notes();
   B.setLastRead({ b, c, v: 0 });
+  await indexSermons().catch(() => []);
+  const preached = sermonsFor(b, c);
   const prev = c > 1 ? `#/bible/${b}/${c - 1}` : b > 1 ? `#/bible/${b - 1}/${list[b - 2].c}` : '';
   const next = c < bk.c ? `#/bible/${b}/${c + 1}` : b < 66 ? `#/bible/${b + 1}/1` : '';
   return `${lockBanner()}
     <div class="rd-top"><a class="back" href="#/bible">${icon('back')} Bible</a><button class="rd-title" id="pick">${e(bk.n)} ${c} ${icon('down')}</button><button class="iconbtn" data-church aria-label="${B.churchOn() ? 'Leave church mode' : 'Church mode'}">${icon(B.churchOn() ? 'sun' : 'moon')}</button></div>
     ${mhc?.outline?.length ? `<p class="outline">${mhc.outline.map(e).join(' · ')}</p>` : ''}
+    ${preached.length ? `<p class="preached">${icon('headphones')} New Life preached on this: ${preached.slice(0, 3).map((x) => `<a href="${e(x.link)}" target="_blank" rel="noopener">${e(x.passage)}, ${e(new Date(x.date).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }))}</a>`).join(' · ')}</p>` : ''}
     <article class="reader" style="${sizeVar()}" data-b="${b}" data-c="${c}" data-target="${v || ''}">
       ${verses.map((t, i) => verseHtml(t, i + 1, !!notes[B.verseKey(b, c, i + 1)])).join('')}
     </article>
@@ -335,13 +340,14 @@ export async function renderNotes() {
   const todayK = B.dayKey();
   let list = [];
   try { list = await B.books(); } catch { /* not saved yet */ }
-  const verseNotes = Object.entries(n).filter(([k]) => !k.startsWith('day:')).sort((a, b) => b[1].at - a[1].at);
+  const verseNotes = Object.entries(n).filter(([k]) => /^\d+\.\d+\.\d+$/.test(k)).sort((a, b) => b[1].at - a[1].at);
   const days = Object.entries(n).filter(([k]) => k.startsWith('day:') && k !== todayK).sort((a, b) => b[0].localeCompare(a[0]));
   const vRow = ([k, v]) => { const [b, c, vv] = k.split('.').map(Number); return `<a class="row xr" href="#/bible/${b}/${c}/${vv}"><b>${e(list[b - 1]?.a || '')} ${c}:${vv}</b><span>${e(v.t)}</span></a>`; };
   const dRow = ([k, v]) => `<details class="row dnote"><summary><b>${e(new Date(k.slice(4) + 'T12:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}</b> <span class="muted">${e(v.t.slice(0, 60))}</span></summary><p>${e(v.t)}</p></details>`;
   return `${lockBanner()}<a class="back" href="#/bible">${icon('back')} Bible</a>
     <h1 class="page-title">Notes</h1>
-    <div class="card pad"><b>Today</b><textarea class="input note-ta" id="dayNote" rows="7" placeholder="Sermon notes. Saves as you type.">${e(n[todayK]?.t || '')}</textarea></div>
+    <div class="card pad"><b>Today</b><textarea class="input note-ta" id="dayNote" rows="7" placeholder="Sermon notes. Saves as you type.">${e(n[todayK]?.t || '')}</textarea>
+      <input class="input" id="carryIn" maxlength="140" value="${e(n['carry:' + todayK.slice(4)]?.t || '')}" placeholder="One line to carry into the week (shows on Monday)"></div>
     ${verseNotes.length ? `<h2>On verses</h2><div class="card list">${verseNotes.map(vRow).join('')}</div>` : ''}
     ${days.length ? `<h2>Earlier days</h2><div class="card list">${days.map(dRow).join('')}</div>` : ''}
     <button class="btn ghost" id="exportBtn">${icon('download')} Export notes</button>
@@ -353,16 +359,8 @@ export function mountNotes(root) {
   let t = 0;
   ta?.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => B.setNote(B.dayKey(), ta.value), 400); });
   ta?.addEventListener('blur', () => B.setNote(B.dayKey(), ta.value));
+  const carry = root.querySelector('#carryIn');
+  let t2 = 0;
+  carry?.addEventListener('input', () => { clearTimeout(t2); t2 = setTimeout(() => B.setNote('carry:' + B.dayKey().slice(4), carry.value), 400); });
   root.querySelector('#exportBtn')?.addEventListener('click', () => B.exportNotes());
-}
-
-// ---------- Home card on Sundays (before the service ends)
-export function sundayCard() {
-  const s = get().bible;
-  const now = new Date();
-  if (now.getDay() !== s.day) return '';
-  const [h, m] = s.end.split(':').map(Number);
-  if (now.getHours() * 60 + now.getMinutes() >= h * 60 + m) return '';
-  const last = B.lastRead();
-  return `<a class="card row nav-row sunday-card" href="#/bible${last ? `/${last.b}/${last.c}` : ''}"><span class="nav-ic">${icon('paper')}</span><div class="grow"><div><b>Church today</b></div><div class="muted tiny">New Life Gladstone · church mode turns on at ${e(fmtTime(s.start))}</div></div>${icon('chevron')}</a>`;
 }

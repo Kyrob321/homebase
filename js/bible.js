@@ -71,7 +71,7 @@ const ALIAS = {
   gen: 1, gn: 1, ge: 1, ex: 2, exo: 2, exod: 2, lev: 3, lv: 3, num: 4, nm: 4, nu: 4, deut: 5, dt: 5, deu: 5, josh: 6, jos: 6, jsh: 6,
   judg: 7, jdg: 7, jg: 7, ru: 8, rth: 8, sam: 9, sa: 9, kgs: 11, ki: 11, kg: 11, chr: 13, ch: 13, chron: 13, ezr: 15, neh: 16, ne: 16,
   est: 17, esth: 17, jb: 18, ps: 19, psa: 19, psalm: 19, pss: 19, psm: 19, pr: 20, prov: 20, prv: 20, pro: 20, ecc: 21, eccl: 21, ec: 21, qoh: 21,
-  song: 22, sos: 22, ss: 22, sng: 22, cant: 22, songofsongs: 22, isa: 23, is: 23, jer: 24, jr: 24, lam: 25, la: 25, ezek: 26, eze: 26, ezk: 26,
+  song: 22, sos: 22, ss: 22, sng: 22, cant: 22, songofsongs: 22, songsongs: 22, isa: 23, is: 23, jer: 24, jr: 24, lam: 25, la: 25, ezek: 26, eze: 26, ezk: 26,
   dan: 27, dn: 27, da: 27, hos: 28, ho: 28, jl: 29, joe: 29, am: 30, amo: 30, ob: 31, obad: 31, jon: 32, jnh: 32, mic: 33, mi: 33, nah: 34, na: 34,
   hab: 35, hb: 35, zeph: 36, zep: 36, zp: 36, hag: 37, hg: 37, zech: 38, zec: 38, zc: 38, mal: 39, ml: 39,
   mt: 40, mat: 40, matt: 40, mk: 41, mr: 41, mrk: 41, lk: 42, luk: 42, jn: 43, jhn: 43, joh: 43, ac: 44, act: 44, ro: 45, rom: 45, rm: 45,
@@ -129,12 +129,14 @@ export async function parseRef(input) {
   }
   if (c < 1 || c > book.c) return null;
   if (v && v > book.v[c - 1]) v = book.v[c - 1];
+  // "Matthew 5-7" is a range of chapters
+  if (!v && v2 > c) return { b, c, v: 0, v2: 0, c2: Math.min(v2, book.c) };
   return { b, c, v, v2: v2 > v ? Math.min(v2, book.v[c - 1]) : 0 };
 }
 export async function refLabel(r, short = false) {
   const list = await books();
   const bk = list[r.b - 1];
-  return `${short ? bk.a : bk.n} ${r.c}${r.v ? ':' + r.v + (r.v2 ? '-' + r.v2 : '') : ''}`;
+  return `${short ? bk.a : bk.n} ${r.c}${r.c2 ? '-' + r.c2 : r.v ? ':' + r.v + (r.v2 ? '-' + r.v2 : '') : ''}`;
 }
 export const refHash = (r) => `#/bible/${r.b}/${r.c}${r.v ? '/' + r.v : ''}`;
 export const plain = (t) => String(t || '').replace(/\{[HG]\d+\}/g, '');
@@ -184,6 +186,7 @@ export async function exportNotes() {
   const entries = Object.entries(n).sort((a, b) => (b[1].created || b[1].at) - (a[1].created || a[1].at));
   for (const [k, v] of entries) {
     if (k.startsWith('day:')) lines.push(`== Notes for ${k.slice(4)} ==`);
+    else if (k.startsWith('carry:')) lines.push(`== To carry from ${k.slice(6)} ==`);
     else { const [b, c, vv] = k.split('.').map(Number); lines.push(`== ${list[b - 1]?.n} ${c}:${vv} ==`); }
     lines.push(v.t, '');
   }
@@ -250,3 +253,15 @@ export function applyChurch() {
   keepAwake(on);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') applyChurch(); });
+
+// "Lam 1:1-8; Psalm 137:1-4; Zech 1" -> list of refs (pieces that aren't references are skipped)
+export async function parsePassage(text) {
+  const out = [];
+  let lastBook = null;
+  for (let piece of String(text || '').split(/[;,]/).map((x) => x.trim()).filter(Boolean)) {
+    if (/^\d+(:\d+)?(-\d+)?$/.test(piece) && lastBook) piece = `${lastBook} ${piece}`; // "John 3; 4" style
+    const r = await parseRef(piece).catch(() => null);
+    if (r) { out.push(r); lastBook = (await books())[r.b - 1].n; }
+  }
+  return out;
+}

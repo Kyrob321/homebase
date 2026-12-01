@@ -446,3 +446,17 @@ html.church .reader { color: #e3d9c3; }
 html.church .rd-help, html.church .outline { opacity: .7; }
 html.church .w:active { background: rgba(201,169,110,.25); }
 html.locked #tabs { display: none !important; }
+.brief { border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.brief-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.brief-series { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+.brief-rows { margin: 8px 0 10px; display: grid; gap: 4px; font-size: 16px; }
+.brief .btnrow { gap: 8px; }
+.brief .btnrow .btn { margin: 0; }
+.carry { font: italic 18px/1.4 ui-serif, Georgia, serif; margin: 10px 0 6px; }
+.recap-note { white-space: pre-wrap; color: var(--muted); }
+.leadup .tiny { line-height: 1.35; }
+.preached { font-size: 13px; color: var(--muted); margin: 0 4px 8px; text-align: center; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.preached .ic { width: 14px; height: 14px; }
+.preached a { color: var(--accent); }
+.sermon .title { color: var(--text); }
+#carryIn { margin-top: 10px; }

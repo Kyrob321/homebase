@@ -7,6 +7,7 @@ import { parseFeed, isoDate, textOf, durationSecs } from '../js/sources/rss.js';
 import { syncYouTube } from './youtube.mjs';
 import { syncX } from './x.mjs';
 import { syncArchive } from './archive.mjs';
+import { syncChurch } from './church.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const OUT = new URL('data/', ROOT);
@@ -211,6 +212,7 @@ const results = await Promise.allSettled([
   syncPodcasts(),
   syncYouTube({ http, previous, root: ROOT }).then((d) => save('youtube.json', d), keepLast('youtube.json')),
   syncX({ http, previous, root: ROOT }).then((d) => save('x.json', d), keepLast('x.json')),
+  syncChurch({ http, previous, root: ROOT }).then((d) => save('church.json', d), keepLast('church.json')),
 ]);
 await save('meta.json', { synced: new Date().toISOString() });
 

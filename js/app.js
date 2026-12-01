@@ -21,6 +21,7 @@ import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCoun
 import { renderFind, mountFind } from './views/scene.js';
 import { renderBible, mountBible, renderChapter, mountChapter, renderSearch, mountSearch, renderNotes, mountNotes } from './views/bible.js';
 import { applyChurch, lockActive, lastRead } from './bible.js';
+import { renderSermons, mountSermons } from './views/church.js';
 
 let current = document.getElementById('view');
 
@@ -69,6 +70,7 @@ const ROUTES = [
   [/^bible$/, 'more', () => renderBible(), mountBible],
   [/^bible\/search(?:\/(.*))?$/, 'more', (m) => renderSearch(m[1] != null ? decodeURIComponent(m[1]) : undefined), mountSearch],
   [/^bible\/notes$/, 'more', () => renderNotes(), mountNotes],
+  [/^bible\/sermons$/, 'more', () => renderSermons(), mountSermons],
   [/^bible\/(\d+)\/(\d+)(?:\/(\d+))?$/, 'more', (m) => renderChapter(+m[1], +m[2], +m[3] || 0), mountChapter],
   [/^later$/, 'more', () => renderLater()],
   [/^private$/, 'more', () => renderPrivate(), mountPrivate],

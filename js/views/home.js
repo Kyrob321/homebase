@@ -1,7 +1,7 @@
 // Home: one feed of everything new (X, videos, the Bee, NFL and team news), newest first,
 // with today's games pinned on top. It ends; it never scrolls forever.
 import { e, icon, ago, img, endCard } from '../ui.js';
-import { sundayCard } from './bible.js';
+import { churchCard } from './church.js';
 import { get, muted } from '../store.js';
 import { teams, state, lastSync } from '../data.js';
 import { gameLine } from './sports.js';
@@ -138,7 +138,7 @@ export async function renderHome() {
       <h1>${greeting()}</h1>
     </div>
     <div class="quick"><a class="chip bereal" href="${MEALS_URL}" target="_blank" rel="noopener">${icon('food')} Food log</a><button class="chip bereal" data-bereal>${icon('camera')} Open BeReal</button></div>
-    ${sundayCard()}
+    ${await churchCard().catch(() => '')}
     ${gameDayCard()}
     ${await macroCard().catch(() => '')}
     ${get().feed.games ? gamesStrip() : ''}
