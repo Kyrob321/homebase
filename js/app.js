@@ -41,7 +41,8 @@ function renderMore() {
       ${item('#/tune', 'sliders', 'Tune your feed', 'Home feed, teams, video filters, muted words')}
       ${s.dev.unlocked ? item('#/dev', 'code', 'Developer', 'Theme, sync, alerts, Spotify, storage, backup') : ''}
     </div>
-    <p class="muted tiny center">${s.dev.unlocked ? '' : 'Tip: tap the Homebase logo 7 times for developer mode.'}</p>`;
+    <p class="muted tiny center">${s.dev.unlocked ? '' : 'Tip: tap the Homebase logo 7 times for developer mode.'}</p>
+    <p class="muted tiny center">Version ${document.querySelector('meta[name=build]')?.content.replace('__BUILD__', 'dev') || 'dev'}</p>`;
 }
 
 const ROUTES = [
@@ -148,7 +149,15 @@ render();
 refresh();
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').then(() => log('offline mode ready')).catch((err) => log(`service worker: ${err.message}`));
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then((reg) => { log('offline mode ready'); reg.update().catch(() => {}); }).catch((err) => log(`service worker: ${err.message}`));
+  // When an update has been downloaded and takes over, reload once so it shows right away.
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
 }
 navigator.storage?.persist?.().catch(() => {});
 window.addEventListener('error', (ev) => log(`error: ${ev.message}`));

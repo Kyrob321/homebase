@@ -58,7 +58,9 @@ jobs:
         run: node --max-http-header-size=65536 scripts/sync.mjs
 
       - name: Stamp app version
-        run: sed -i "s/__BUILD__/$(cat index.html arcade.html css/*.css js/*.js js/*/*.js | sha1sum | cut -c1-10)/" sw.js
+        run: |
+          v=$(cat index.html arcade.html css/*.css js/*.js js/*/*.js | sha1sum | cut -c1-7)
+          sed -i "s/__BUILD__/$v/" sw.js index.html
 
       - name: Leave sync tools out of the site
         run: rm -rf node_modules

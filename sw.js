@@ -17,7 +17,8 @@ const APP = [
 ];
 
 self.addEventListener('install', (ev) => {
-  ev.waitUntil(caches.open(SHELL).then((c) => c.addAll(APP)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own cache, so an update always gets the newest files.
+  ev.waitUntil(caches.open(SHELL).then((c) => c.addAll(APP.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (ev) => {
