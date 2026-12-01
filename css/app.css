@@ -241,7 +241,8 @@ details { margin-top: 8px; }
 .desc p { white-space: pre-wrap; color: var(--muted); }
 
 /* home feed */
-.chip.bereal { display: inline-flex; align-items: center; gap: 6px; margin: 2px 2px 14px; font-weight: 600; }
+.quick { display: flex; gap: 8px; margin: 2px 2px 14px; }
+.chip.bereal { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .chip.bereal .ic { width: 17px; height: 17px; }
 button.nav-row { width: 100%; text-align: left; }
 .strip { display: flex; gap: 10px; overflow-x: auto; margin: 6px calc(var(--pad) * -1) 14px; padding: 2px var(--pad); scroll-snap-type: x mandatory; scrollbar-width: none; }

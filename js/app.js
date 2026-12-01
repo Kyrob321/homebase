@@ -12,6 +12,7 @@ import { renderX, mountX } from './views/x.js';
 import { renderXFeed, mountXFeed } from './views/xfeed.js';
 import { renderTune, mountTune } from './views/tune.js';
 import { renderDev, mountDev } from './views/dev.js';
+import { MEALS_URL } from './views/home.js';
 import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount } from './views/watch.js';
 
 let current = document.getElementById('view');
@@ -27,6 +28,7 @@ function renderMore() {
   return `<h1 class="page-title">More</h1>
     <div class="card list">
       ${item('#/listen', 'headphones', 'Listen', 'Podcasts and Spotify')}
+      <a class="row nav-row" href="${MEALS_URL}" target="_blank" rel="noopener"><span class="nav-ic">${icon('food')}</span><div class="grow"><div>Food &amp; Macro Tracker</div><div class="muted tiny">Your live meal log in Claude</div></div>${icon('out')}</a>
       <button class="row nav-row" data-bereal><span class="nav-ic">${icon('camera')}</span><div class="grow"><div>BeReal</div><div class="muted tiny">Opens the BeReal app</div></div>${icon('out')}</button>
       ${item('#/x/archive', 'archive', 'My X archive', 'Your own posts and likes, offline')}
     </div>

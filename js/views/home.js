@@ -10,6 +10,9 @@ import * as player from '../player.js';
 import { videos } from './watch.js';
 import { xPosts, postBody } from './xfeed.js';
 
+// Your Food & Macro Tracker (a Claude Sheet). It updates itself whenever you log a meal with Claude.
+export const MEALS_URL = 'https://claude.ai/artifact/3AoZWmqkyRbCC8GvMLpWyy';
+
 function greeting() {
   const h = new Date().getHours();
   return h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
@@ -94,7 +97,7 @@ export async function renderHome() {
       <div class="muted small">${e(new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}</div>
       <h1>${greeting()}</h1>
     </div>
-    <button class="chip bereal" data-bereal>${icon('camera')} Open BeReal</button>
+    <div class="quick"><a class="chip bereal" href="${MEALS_URL}" target="_blank" rel="noopener">${icon('food')} Food log</a><button class="chip bereal" data-bereal>${icon('camera')} Open BeReal</button></div>
     ${get().feed.games ? gamesStrip() : ''}
     ${list.length ? list.map((it) => render(it, have)).join('')
       : `<div class="card empty">${icon('sparkle')}<p>${synced ? 'Nothing new right now.' : 'Nothing saved yet.'}</p><p class="muted small">${synced ? 'Check the other pages, or loosen your filters in Tune.' : 'Open Homebase with signal once and it saves everything for offline.'}</p></div>`}
