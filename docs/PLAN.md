@@ -47,3 +47,11 @@ Private lane · Weekly Arcade game
 - Weekly builds also obey config/arcade.json "autoBuild" (Arcade switch). Currently off.
 - Game quality standard: docs/tasks/weekly-game.md; shared kit arcade/_kit/kit.js; assets via
   scripts/assets/kenney.sh and scripts/assets/render-sprite.py (Blender as bpy).
+
+## Church side (replacing Blue Letter Bible), started Dec 1
+- Round 1 ideas page: https://claude.ai/artifact/JbUaXB2ydvfL69YpgdM6rL (owner-only). Waiting on picks.
+- Facts: New Life Church (newlifenw.com) has West Linn, Oregon City, Gladstone and Wilsonville campuses;
+  sermons are posted after the service with passage, pastor, audio, video and a talk sheet; series "One Story".
+  newlifenw.com is blocked from Claude's sandbox but reachable from GitHub Actions.
+- Free offline text: BSB (public domain since 2023), KJV, WEB. Original-language data: STEPBible (CC BY 4.0).
+  NIV/ESV can't be bundled. Notes and prayers belong in the Private lane; church audio/talk sheets are linked, not copied.
