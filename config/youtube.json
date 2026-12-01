@@ -1,14 +1,32 @@
 {
-  "_help": "Creators to follow. Use a 'handle' (like @theoffice), a 'channel' id (UC...), or a 'playlist' id (PL...). Optional 'include' keeps only videos whose title/description mention one of those words. 'alerts' decides which new videos send a phone alert.",
+  "_help": "Creators you follow (Watch → Following, Home feed, alerts). Use a 'handle' (like @theoffice), a 'channel' id (UC...), or a 'playlist' id (PL...). Optional 'include' keeps only videos whose title/description mention one of those words.",
   "keepPerChannel": 12,
   "channels": [
-    { "handle": "@theoffice", "name": "The Office" }
+    { "handle": "@theoffice", "name": "The Office" },
+    { "handle": "@nickdigiovanni", "name": "Nick DiGiovanni" },
+    { "handle": "@the_fat_electrician", "name": "The Fat Electrician" }
   ],
-  "_topics": "Suggested videos ('For you'): only these topics, with YouTube SafeSearch on strict. Needs the free YOUTUBE_API_KEY secret.",
+  "_topics": "Watch → For you: only these topics, each built from a few hand-picked channels. No API key needed. Same filters as everything else.",
   "topics": [
-    { "name": "The Office", "query": "The Office US funny clips", "count": 12 }
+    {
+      "name": "More of The Office",
+      "count": 12,
+      "perChannel": 6,
+      "channels": [
+        { "handle": "@officeladies", "name": "Office Ladies" },
+        { "handle": "@OfficeLadiesPod", "name": "Office Ladies" }
+      ]
+    },
+    {
+      "name": "More from Nick",
+      "count": 8,
+      "perChannel": 8,
+      "channels": [
+        { "handle": "@nickskitchen", "name": "Nick's Kitchen" },
+        { "handle": "@NicksKitchenOfficial", "name": "Nick's Kitchen" }
+      ]
+    }
   ],
-  "suggestEveryHours": 6,
   "alerts": {
     "skipShorts": true,
     "maxFlag": 0.35,

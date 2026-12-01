@@ -12,12 +12,12 @@ Works offline. Whenever the phone has signal it saves the latest copy; with no s
 ## Clean video and post filtering
 - Videos play inside Homebase with YouTube's suggestions turned off; when a video ends the player is removed before YouTube's suggestion grid appears.
 - Clean mode word list, Hide Shorts, and a thumbnail check (a small image model that runs on GitHub's computer during sync, no AI service) hide revealing or suggestive videos and X images. Adjust in Tune.
-- "For you" suggestions come only from the topics in `config/youtube.json`, searched with YouTube SafeSearch on strict.
+- "For you" suggestions come only from the topics in `config/youtube.json`, each built from a few hand-picked channels (no key needed). A topic can optionally use YouTube search instead (SafeSearch strict) with a `YOUTUBE_API_KEY` secret.
 
 ## Optional keys (repository secrets)
 | Secret | What it turns on | Cost |
 |---|---|---|
-| `YOUTUBE_API_KEY` | "For you" suggested videos | Free (Google Cloud, YouTube Data API v3) |
+| `YOUTUBE_API_KEY` | Optional search-based "For you" topics (not needed by default) | Free (Google Cloud, YouTube Data API v3) |
 | `X_BEARER_TOKEN` | Posts from X accounts in `config/x.json` | X charges for API use |
 | `VAPID_PRIVATE_KEY` + `PUSH_SUBSCRIPTIONS` | Phone alerts for new videos | Free |
 

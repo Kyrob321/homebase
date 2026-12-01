@@ -82,8 +82,8 @@ export function renderWatch() {
     const total = groups.reduce((n, g) => n + g.list.length, 0);
     return `<h1 class="page-title">Watch</h1>${tabs}
       ${total ? groups.map((g) => `<h2>${e(g.topic)}</h2><div class="card list">${g.list.map((v) => videoRow(v, s)).join('')}</div>`).join('')
-        : `<div class="card pad small">${state.youtube?.suggested?.length ? 'Nothing left after your filters.' : 'Suggestions come only from topics you choose. Tell Claude what you like (for example "The Office clips"), and add the free YouTube key described in the setup notes.'}</div>`}
-      ${total ? endCard('videos', `${hidden ? `${hidden} hidden by your filters. ` : ''}New picks arrive every few hours.`) : ''}`;
+        : `<div class="card pad small">${state.youtube?.suggested?.length ? 'Nothing left after your filters.' : 'Suggestions come only from topics you choose, built from a few hand-picked channels. Tell Claude what you like and they'll show up here.'}</div>`}
+      ${total ? endCard('videos', `${hidden ? `${hidden} hidden by your filters. ` : ''}New picks arrive as these channels post.`) : ''}`;
   }
   const { list, hidden } = videos();
   const channels = (state.youtube?.channels || []).filter((c) => !get().youtube.channelsOff.includes(c.key));
