@@ -12,6 +12,26 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/sorry-excuse-for-a-man-eats-candy-cane-without-shaping-it-into-prison-shank",
+   "title": "Sorry Excuse For A Man Eats Candy Cane Without Shaping It Into Prison Shank",
+   "url": "https://babylonbee.com/news/sorry-excuse-for-a-man-eats-candy-cane-without-shaping-it-into-prison-shank/",
+   "date": "2026-12-01T22:06:14.000Z",
+   "summary": "SPRINGFIELD, MO — A so-called \"man\" reportedly ate a candy cane this afternoon without slowly shaping the long end into a deadly prison shank.",
+   "tags": [
+    "Life"
+   ]
+  },
+  {
+   "id": "https://babylonbee.com/news/joseph-exhausted-after-spending-two-hours-installing-car-seat-on-donkey",
+   "title": "Joseph Exhausted After Spending Two Hours Installing Car Seat On Donkey",
+   "url": "https://babylonbee.com/news/joseph-exhausted-after-spending-two-hours-installing-car-seat-on-donkey/",
+   "date": "2026-12-01T21:50:39.000Z",
+   "summary": "BETHLEHEM — Joseph of Nazareth reportedly spent the better part of his day installing Baby Jesus' infant car seat onto the family donkey.",
+   "tags": [
+    "Scripture"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/heaven-clarifies-god-promised-not-to-flood-whole-earth-but-la-is-fair-game",
    "title": "Heaven Clarifies God Promised Not To Flood Whole Earth, But L.A. Is Fair Game",
    "url": "https://babylonbee.com/news/heaven-clarifies-god-promised-not-to-flood-whole-earth-but-la-is-fair-game/",
@@ -63,6 +83,14 @@
   }
  ],
  "news": [
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50656993/ngata-suffered-medical-emergency-home-prior-death",
+   "title": "Ngata suffered medical emergency at home prior to his death",
+   "url": "https://www.espn.com/nfl/story/_/id/50656993/ngata-suffered-medical-emergency-home-prior-death",
+   "date": "2026-12-01T21:54:24Z",
+   "desc": "Former Baltimore Ravens player Haloti Ngata suffered a medical emergency and died at his Utah home, according to the Summit County Sheriff's Department.",
+   "who": "NFL"
+  },
   {
    "id": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
    "title": "2026 NFL playoff picture: Chances to make it, risers and fallers after Week 12",
@@ -353,6 +381,13 @@
   }
  ],
  "podcasts": [
+  {
+   "id": "8cfc56bc-b554-4fc7-8bd5-e704da4c54d0",
+   "title": "American Glory - The Pattern of Black Violence Nobody Will Name",
+   "show": "The NXR Podcast",
+   "date": "2026-12-01T22:00:01.000Z",
+   "summary": "To watch all of the conference sessions Right Now Ad Free Download and Subscribe to the NXR+ App for Android and Apple here: https://onelink.to/8d3fhu Go to: https://newchristianright.com/conference/ And sign up for next year's conference. SPONSORS: Try Black Forest NMN (Anti-Aging & NAD+): (BUY ONE"
+  },
   {
    "id": "72453ee6-eda6-11f1-a7ee-db9b51206534",
    "title": "Ep. 2113 - The Washington Post Praises Cross-Dressing Afghan Boys",
