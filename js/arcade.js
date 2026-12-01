@@ -154,7 +154,7 @@ function request(title, body) {
 
 function play(g) {
   if (!navigator.onLine && !localStorage.getItem(verKey(g.id))) return toast('Save this game for offline first');
-  stage.innerHTML = `<iframe src="${e(g.path)}index.html" allow="autoplay; fullscreen" title="${e(g.name)}"></iframe>`;
+  stage.innerHTML = `<iframe src="${e(g.path)}index.html${e(g.query || '')}" allow="autoplay; fullscreen" title="${e(g.name)}"></iframe>`;
   stage.hidden = false;
   exit.hidden = false;
   document.body.style.overflow = 'hidden';

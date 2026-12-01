@@ -81,7 +81,7 @@ self.addEventListener('fetch', (ev) => {
     if (path.startsWith('data/')) {
       ev.respondWith(networkFirst(req, DATA, url.origin + url.pathname));
     } else if ((path.startsWith('games/') && path !== 'games/games.json') || path.startsWith('arcade/')) {
-      ev.respondWith(cacheFirst(req, GAMES, url.origin + url.pathname + url.search));
+      ev.respondWith(cacheFirst(req, GAMES, url.origin + url.pathname + (/(\.html|\/)$/.test(url.pathname) ? '' : url.search)));
     } else {
       const key = req.mode === 'navigate' ? new URL(path.startsWith('arcade') ? 'arcade.html' : path === 'transfer.html' ? 'transfer.html' : 'index.html', self.registration.scope).href : url.origin + url.pathname;
       ev.respondWith(staleWhileRevalidate(req, SHELL, key));

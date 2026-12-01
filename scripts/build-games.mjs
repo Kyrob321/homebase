@@ -4,7 +4,7 @@ import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const GAMES = [
-  { id: 'dingerverse', name: 'Dingerverse', tagline: 'Home-run derby where every homer becomes a ride', color: '#7b3fe4' },
+  { id: 'dingerverse', name: 'Dingerverse', tagline: 'Home-run derby where every homer becomes a ride', color: '#7b3fe4', query: '?gift=6th8cbrf' },
   { id: 'blitz', name: 'Blacktop Blitz', tagline: '7-on-7 street football', color: '#ff7a00' },
 ];
 
