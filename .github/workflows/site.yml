@@ -27,6 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: Install sync tools
+        run: npm ci --no-audit --no-fund
 
       - name: Copy in the games
         run: |
@@ -38,13 +42,22 @@ jobs:
           done
           node scripts/build-games.mjs
 
-      - name: Sync sports, articles and podcasts
+      - name: Sync sports, news, videos, posts and podcasts
         env:
           PAGES_URL: https://kyrob321.github.io/homebase/
+          # Optional, for new-video alerts. Only sent from main.
+          VAPID_PRIVATE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.VAPID_PRIVATE_KEY || '' }}
+          PUSH_SUBSCRIPTIONS: ${{ github.ref == 'refs/heads/main' && secrets.PUSH_SUBSCRIPTIONS || '' }}
+          # Optional: suggested videos (free Google key) and X posts (paid X API).
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          X_BEARER_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.X_BEARER_TOKEN || '' }}
         run: node scripts/sync.mjs
 
       - name: Stamp app version
         run: sed -i "s/__BUILD__/$(cat index.html arcade.html css/*.css js/*.js js/*/*.js | sha1sum | cut -c1-10)/" sw.js
+
+      - name: Leave sync tools out of the site
+        run: rm -rf node_modules
 
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

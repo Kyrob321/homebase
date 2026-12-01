@@ -1,0 +1,4 @@
+{
+  "_help": "Public half of the alert key pair. The private half is the VAPID_PRIVATE_KEY repository secret.",
+  "publicKey": "BIeHBpcIgJJMzhoKvyHDfKPAt9ZcfX4iVoPoJcun4NlqpIgbOcTKuU0OJeDmlCquAB7QE_wiJBgXXdx8DE8TYeE"
+}

@@ -154,3 +154,8 @@ export async function fetchTeam(fetchFn, t) {
     updated: new Date().toISOString(),
   };
 }
+
+export async function fetchLeagueNews(fetchFn, league, limit = 25) {
+  const j = await getJson(fetchFn, `${espnBase(league)}/news?limit=${limit}`);
+  return (j.articles || []).map(normArticle).filter((a) => a.title);
+}

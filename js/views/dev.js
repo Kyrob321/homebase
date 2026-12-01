@@ -38,6 +38,18 @@ export async function renderDev() {
       <label class="row"><div class="grow">Data folder<div class="muted tiny">Where synced files come from</div></div><input class="input sm" data-dev-text="dataUrl" value="${e(s.dev.dataUrl)}"></label>
     </div>
 
+    <h2>Video alerts</h2>
+    <div class="card pad">
+      <p class="small">Get a notification when a creator you follow posts a new video (filters apply).</p>
+      <ol class="small steps">
+        <li>Homebase must be added to your Home Screen, opened from there.</li>
+        <li>Tap <b>Turn on alerts</b> and allow notifications.</li>
+        <li>Tap <b>Copy code</b>, then on GitHub: homebase repo → Settings → Secrets and variables → Actions → New repository secret. Name it <code>PUSH_SUBSCRIPTIONS</code> and paste.</li>
+      </ol>
+      <div class="btnrow"><button class="btn" data-dev="push">Turn on alerts</button><button class="btn ghost" data-dev="pushcopy" ${localStorage.getItem('homebase.push') ? '' : 'hidden'}>Copy code</button></div>
+      <p class="muted tiny" id="pushState">${'Notification' in window ? `Notifications: ${Notification.permission}` : 'This browser can’t show notifications. Open Homebase from your Home Screen.'}</p>
+    </div>
+
     <h2>Spotify</h2>
     <div class="card pad">
       <ol class="small steps">
@@ -57,7 +69,7 @@ export async function renderDev() {
 
     <h2>Backup</h2>
     <div class="card list">
-      <div class="row"><div class="grow">Settings<div class="muted tiny">Theme, filters, sections, teams</div></div>
+      <div class="row"><div class="grow">Settings<div class="muted tiny">Theme, filters, feed, teams</div></div>
         <button class="btn sm" data-dev="export">Export</button>
         <label class="btn sm ghost">Import<input type="file" accept=".json,application/json" data-import hidden></label></div>
       <div class="row"><div class="grow">Reset all settings</div><button class="btn sm ghost danger" data-dev="reset">Reset</button></div>
@@ -66,7 +78,7 @@ export async function renderDev() {
 
     <h2>Diagnostics</h2>
     <div class="card pad">
-      <div class="muted tiny">${e(state.online ? 'Online' : 'Offline')} · ${(state.teams?.teams || []).length} teams · ${(state.feeds?.feeds?.[0]?.items || []).length} stories · ${(state.podcasts?.shows || []).length} shows</div>
+      <div class="muted tiny">${e(state.online ? 'Online' : 'Offline')} · ${(state.teams?.teams || []).length} teams · ${(state.youtube?.channels || []).length} creators · ${(state.feeds?.feeds?.[0]?.items || []).length} stories · ${(state.podcasts?.shows || []).length} shows</div>
       <details><summary class="small">Sync log</summary><pre class="log">${e(state.log.join('\n') || 'empty')}</pre></details>
       <details><summary class="small">Raw data</summary><pre class="log">${e(JSON.stringify({ meta: state.meta, teams: state.teams?.teams?.map((t) => ({ key: t.key, record: t.record, games: t.games?.length, news: t.news?.length, errors: t.errors, stale: t.stale })) }, null, 2))}</pre></details>
     </div>
@@ -99,6 +111,23 @@ export function mountDev(root, rerender) {
         else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); }
         break;
       }
+      case 'push': {
+        try {
+          if (!('PushManager' in window)) throw new Error('Open Homebase from your Home Screen first');
+          if ((await Notification.requestPermission()) !== 'granted') throw new Error('Notifications were not allowed');
+          const reg = await navigator.serviceWorker.ready;
+          const { publicKey } = await (await fetch('config/push.json')).json();
+          const raw = atob(publicKey.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (publicKey.length % 4)) % 4));
+          const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0)) });
+          localStorage.setItem('homebase.push', JSON.stringify(sub));
+          toast('Alerts on. Now copy the code to GitHub.');
+          rerender();
+        } catch (err) { toast(err.message || String(err)); }
+        break;
+      }
+      case 'pushcopy':
+        await navigator.clipboard.writeText(localStorage.getItem('homebase.push') || '').then(() => toast('Copied'), () => toast("Couldn't copy"));
+        break;
       case 'reset': if (confirm('Reset every setting to default?')) { resetAll(); rerender(); } break;
       case 'lock': set((s) => { s.dev.unlocked = false; }); location.hash = '#/more'; break;
     }

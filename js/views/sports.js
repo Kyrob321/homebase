@@ -1,4 +1,4 @@
-import { e, img, dayLabel, clock, ago, icon } from '../ui.js';
+import { e, img, dayLabel, clock, ago, icon, endCard } from '../ui.js';
 import { get, muted } from '../store.js';
 import { team, teams, state } from '../data.js';
 import { headline } from '../sources/espn.js';
@@ -66,13 +66,21 @@ export function teamCard(t) {
 export function renderSports() {
   const list = teams();
   if (!list.length) return empty();
-  return `<h1 class="page-title">Sports</h1>${list.map(teamCard).join('')}`;
+  const nfl = (state.teams?.leagueNews?.nfl || []).filter((n) => !muted(n.title, n.desc));
+  return `<h1 class="page-title">Sports</h1>${list.map(teamCard).join('')}
+    ${nfl.length ? `<h2>NFL news</h2><div class="card list">${nfl.map(newsRow).join('')}</div>${endCard('NFL news')}` : ''}`;
 }
 
 function empty() {
   return `<h1 class="page-title">Sports</h1><div class="card empty">${icon('wifioff')}
     <p>No sports data on this phone yet.</p><p class="muted small">Open Homebase once with signal and it will save scores, schedules and news for offline.</p></div>`;
 }
+
+const newsRow = (n) => `
+  <a class="row news" href="${e(n.url)}" target="_blank" rel="noopener">
+    <div class="grow"><div class="title">${e(n.title)}</div><div class="muted small">${e(n.desc)}</div><div class="muted tiny">${e(ago(n.date))}</div></div>
+    ${img(n.image, 'thumb')}
+  </a>`;
 
 export function renderTeam(key) {
   const t = team(key);
@@ -93,6 +101,6 @@ export function renderTeam(key) {
       <a class="row news" href="${e(n.url)}" target="_blank" rel="noopener">
         <div class="grow"><div class="title">${e(n.title)}</div><div class="muted small">${e(n.desc)}</div><div class="muted tiny">${e(ago(n.date))}</div></div>
         ${img(n.image, 'thumb')}
-      </a>`).join('')}</div>` : ''}
+      </a>`).join('')}</div>${endCard('news')}` : ''}
     <p class="muted tiny center">Updated ${e(ago(t.updated || state.teams?.updated))}${state.live[key] ? ' · live' : ''}</p>`;
 }

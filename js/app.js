@@ -10,23 +10,35 @@ import { renderBee, mountBee, renderStory, mountStory } from './views/bee.js';
 import { renderListen, mountListen } from './views/listen.js';
 import { renderSnaps, mountSnaps } from './views/snaps.js';
 import { renderX, mountX } from './views/x.js';
+import { renderXFeed, mountXFeed } from './views/xfeed.js';
 import { renderTune, mountTune } from './views/tune.js';
 import { renderDev, mountDev } from './views/dev.js';
+import { renderWatch, mountWatch, renderVideo, mountVideo, stopVideo, unseenCount } from './views/watch.js';
 
 let current = document.getElementById('view');
+
+const GAMES = [
+  { id: 'dingerverse', name: 'Dingerverse', tagline: 'Home-run derby where every homer becomes a ride' },
+  { id: 'blitz', name: 'Blacktop Blitz', tagline: '7-on-7 street football' },
+];
 
 function renderMore() {
   const s = get();
   const item = (href, ic, label, sub) => `<a class="row nav-row" href="${href}"><span class="nav-ic">${icon(ic)}</span><div class="grow"><div>${label}</div>${sub ? `<div class="muted tiny">${sub}</div>` : ''}</div>${icon('chevron')}</a>`;
   return `<h1 class="page-title">More</h1>
     <div class="card list">
-      ${item('arcade.html', 'gamepad', 'Arcade', 'Dingerverse · Blacktop Blitz')}
+      ${item('#/listen', 'headphones', 'Listen', 'Podcasts and Spotify')}
       ${item('#/snaps', 'camera', 'Daily snap', 'Your private once-a-day photo')}
-      ${item('#/x', 'bird', 'My X', 'Your posts and likes, offline')}
+      ${item('#/x/archive', 'archive', 'My X archive', 'Your own posts and likes, offline')}
+    </div>
+    <h2>Games</h2>
+    <div class="card list">
+      ${GAMES.map((g) => item(`arcade.html#${g.id}`, 'gamepad', g.name, g.tagline)).join('')}
+      ${item('arcade.html', 'grid', 'Arcade', 'All games, saved for offline')}
     </div>
     <div class="card list">
-      ${item('#/tune', 'sliders', 'Tune your feed', 'Sections, teams, muted words, topics')}
-      ${s.dev.unlocked ? item('#/dev', 'code', 'Developer', 'Theme, sync, Spotify, storage, backup') : ''}
+      ${item('#/tune', 'sliders', 'Tune your feed', 'Home feed, teams, video filters, muted words')}
+      ${s.dev.unlocked ? item('#/dev', 'code', 'Developer', 'Theme, sync, alerts, Spotify, storage, backup') : ''}
     </div>
     <p class="muted tiny center">${s.dev.unlocked ? '' : 'Tip: tap the Homebase logo 7 times for developer mode.'}</p>`;
 }
@@ -34,13 +46,16 @@ function renderMore() {
 const ROUTES = [
   [/^$|^home$/, 'home', () => renderHome(), (r, rr) => mountListen(r, rr)],
   [/^sports$/, 'sports', () => renderSports()],
+  [/^watch$/, 'watch', () => renderWatch(), mountWatch],
+  [/^watch\/([\w-]+)$/, 'watch', (m) => renderVideo(m[1]), mountVideo],
   [/^sports\/(\w+)$/, 'sports', (m) => renderTeam(m[1])],
   [/^bee$/, 'bee', () => renderBee(), mountBee],
   [/^bee\/(\d+)$/, 'bee', (m) => renderStory(m[1]), mountStory],
-  [/^listen$/, 'listen', () => renderListen(), mountListen],
+  [/^listen$/, 'more', () => renderListen(), mountListen],
   [/^more$/, 'more', () => renderMore()],
   [/^snaps$/, 'more', () => renderSnaps(), mountSnaps],
-  [/^x$/, 'more', () => renderX(), mountX],
+  [/^x$/, 'x', () => renderXFeed(), mountXFeed],
+  [/^x\/archive$/, 'x', () => renderX(), mountX],
   [/^tune$/, 'more', () => renderTune(), mountTune],
   [/^dev$/, 'more', () => (get().dev.unlocked ? renderDev() : renderMore()), (r, rr) => get().dev.unlocked && mountDev(r, rr)],
 ];
@@ -52,6 +67,7 @@ async function render() {
   const id = ++renderId;
   let match;
   const route = ROUTES.find(([re]) => (match = path.match(re))) || ROUTES[0];
+  if (!path.startsWith('watch/')) stopVideo();
   const html = await route[2](match || []);
   if (id !== renderId) return; // a newer render started
   const y = scrollY;
@@ -108,7 +124,12 @@ document.addEventListener('click', (ev) => {
 
 // ---- wiring
 onChange(() => { applyTheme(); });
-onData(() => { renderHeader(); if (!document.activeElement?.matches('input, select, textarea')) render(); });
+onData(() => {
+  renderHeader();
+  navigator.setAppBadge?.(unseenCount()).catch?.(() => {});
+  // Don't rebuild the page under a playing video or while you're typing.
+  if (!location.hash.startsWith('#/watch/') && !document.activeElement?.matches('input, select, textarea')) render();
+});
 onPlayer(() => { renderPlayer(document.getElementById('player')); const p = location.hash; if (p === '#/listen' || p === '' || p === '#/home') render(); });
 addEventListener('hashchange', render);
 

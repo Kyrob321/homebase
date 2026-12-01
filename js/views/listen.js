@@ -1,4 +1,4 @@
-import { e, img, ago, icon, mins, toast } from '../ui.js';
+import { e, img, ago, icon, mins, toast, endCard } from '../ui.js';
 import { get, muted } from '../store.js';
 import { state } from '../data.js';
 import * as player from '../player.js';
@@ -72,7 +72,7 @@ export async function renderListen() {
   return `<h1 class="page-title">Listen</h1>
     ${downloads.length ? `<h2>On this phone</h2><div class="card list">${downloads.map((d) => episodeRow(d, have)).join('')}</div>` : ''}
     <h2>New episodes</h2>
-    ${eps.length ? `<div class="card list">${eps.slice(0, 25).map((ep) => episodeRow(ep, have)).join('')}</div>`
+    ${eps.length ? `<div class="card list">${eps.slice(0, 25).map((ep) => episodeRow(ep, have)).join('')}</div>${endCard('episodes')}`
       : `<div class="card pad"><p class="small">${shows.length ? 'No episodes saved yet. Open Homebase with signal to check for new ones.'
         : 'No podcasts added yet. Add show names to <code>config/podcasts.json</code> in the repo (or ask Claude to), and new episodes will sync automatically.'}</p></div>`}
     ${spotifyBlock()}

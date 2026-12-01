@@ -1,4 +1,4 @@
-import { e, img, ago, sanitize, icon } from '../ui.js';
+import { e, img, ago, sanitize, icon, endCard } from '../ui.js';
 import { get, set, muted } from '../store.js';
 import { feed } from '../data.js';
 
@@ -40,7 +40,8 @@ export function renderBee() {
       ${img(lead.image, 'hero')}
       <div class="pad"><div class="title lg">${e(lead.title)}</div><div class="muted small">${e(lead.summary)}</div>
       <div class="muted tiny">${e(ago(lead.date))}</div></div></a>` : ''}
-    <div class="card list">${rest.map((s) => storyRow(s, all.indexOf(s))).join('')}</div>`;
+    ${rest.length ? `<div class="card list">${rest.map((s) => storyRow(s, all.indexOf(s))).join('')}</div>` : ''}
+    ${endCard('articles', 'New stories arrive throughout the day.')}`;
 }
 
 export function mountBee(root, rerender) {

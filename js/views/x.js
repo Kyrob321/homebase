@@ -55,7 +55,7 @@ const tweetRow = (t) => `<a class="row tweet" href="https://x.com/i/status/${e(t
 
 export async function renderX() {
   const d = await load();
-  const head = `<a class="back" href="#/more">${icon('back')} More</a><h1 class="page-title">My X</h1>`;
+  const head = `<a class="back" href="#/x">${icon('back')} X</a><h1 class="page-title">My X archive</h1>`;
   const openX = `<a class="btn ghost" href="https://x.com/home" target="_blank" rel="noopener">${icon('out')} Open X for live posts</a>`;
   const importer = `<label class="btn">Import archive files<input type="file" id="xfile" accept=".js,.json,application/javascript,application/json" multiple hidden></label>`;
   if (!d) {

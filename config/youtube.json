@@ -1,0 +1,17 @@
+{
+  "_help": "Creators to follow. Use a 'handle' (like @theoffice), a 'channel' id (UC...), or a 'playlist' id (PL...). Optional 'include' keeps only videos whose title/description mention one of those words. 'alerts' decides which new videos send a phone alert.",
+  "keepPerChannel": 12,
+  "channels": [
+    { "handle": "@theoffice", "name": "The Office" }
+  ],
+  "_topics": "Suggested videos ('For you'): only these topics, with YouTube SafeSearch on strict. Needs the free YOUTUBE_API_KEY secret.",
+  "topics": [
+    { "name": "The Office", "query": "The Office US funny clips", "count": 12 }
+  ],
+  "suggestEveryHours": 6,
+  "alerts": {
+    "skipShorts": true,
+    "maxFlag": 0.35,
+    "blockWords": ["bikini", "swimsuit", "lingerie", "twerk", "thirst trap", "sexy", "onlyfans", "try-on haul", "try on haul"]
+  }
+}

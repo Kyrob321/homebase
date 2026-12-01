@@ -9,9 +9,10 @@ const CDN = 'cdn-v1';
 const APP = [
   './', 'index.html', 'arcade.html', 'css/app.css', 'manifest.webmanifest',
   'js/app.js', 'js/arcade.js', 'js/theme.js', 'js/store.js', 'js/data.js', 'js/ui.js', 'js/player.js', 'js/spotify.js',
-  'js/sources/espn.js', 'js/sources/rss.js',
+  'js/sources/espn.js', 'js/sources/rss.js', 'js/sources/youtube.js', 'js/views/watch.js',
   'js/views/home.js', 'js/views/sports.js', 'js/views/bee.js', 'js/views/listen.js',
-  'js/views/snaps.js', 'js/views/x.js', 'js/views/tune.js', 'js/views/dev.js',
+  'js/views/snaps.js', 'js/views/x.js', 'js/views/xfeed.js', 'js/views/tune.js', 'js/views/dev.js',
+  'config/push.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'games/games.json',
 ];
 
@@ -26,7 +27,7 @@ self.addEventListener('activate', (ev) => {
   })());
 });
 
-const NEVER = /(^|\.)(spotify\.com|espn\.com|itunes\.apple\.com|x\.com|twitter\.com)$/;
+const NEVER = /(^|\.)(spotify\.com|espn\.com|itunes\.apple\.com|x\.com|twitter\.com|youtube\.com|youtube-nocookie\.com|googlevideo\.com)$/;
 
 async function trim(cacheName, max) {
   const c = await caches.open(cacheName);
@@ -95,4 +96,23 @@ self.addEventListener('fetch', (ev) => {
   if (/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com)$/.test(url.hostname)) {
     ev.respondWith(cacheFirst(req, CDN));
   }
+});
+
+// Alerts for new videos (sent by the hourly sync when alerts are set up).
+self.addEventListener('push', (ev) => {
+  let d = {};
+  try { d = ev.data ? ev.data.json() : {}; } catch { d = { title: 'Homebase', body: ev.data?.text() || '' }; }
+  ev.waitUntil(self.registration.showNotification(d.title || 'Homebase', {
+    body: d.body || '', tag: d.tag, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: d.url || './' },
+  }));
+});
+
+self.addEventListener('notificationclick', (ev) => {
+  ev.notification.close();
+  const url = new URL(ev.notification.data?.url || './', self.registration.scope).href;
+  ev.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of wins) { if ('focus' in w) { await w.navigate(url).catch(() => {}); return w.focus(); } }
+    return self.clients.openWindow(url);
+  })());
 });

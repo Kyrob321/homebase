@@ -2,8 +2,10 @@
 // and writes small JSON files to data/ that the phone downloads and keeps offline.
 // No AI, no API keys. If a source fails, the last good copy from the live site is kept.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fetchTeam } from '../js/sources/espn.js';
+import { fetchTeam, fetchLeagueNews } from '../js/sources/espn.js';
 import { parseFeed, isoDate, textOf, durationSecs } from '../js/sources/rss.js';
+import { syncYouTube } from './youtube.mjs';
+import { syncX } from './x.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const OUT = new URL('data/', ROOT);
@@ -54,7 +56,9 @@ async function syncTeams() {
       out.push(old ? { ...old, stale: true } : { key: t.key, name: t.name, league: t.league, id: t.id, color: t.color, games: [], news: [], stale: true });
     }
   }
-  await save('teams.json', { updated: new Date().toISOString(), teams: out });
+  let nfl = (await previous('teams.json'))?.leagueNews?.nfl || [];
+  try { nfl = await fetchLeagueNews(http, 'nfl'); log(`nfl news: ${nfl.length} stories`); } catch (e) { log(`nfl news FAILED: ${e.message}`); }
+  await save('teams.json', { updated: new Date().toISOString(), teams: out, leagueNews: { nfl } });
 }
 
 async function syncFeeds() {
@@ -147,6 +151,12 @@ async function syncPodcasts() {
 }
 
 await mkdir(OUT, { recursive: true });
-const results = await Promise.allSettled([syncTeams(), syncFeeds(), syncPodcasts()]);
+const results = await Promise.allSettled([
+  syncTeams(),
+  syncFeeds(),
+  syncPodcasts(),
+  syncYouTube({ http, previous, root: ROOT }).then((d) => save('youtube.json', d)),
+  syncX({ http, previous, root: ROOT }).then((d) => save('x.json', d)),
+]);
 await save('meta.json', { synced: new Date().toISOString() });
 for (const r of results) if (r.status === 'rejected') console.error(r.reason);

@@ -3,8 +3,8 @@
 import { get, cache } from './store.js';
 import { fetchTeam } from './sources/espn.js';
 
-const FILES = ['teams', 'feeds', 'podcasts', 'meta'];
-export const state = { teams: null, feeds: null, podcasts: null, meta: null, live: {}, online: navigator.onLine, loading: false, log: [] };
+const FILES = ['teams', 'feeds', 'podcasts', 'youtube', 'x', 'meta'];
+export const state = { teams: null, feeds: null, podcasts: null, youtube: null, x: null, meta: null, live: {}, online: navigator.onLine, loading: false, log: [] };
 
 const subs = new Set();
 export const onData = (f) => subs.add(f);

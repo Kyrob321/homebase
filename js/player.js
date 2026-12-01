@@ -98,6 +98,7 @@ export async function play(meta) {
 }
 
 export const toggle = () => (audio.paused ? audio.play() : audio.pause());
+export const pause = () => audio.pause();
 const skip = (s) => { audio.currentTime = Math.max(0, Math.min((audio.duration || 0), audio.currentTime + s)); };
 
 if ('mediaSession' in navigator) {

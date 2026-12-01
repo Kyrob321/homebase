@@ -1,0 +1,12 @@
+{
+  "name": "homebase",
+  "private": true,
+  "type": "module",
+  "description": "Tools for the hourly sync job. The app itself needs no build step.",
+  "scripts": { "sync": "node scripts/sync.mjs" },
+  "dependencies": {
+    "@tensorflow/tfjs-node": "^4.22.0",
+    "nsfwjs": "^4.3.0",
+    "web-push": "^3.6.7"
+  }
+}

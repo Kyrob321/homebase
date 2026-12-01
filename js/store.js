@@ -1,24 +1,30 @@
 // Settings (localStorage) and a tiny IndexedDB wrapper for photos, audio and imports.
 
+import { CLEAN_WORDS } from './sources/youtube.js';
+
 const KEY = 'homebase.settings.v1';
 
-export const SECTIONS = {
-  sports: 'Teams',
-  bee: 'The Bee',
-  listen: 'New episodes',
-  snap: 'Daily snap',
-  x: 'On this day on X',
+// What can appear in the Home feed. Each also has its own page.
+export const SOURCES = {
+  games: 'Games (live, today, results)',
+  x: 'Posts on X',
+  videos: 'New videos from creators',
+  bee: 'The Babylon Bee',
+  teamNews: 'Team news',
+  nfl: 'NFL news',
+  podcasts: 'New podcast episodes',
+  snap: 'Daily snap reminder',
 };
 
 export const DEFAULTS = {
-  sections: { order: ['sports', 'bee', 'listen', 'snap', 'x'], on: { sports: true, bee: true, listen: true, snap: true, x: true } },
+  feed: { games: true, x: true, videos: true, bee: true, teamNews: true, nfl: true, podcasts: false, snap: true },
+  feedDays: 3,
   teams: { seahawks: true, ducks: true, blazers: true },
   teamNews: true,
   spoilers: false,
   muted: [],
   beeHiddenTags: [],
-  beeCount: 4,
-  episodeCount: 4,
+  youtube: { clean: true, words: CLEAN_WORDS, hideShorts: true, strictness: 'normal', channelsOff: [] },
   density: 'comfy',
   snapWindow: { from: 10, to: 21 },
   theme: { mode: 'auto', accent: '#4f7cff', font: 'system', radius: 18, teamTint: true },
@@ -38,10 +44,7 @@ const subs = new Set();
 
 function load() {
   try {
-    const s = merge(structuredClone(DEFAULTS), JSON.parse(localStorage.getItem(KEY) || '{}'));
-    // New sections added in later versions show up at the end of the list.
-    for (const k of Object.keys(SECTIONS)) if (!s.sections.order.includes(k)) s.sections.order.push(k);
-    return s;
+    return merge(structuredClone(DEFAULTS), JSON.parse(localStorage.getItem(KEY) || '{}'));
   } catch {
     return structuredClone(DEFAULTS);
   }

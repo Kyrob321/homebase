@@ -1,0 +1,7 @@
+{
+  "_help": "X accounts whose posts show in Homebase. Needs an X_BEARER_TOKEN repository secret from developer.x.com (X charges for API use). everyHours controls how often it checks, to keep the cost down.",
+  "accounts": [],
+  "perAccount": 10,
+  "keep": 20,
+  "everyHours": 3
+}

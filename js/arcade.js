@@ -70,22 +70,55 @@ async function save(g) {
 }
 
 let games = [];
+const pageOf = () => games.find((g) => g.id === location.hash.slice(1).split('/')[0]);
+
+function statusOf(g, big = false) {
+  const have = localStorage.getItem(verKey(g.id));
+  const p = busy.get(g.id);
+  return p != null ? `<span class="muted small">Saving… ${Math.round(p * 100)}%</span>`
+    : !have ? `<button class="btn ghost ${big ? '' : 'sm'}" data-save="${e(g.id)}">Save for offline · ${mb(g.bytes)}</button>`
+    : have !== g.version ? `<button class="btn ghost ${big ? '' : 'sm'}" data-save="${e(g.id)}">Update available</button>`
+    : `<span class="pill">Ready offline</span>`;
+}
+
+// A page for one game.
+function drawGame(g) {
+  document.getElementById('hero').hidden = true;
+  document.getElementById('note').hidden = true;
+  document.getElementById('backlink').href = '#';
+  document.getElementById('backlink').lastChild.textContent = ' Arcade';
+  list.innerHTML = `<div class="game-page" style="--gc:${e(g.color)}">
+      <img class="gicon xl" src="${e(g.icon)}" alt="">
+      <h1>${e(g.name)}</h1>
+      <p class="muted">${e(g.tagline)}</p>
+      <button class="btn big" data-play="${e(g.id)}">Play</button>
+      <div class="gstatus">${statusOf(g, true)}</div>
+    </div>
+    <div class="card list">
+      <div class="row"><div class="grow">Size</div><span class="muted">${mb(g.bytes)}</span></div>
+      <div class="row"><div class="grow">Offline</div><span class="muted">${localStorage.getItem(verKey(g.id)) ? 'Saved on this phone' : 'Not saved yet'}</span></div>
+      <div class="row"><div class="grow">Version</div><span class="muted">${e(g.version)}</span></div>
+    </div>
+    <p class="muted tiny">Your progress is saved on this phone. Tap ✕ in the corner during a game to come back here.</p>`;
+}
+
 function draw() {
+  const g = pageOf();
+  if (g) return drawGame(g);
+  document.getElementById('hero').hidden = false;
+  document.getElementById('note').hidden = false;
+  document.getElementById('backlink').href = './#/more';
+  document.getElementById('backlink').lastChild.textContent = ' Homebase';
   if (!games.length) {
     list.innerHTML = `<div class="card empty"><p>No games here yet.</p><p class="muted small">Games are added when the site is published.</p></div>`;
     return;
   }
   list.innerHTML = games.map((g) => {
-    const have = localStorage.getItem(verKey(g.id));
-    const p = busy.get(g.id);
-    const status = p != null ? `<span class="muted small">Saving… ${Math.round(p * 100)}%</span>`
-      : !have ? `<button class="btn ghost sm" data-save="${e(g.id)}">Save for offline · ${mb(g.bytes)}</button>`
-      : have !== g.version ? `<button class="btn ghost sm" data-save="${e(g.id)}">Update available</button>`
-      : `<span class="pill">Ready offline</span>`;
+    const status = statusOf(g);
     return `<div class="card game-card">
-      <img class="gicon" src="${e(g.icon)}" alt="" style="--gc:${e(g.color)}">
+      <a href="#${e(g.id)}"><img class="gicon" src="${e(g.icon)}" alt="" style="--gc:${e(g.color)}"></a>
       <div class="grow">
-        <div class="name">${e(g.name)}</div>
+        <a class="name" href="#${e(g.id)}">${e(g.name)}</a>
         <div class="muted small">${e(g.tagline)}</div>
         <div class="actions"><button class="btn sm" data-play="${e(g.id)}">Play</button>${status}</div>
       </div>
@@ -99,7 +132,7 @@ function play(g) {
   stage.hidden = false;
   exit.hidden = false;
   document.body.style.overflow = 'hidden';
-  history.pushState({ game: g.id }, '', `#play/${g.id}`);
+  history.pushState({ game: g.id }, '', `#${g.id}/play`);
 }
 
 function close() {
@@ -111,6 +144,7 @@ function close() {
 
 exit.onclick = () => history.back();
 addEventListener('popstate', () => { if (!stage.hidden) close(); });
+addEventListener('hashchange', () => { if (!location.hash.endsWith('/play')) { close(); draw(); scrollTo(0, 0); } });
 list.addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   const g = games.find((x) => x.id === (b?.dataset.play || b?.dataset.save));
@@ -120,7 +154,8 @@ list.addEventListener('click', (ev) => {
 
 games = await manifest();
 draw();
-if (location.hash.startsWith('#play/')) history.replaceState(null, '', location.pathname);
+if (location.hash.endsWith('/play')) history.replaceState(null, '', location.hash.replace('/play', ''));
+draw();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const status = document.getElementById('status');
 const net = () => { status.className = `status ${navigator.onLine ? '' : 'off'}`; status.textContent = navigator.onLine ? '' : 'Offline'; };
