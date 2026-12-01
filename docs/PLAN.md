@@ -56,7 +56,16 @@ Private lane · Weekly Arcade game
   Offline search, Every New Life sermon by passage, Monday recap card, Sunday morning lock.
 - Rule: no AI, fully offline, no data use (Bible packs download once on Wi-Fi; only a tiny weekly church update).
 - Build plan: https://claude.ai/artifact/XaQ4iYNE3ETbaaTGAZ9rkK — phases: 1 Bible core, 2 study tools, 3 New Life week.
-  Waiting on 3 answers: weekly update auto/manual, commentary concise/full/none, build pace.
+  Answers: weekly update automatic; Matthew Henry Concise; all three phases.
+- Built Dec 1 (all three phases):
+  - bible/ data from scripts/bible/fetch.sh + build.mjs (KJV+Strong's, BSB, WEB, Strong's lexicon, OpenBible xrefs, MHC).
+    334 files, 23 MB raw (~7 MB gzipped); saved on the phone with "Save for offline" (cache bible-v1, manifest version).
+  - js/bible.js (data, refs, search, notes, church mode, Sunday lock), js/views/bible.js (pages), js/views/church.js (cards).
+  - Routes: #/bible, #/bible/B/C(/V), #/bible/search/<q>, #/bible/notes, #/bible/sermons. Bible is under More.
+  - Sunday lock default Sun 9:50-11:45: only Bible pages open (arcade too). "End now" lifts it for the day.
+  - scripts/church.mjs: Gladstone podcast RSS (300 sermons; JSON backfill once), live link gladstone.online.church,
+    next passage = livestream title (none on online.church) or the chapter-by-chapter pattern (labelled "likely").
+  - The "watch only" week was replaced by checking the first real sync output (it was right).
 - Facts: New Life Church (newlifenw.com) has West Linn, Oregon City, Gladstone and Wilsonville campuses;
   sermons are posted after the service with passage, pastor, audio, video and a talk sheet; series "One Story".
   newlifenw.com is blocked from Claude's sandbox but reachable from GitHub Actions.
