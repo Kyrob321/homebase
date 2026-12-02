@@ -11,15 +11,50 @@ const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replac
 const token = () => { try { return JSON.parse(localStorage.getItem(TOK)); } catch { return null; } };
 export const connected = () => !!token()?.refresh_token;
 
+// The Client ID: typed on this phone (Developer), or saved in the app's config/spotify.json for every device.
+const CFG = 'homebase.spotify.cfg';
+export const clientId = () => (get().spotify.clientId || '').trim() || (() => { try { return JSON.parse(localStorage.getItem(CFG))?.clientId || ''; } catch { return ''; } })();
+export async function loadConfig() {
+  try { const r = await fetch(`config/spotify.json?t=${Date.now()}`); if (r.ok) localStorage.setItem(CFG, JSON.stringify(await r.json())); } catch { /* offline: keep the saved copy */ }
+}
+
+// Checks each piece of the setup and says what to fix. No changes are made.
+export async function check() {
+  const steps = [];
+  const add = (ok, label, fix = '') => { steps.push({ ok, label, fix }); return ok; };
+  if (!add(!!clientId(), 'Client ID added', 'Paste your Spotify app\'s Client ID below (developer.spotify.com/dashboard → your app → Settings).')) return steps;
+  if (!add(connected(), 'Signed in to Spotify', 'Tap Connect Spotify and agree on Spotify\'s page.')) return steps;
+  if (!navigator.onLine) { add(false, 'Online', 'Connect to the internet to test the connection.'); return steps; }
+  try {
+    const me = await api('/me');
+    add(true, `Spotify account works${me?.display_name ? ` (${me.display_name})` : ''}`);
+  } catch (e) {
+    const fix = e.status === 403
+      ? 'Spotify refused this account. In the dashboard open your app → User Management and add the email of your Spotify account, then Disconnect and Connect again.'
+      : e.status === 401 || /invalid/i.test(e.message) ? 'The sign-in expired. Tap Disconnect, then Connect Spotify again.' : `Spotify said: ${e.message}`;
+    add(false, 'Spotify account works', fix);
+    return steps;
+  }
+  try {
+    const j = await api('/me/shows?limit=1');
+    add(true, `Can read the shows you follow (${j?.total ?? 0})`);
+  } catch (e) { add(false, 'Can read the shows you follow', 'Disconnect and Connect again so Spotify asks for library access.'); return steps; }
+  try {
+    await api('/me/episodes?limit=1');
+    add(true, 'Can save episodes to Your Episodes');
+  } catch { add(false, 'Can save episodes to Your Episodes', 'Disconnect and Connect again, and allow everything on Spotify\'s page.'); }
+  return steps;
+}
+
 export async function connect() {
-  const clientId = get().spotify.clientId.trim();
-  if (!clientId) return toast('Add your Spotify Client ID in Developer first');
+  const id = clientId();
+  if (!id) return toast('Add your Spotify Client ID first');
   const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
   const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
   sessionStorage.setItem('spotify.verifier', verifier);
   localStorage.setItem('spotify.verifier', verifier); // iOS can drop sessionStorage across the redirect
   const q = new URLSearchParams({
-    response_type: 'code', client_id: clientId, scope: SCOPES, redirect_uri: redirectUri(),
+    response_type: 'code', client_id: id, scope: SCOPES, redirect_uri: redirectUri(),
     code_challenge_method: 'S256', code_challenge: challenge, state: 'homebase',
   });
   location.href = `https://accounts.spotify.com/authorize?${q}`;
@@ -34,7 +69,7 @@ async function tokenRequest(params) {
   const r = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ client_id: get().spotify.clientId.trim(), ...params }),
+    body: new URLSearchParams({ client_id: clientId(), ...params }),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error_description || j.error || `HTTP ${r.status}`);

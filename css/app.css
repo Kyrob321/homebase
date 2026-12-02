@@ -470,3 +470,8 @@ html.locked #tabs { display: none !important; }
 .ep-actions-row .btn { margin: 0; }
 .ep-notes p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .ep-notes a { color: var(--accent); }
+.checklist { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; }
+.checklist li .ic { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.checklist li.ok .ic { color: var(--win); }
+.checklist li.bad .ic { color: var(--loss); }

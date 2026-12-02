@@ -3,7 +3,7 @@ import { state, onData, refresh, log } from './data.js';
 import { icon, toast } from './ui.js';
 import { applyTheme } from './theme.js';
 import { onPlayer, renderPlayer } from './player.js';
-import { handleRedirect } from './spotify.js';
+import { handleRedirect, loadConfig as loadSpotifyConfig } from './spotify.js';
 import { renderHome } from './views/home.js';
 import { renderSports, renderTeam, revealed } from './views/sports.js';
 import { renderBee, mountBee, renderStory, mountStory } from './views/bee.js';
@@ -198,6 +198,7 @@ setInterval(() => {
 
 applyTheme();
 renderHeader();
+await loadSpotifyConfig();
 await handleRedirect();
 render();
 refresh();

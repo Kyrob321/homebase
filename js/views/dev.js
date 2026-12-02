@@ -55,7 +55,8 @@ export async function renderDev() {
       <ol class="small steps">
         <li>Go to <b>developer.spotify.com/dashboard</b>, sign in, and create an app (any name, "Web API").</li>
         <li>Add this exact Redirect URI: <code class="sel">${e(redirectUri())}</code></li>
-        <li>Paste the app's Client ID here, then use Connect on the Listen tab.</li>
+        <li>In the app's <b>User Management</b>, add the email of your Spotify account.</li>
+        <li>Paste the app's Client ID here (or on the Listen tab), then tap Connect Spotify on the Listen tab.</li>
       </ol>
       <input class="input" data-sp-id placeholder="Spotify Client ID" value="${e(s.spotify.clientId)}" autocomplete="off" autocapitalize="off" spellcheck="false">
     </div>

@@ -1,0 +1,1 @@
+{ "_help": "The Spotify app Client ID for Homebase (not a secret: Spotify sign-in uses PKCE). Leave empty to type it on the phone instead.", "clientId": "" }

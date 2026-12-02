@@ -32,7 +32,7 @@ export function videos() {
     if (y.channelsOff.includes(c.key)) continue;
     for (const v of c.videos || []) {
       const text = `${v.title} ${v.desc}`.toLowerCase();
-      const blocked = (y.hideShorts && v.short) || (v.flag != null && v.flag > limit) ||
+      const blocked = (y.hideShorts && v.short && !c.shorts) || (v.flag != null && v.flag > limit) ||
         words.some((w) => text.includes(w)) || muted(v.title, v.desc);
       if (blocked) hidden++;
       else all.push({ ...v, channel: c.name, channelKey: c.key });

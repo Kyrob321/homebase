@@ -1,5 +1,5 @@
 {
-  "_help": "Creators you follow (Watch → Following, Home feed, alerts). Use a 'handle' (like @theoffice), a 'channel' id (UC...), or a 'playlist' id (PL...). Optional 'include' keeps only videos whose title/description mention one of those words. YouTube's free feed lists each channel's latest 15 uploads.",
+  "_help": "Creators you follow (Watch → Following, Home feed, alerts). Use a 'handle' (like @theoffice), a 'channel' id (UC...), or a 'playlist' id (PL...). Optional 'shorts': true lets that creator's Shorts through even with Hide Shorts on. Optional 'include' keeps only videos whose title/description mention one of those words. YouTube's free feed lists each channel's latest 15 uploads.",
   "keepPerChannel": 15,
   "channels": [
     {
@@ -21,7 +21,8 @@
     },
     {
       "channel": "UCFq7vUgpjnVRZI-MzSvRZAA",
-      "name": "johnbcrist"
+      "name": "johnbcrist",
+      "shorts": true
     }
   ],
   "_topics": "Watch → For you: only these topics. A topic is either a few hand-picked 'channels' (free feeds) or a 'query' searched with YouTube SafeSearch on strict (uses the YOUTUBE_API_KEY secret, about 100 units per search, every few hours). Same filters as everything else.",

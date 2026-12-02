@@ -1,5 +1,5 @@
 import { e, img, ago, icon, mins, toast, endCard, sheet } from '../ui.js';
-import { get, muted } from '../store.js';
+import { get, set, muted } from '../store.js';
 import { linkify } from './listen-text.js';
 import { state } from '../data.js';
 import * as player from '../player.js';
@@ -49,8 +49,9 @@ function spotifyBlock() {
   if (!spotify.connected()) {
     return `<h2>Spotify</h2><div class="card pad">
       <p class="small">Connect your own Spotify account to see new episodes from every show you follow, and save them to Your Episodes in one tap.</p>
-      ${s.clientId ? `<button class="btn" data-sp="connect">Connect Spotify</button>`
-        : `<p class="muted small">One-time setup: add a free Spotify Client ID in Developer settings (tap the Homebase logo 7 times).</p>`}
+      ${spotify.clientId() ? '' : `<p class="muted small">First, paste the Client ID of your Spotify app (developer.spotify.com/dashboard → your app → Settings):</p><input class="input" id="spClientId" placeholder="Spotify Client ID" autocomplete="off" autocapitalize="off" spellcheck="false">`}
+      <div class="btnrow"><button class="btn" data-sp="connect">Connect Spotify</button><button class="btn ghost" data-sp="check">Check setup</button></div>
+      <div id="spCheck"></div>
     </div>`;
   }
   const data = spotify.savedEpisodes();
@@ -67,7 +68,7 @@ function spotifyBlock() {
         : `<div class="row muted small">${navigator.onLine ? 'Tap Refresh to load new episodes.' : 'Connect to the internet to check Spotify.'}</div>`}
     </div>
     ${missingCard(data)}
-    <p class="muted tiny">${data?.updated ? `Checked ${e(ago(data.updated))}${data.shows ? ` · ${data.shows.length} shows you follow` : ''} · ` : ''}<button class="link" data-sp="disconnect">Disconnect</button></p>`;
+    <p class="muted tiny">${data?.updated ? `Checked ${e(ago(data.updated))}${data.shows ? ` · ${data.shows.length} shows you follow` : ''} · ` : ''}<button class="link" data-sp="check">Check Spotify</button> · <button class="link" data-sp="disconnect">Disconnect</button></p><div id="spCheck"></div>`;
 }
 
 // Shows you follow on Spotify that Homebase doesn't sync yet (synced shows get downloads and show up offline).
@@ -119,7 +120,17 @@ export function mountListen(root, rerender) {
     } else if (b.dataset.rm) {
       if (confirm('Remove this download from your phone?')) { await player.remove(b.dataset.rm); rerender(); }
     } else if (b.dataset.sp === 'connect') {
+      const inp = root.querySelector('#spClientId');
+      if (inp?.value.trim()) set((st) => { st.spotify.clientId = inp.value.trim(); });
       spotify.connect();
+    } else if (b.dataset.sp === 'check') {
+      const out = root.querySelector('#spCheck');
+      const inp = root.querySelector('#spClientId');
+      if (inp?.value.trim()) set((st) => { st.spotify.clientId = inp.value.trim(); });
+      out.innerHTML = '<p class="muted small">Checking…</p>';
+      const steps = await spotify.check();
+      const allOk = steps.every((x) => x.ok) && steps.length >= 5;
+      out.innerHTML = `<ul class="checklist">${steps.map((x) => `<li class="${x.ok ? 'ok' : 'bad'}">${icon(x.ok ? 'check' : 'bird')}<div><b>${e(x.label)}</b>${x.fix ? `<div class="muted small">${e(x.fix)}</div>` : ''}</div></li>`).join('')}</ul>${allOk ? '<p class="small">All set. Tap Refresh to load your shows.</p>' : ''}`;
     } else if (b.dataset.sp === 'disconnect') {
       spotify.disconnect(); rerender();
     } else if (b.dataset.sp === 'refresh') {

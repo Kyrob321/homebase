@@ -99,15 +99,15 @@ async function fetchChannel(http, ch, old, known, keep) {
   for (const v of feed.entries.slice(0, keep)) {
     if (include.length && !include.some((w) => `${v.title} ${v.desc}`.toLowerCase().includes(w))) continue;
     const seen = known.get(v.id);
-    if (seen) { videos.push({ ...seen, title: v.title, views: v.views }); continue; }
-    const nv = { ...v, short: v.short || (await isShort(http, v.id)), channel: ch.name || feed.title || v.author };
+    if (seen) { videos.push({ ...seen, title: v.title, views: v.views, shortsOk: !!ch.shorts }); continue; }
+    const nv = { ...v, short: v.short || (await isShort(http, v.id)), channel: ch.name || feed.title || v.author, ...(ch.shorts ? { shortsOk: true } : {}) };
     nv.flag = await thumbScore(http, nv);
     videos.push(nv);
     added.push(nv);
   }
   const name = ch.name || feed.title;
   log(`youtube ${key} (${feed.title}): ${videos.length} videos (${videos.filter((v) => v.flag > 0.35).length} flagged, ${videos.filter((v) => v.short).length} shorts)`);
-  return { key, name, channelId: channelId || feed.channelId, videos, added, updated: new Date().toISOString() };
+  return { key, name, channelId: channelId || feed.channelId, shorts: !!ch.shorts, videos, added, updated: new Date().toISOString() };
 }
 
 // Same shape as the free feed, from the uploads playlist (1 unit per call).
@@ -230,7 +230,7 @@ async function sendAlerts(videos, rules) {
   const subsRaw = process.env.PUSH_SUBSCRIPTIONS;
   if (!key || !subsRaw || !videos.length) return;
   const words = (rules.blockWords || []).map((w) => w.toLowerCase());
-  const pick = videos.filter((v) => !(rules.skipShorts && v.short) && !(v.flag != null && v.flag > (rules.maxFlag ?? 0.35)) &&
+  const pick = videos.filter((v) => !(rules.skipShorts && v.short && !v.shortsOk) && !(v.flag != null && v.flag > (rules.maxFlag ?? 0.35)) &&
     !words.some((w) => v.title.toLowerCase().includes(w))).slice(0, 5);
   if (!pick.length) return;
   let subs;
