@@ -102,14 +102,6 @@
    "who": "Oregon"
   },
   {
-   "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
-   "title": "Who's on the College Football Playoff bubble after committee's fifth ranking?",
-   "url": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
-   "date": "2026-12-02T01:09:40Z",
-   "desc": "A conference-by-conference look at which teams are locks for the playoff, who's close and who's out.",
-   "who": "Oregon"
-  },
-  {
    "id": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
    "title": "Alabama plummets out of 12-team CFP field, Indiana jumps back in at No. 11",
    "url": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
@@ -428,6 +420,14 @@
    "date": "2026-12-01T17:27:35Z",
    "desc": "Ranking each team's remaining schedule and how it might impact every position's fantasy performance.",
    "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
+   "title": "Who's on the College Football Playoff bubble ahead of committee's fifth ranking?",
+   "url": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
+   "date": "2026-12-01T17:15:07Z",
+   "desc": "A conference-by-conference look at which teams are locks for the playoff, who's close and who's out.",
+   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50654457/super-bowl-xli-pregame-alicia-keys",
