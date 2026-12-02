@@ -32,7 +32,7 @@ export async function check() {
     const fix = e.status === 403
       ? 'Spotify refused this account. In the dashboard open your app → User Management and add the email of your Spotify account, then Disconnect and Connect again.'
       : e.status === 401 || /invalid/i.test(e.message) ? 'The sign-in expired. Tap Disconnect, then Connect Spotify again.' : `Spotify said: ${e.message}`;
-    add(false, 'Spotify account works', fix);
+    add(false, 'Spotify account works', `${fix} (Spotify's answer: ${e.status || ''} ${e.message})`);
     return steps;
   }
   try {
@@ -106,7 +106,11 @@ async function api(path, opts = {}) {
     t = token();
   }
   const r = await fetch(`https://api.spotify.com/v1${path}`, { ...opts, headers: { authorization: `Bearer ${t.access_token}`, ...(opts.headers || {}) } });
-  if (!r.ok) throw Object.assign(new Error(`Spotify ${r.status}`), { status: r.status });
+  if (!r.ok) {
+    let msg = '';
+    try { const j = await r.clone().json(); msg = j?.error?.message || j?.error_description || ''; } catch { try { msg = (await r.text()).slice(0, 160); } catch { /* none */ } }
+    throw Object.assign(new Error(`Spotify ${r.status}${msg ? `: ${msg}` : ''}`), { status: r.status });
+  }
   return r.status === 204 || r.headers.get('content-length') === '0' ? null : r.json().catch(() => null);
 }
 
