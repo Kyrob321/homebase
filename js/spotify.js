@@ -29,7 +29,9 @@ export async function check() {
     const me = await api('/me');
     add(true, `Spotify account works${me?.display_name ? ` (${me.display_name})` : ''}`);
   } catch (e) {
-    const fix = e.status === 403
+    const fix = /premium/i.test(e.message)
+      ? "Spotify only lets Premium accounts use outside apps like this. Without Premium, Homebase keeps getting your shows from their public feeds: add shows under Listen → Add a podcast."
+      : e.status === 403
       ? 'Spotify refused this account. In the dashboard open your app → User Management and add the email of your Spotify account, then Disconnect and Connect again.'
       : e.status === 401 || /invalid/i.test(e.message) ? 'The sign-in expired. Tap Disconnect, then Connect Spotify again.' : `Spotify said: ${e.message}`;
     add(false, 'Spotify account works', `${fix} (Spotify's answer: ${e.status || ''} ${e.message})`);

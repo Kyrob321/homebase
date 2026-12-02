@@ -44,7 +44,19 @@ export function episodeRow(ep, have) {
   </div>`;
 }
 
+// Add any podcast by name or Spotify link: the hourly sync finds its public feed (no Spotify account needed).
+function addCard() {
+  return `<h2>Add a podcast</h2><div class="card pad">
+    <p class="muted small">Type a show's name, or paste its Spotify link (Share → Copy Show Link). One per line for several.</p>
+    <textarea class="input" id="addPods" rows="3" placeholder="The Fat Electrician" autocapitalize="words"></textarea>
+    <button class="btn sm" data-sp="addpods">Add</button>
+    <p class="muted tiny">Opens GitHub: tap Submit. New episodes show up in about 3 minutes.</p></div>`;
+}
+
 function spotifyBlock() {
+  if (localStorage.getItem('homebase.spotify.premiumOnly') && !spotify.connected()) {
+    return `<p class="muted tiny">Spotify only lets Premium accounts connect outside apps, so Homebase uses each show's public feed instead. <button class="link tiny" data-sp="retry">Got Premium? Connect</button></p>`;
+  }
   const s = get().spotify;
   if (!spotify.connected()) {
     return `<h2>Spotify</h2><div class="card pad">
@@ -102,6 +114,7 @@ export async function renderListen() {
       : `<div class="card pad"><p class="small">${shows.length ? 'No episodes saved yet. Open Homebase with signal to check for new ones.'
         : 'No podcasts added yet. Add show names to <code>config/podcasts.json</code> in the repo (or ask Claude to), and new episodes will sync automatically.'}</p></div>`}
     ${(() => { const only = shows.filter((x) => x.spotifyOnly && x.spotify); return only.length ? `<h2>Only on Spotify</h2><div class="card pad"><p class="muted small">These shows don't publish a public feed, so new episodes show up under From Spotify and on Home instead.</p><div class="chips">${only.map((x) => `<a class="chip" href="https://open.spotify.com/show/${e(x.spotify)}" target="_blank" rel="noopener">${e(x.title)} ↗</a>`).join('')}</div></div>` : ''; })()}
+    ${addCard()}
     ${spotifyBlock()}
     <p class="muted tiny">${icon('download')} saves an episode on this phone for offline. Some podcasts' servers don't allow that from a web app; those show a <b>Spotify</b> button instead, which opens the show in Spotify so you can download the episode there.</p>`;
 }
@@ -129,6 +142,7 @@ export function mountListen(root, rerender) {
       if (inp?.value.trim()) set((st) => { st.spotify.clientId = inp.value.trim(); });
       out.innerHTML = '<p class="muted small">Checking…</p>';
       const steps = await spotify.check();
+      if (steps.some((x) => /premium/i.test(x.fix))) { localStorage.setItem('homebase.spotify.premiumOnly', '1'); spotify.disconnect(); }
       const allOk = steps.every((x) => x.ok) && steps.length >= 5;
       out.innerHTML = `<ul class="checklist">${steps.map((x) => `<li class="${x.ok ? 'ok' : 'bad'}">${icon(x.ok ? 'check' : 'bird')}<div><b>${e(x.label)}</b>${x.fix ? `<div class="muted small">${e(x.fix)}</div>` : ''}</div></li>`).join('')}</ul>${allOk ? '<p class="small">All set. Tap Refresh to load your shows.</p>' : ''}`;
     } else if (b.dataset.sp === 'disconnect') {
@@ -137,6 +151,12 @@ export function mountListen(root, rerender) {
       if (!navigator.onLine) return toast('Connect to the internet to check Spotify');
       b.disabled = true;
       try { await spotify.newEpisodes(); rerender(); } catch (err) { toast(`Spotify: ${err.message}`); b.disabled = false; }
+    } else if (b.dataset.sp === 'addpods') {
+      const list = (root.querySelector('#addPods')?.value || '').split(/\n/).map((x) => x.trim()).filter(Boolean).slice(0, 30);
+      if (!list.length) return toast('Type a show name or paste a Spotify link');
+      request('Add podcasts', `Sent from Homebase → Listen. Tap Submit to add:\n\nShows:\n${list.join('\n')}`);
+    } else if (b.dataset.sp === 'retry') {
+      localStorage.removeItem('homebase.spotify.premiumOnly'); rerender();
     } else if (b.dataset.sp === 'addmissing') {
       const miss = missingShows(spotify.savedEpisodes());
       request('Add podcasts', `Sent from Homebase → Listen. Tap Submit to add these shows you follow on Spotify:\n\n${miss.map((x) => `${x.name} | ${x.id}`).join('\n')}`);
