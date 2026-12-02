@@ -196,27 +196,51 @@
  ],
  "news": [
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles",
-   "title": "Cardinals proceeding as if QB Kedon Slovis will start vs. Eagles",
-   "url": "https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles",
-   "date": "2026-12-02T20:07:56Z",
-   "desc": "The Cardinals are proceeding this week as if they'll start QB Kedon Slovis on Sunday against the Eagles, coach Mike LaFleur said Wednesday.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50666551/are-chiefs-good-their-record-suggests",
-   "title": "Are the Chiefs as good as their record suggests?",
-   "url": "https://www.espn.com/video/clip/_/id/50666551/are-chiefs-good-their-record-suggests",
-   "date": "2026-12-02T20:04:29Z",
-   "desc": "Are the Chiefs as good as their record suggests?",
+   "id": "https://www.espn.com/college-football/story/_/id/50666537/sam-ngata-son-late-haloti-ngata-signs-dad-ducks",
+   "title": "Sam Ngata, son of late Haloti Ngata, signs with dad's Ducks",
+   "url": "https://www.espn.com/college-football/story/_/id/50666537/sam-ngata-son-late-haloti-ngata-signs-dad-ducks",
+   "date": "2026-12-02T20:35:49Z",
+   "desc": "Sam Ngata followed the path of his late father, Haloti Ngata, by signing with Oregon days after his dad's death. \"I'd like to thank the man that raised me,\" Sam said.",
    "who": "NFL"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
    "title": "Sources: Broncos, RB J.K. Dobbins in process of parting ways",
    "url": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
-   "date": "2026-12-02T20:00:20Z",
+   "date": "2026-12-02T20:26:52Z",
    "desc": "The Broncos and running back J.K. Dobbins are in the process of parting ways, sources told ESPN's Adam Schefter and Jeremy Fowler on Wednesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/preview?gameId=401873096",
+   "title": "Rams host Chiefs on Thursday night for the first time since their epic 54-51 showdown in 2018",
+   "url": "http://www.espn.com/nfl/preview?gameId=401873096",
+   "date": "2026-12-02T20:26:33Z",
+   "desc": "— When the Kansas City Chiefs last visited the Los Angeles Rams eight years ago, two rising NFL contenders put on a spectacular show featuring 1,001 total yards, 14 touchdowns and a whirlwind of drama that ended in ",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50666551/are-chiefs-good-their-record-suggests",
+   "title": "Are the Chiefs as good as their record suggests?",
+   "url": "https://www.espn.com/video/clip/_/id/50666551/are-chiefs-good-their-record-suggests",
+   "date": "2026-12-02T20:24:04Z",
+   "desc": "Are the Chiefs as good as their record suggests?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50666674/the-pat-mcafee-show-reacts-broncos-parting-ways-dobbins",
+   "title": "'The Pat McAfee Show' reacts to Broncos parting ways with Dobbins",
+   "url": "https://www.espn.com/video/clip/_/id/50666674/the-pat-mcafee-show-reacts-broncos-parting-ways-dobbins",
+   "date": "2026-12-02T20:21:14Z",
+   "desc": "'The Pat McAfee Show' reacts to Broncos parting ways with Dobbins",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles",
+   "title": "Cardinals proceeding as if QB Kedon Slovis will start vs. Eagles",
+   "url": "https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles",
+   "date": "2026-12-02T20:07:56Z",
+   "desc": "The Cardinals are proceeding this week as if they'll start QB Kedon Slovis on Sunday against the Eagles, coach Mike LaFleur said Wednesday.",
    "who": "NFL"
   },
   {
