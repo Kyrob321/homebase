@@ -2,6 +2,14 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "cMToTYeb03k",
+   "title": "Psych moments to watch on my commute to work",
+   "channel": "Psych Official",
+   "date": "2026-12-02T03:00:22+00:00",
+   "desc": "Psych is streaming now on Peacock: https://pck.tv/46gKx53 formats \n\nSubscribe: https://bit.ly/2EKKvHv \n\nPsych Synopsis: \"PSYCH\" is a quick-witted dramedy about a young police consultant Shawn Spencer (James Roday Rodriguez, “The Dukes of Hazzard”) who solves crimes with powers of observation so acute that he’s convinced Santa Barbara PD detectives into thinking he's psychic. Raised in Santa Barbar",
+   "short": false
+  },
+  {
    "id": "NJg94wHfHKI",
    "title": "An Office Livestream To Watch This Holiday Season 🎄 - The Office US",
    "channel": "The Office",
@@ -94,6 +102,46 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/video/clip/_/id/50657796/why-eagles-defense-good-fantasy-matchup-cardinals",
+   "title": "Why the Eagles' defense has a good fantasy matchup against the Cardinals",
+   "url": "https://www.espn.com/video/clip/_/id/50657796/why-eagles-defense-good-fantasy-matchup-cardinals",
+   "date": "2026-12-02T02:03:27Z",
+   "desc": "Why the Eagles' defense has a good fantasy matchup against the Cardinals",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50657896/why-jeremiah-trotter-jr-priority-fantasy-pickup-week",
+   "title": "Why Jeremiah Trotter Jr. is a priority fantasy pickup this week",
+   "url": "https://www.espn.com/video/clip/_/id/50657896/why-jeremiah-trotter-jr-priority-fantasy-pickup-week",
+   "date": "2026-12-02T02:03:15Z",
+   "desc": "Why Jeremiah Trotter Jr. is a priority fantasy pickup this week",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50657745/why-bucky-irving-start-fantasy-week",
+   "title": "Why Bucky Irving is a must start in fantasy this week",
+   "url": "https://www.espn.com/video/clip/_/id/50657745/why-bucky-irving-start-fantasy-week",
+   "date": "2026-12-02T02:02:31Z",
+   "desc": "Why Bucky Irving is a must start in fantasy this week",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50658525/warren-sapp-arrested-accused-shoving-officer-records-request",
+   "title": "Warren Sapp arrested, accused of shoving officer after records request",
+   "url": "https://www.espn.com/nfl/story/_/id/50658525/warren-sapp-arrested-accused-shoving-officer-records-request",
+   "date": "2026-12-02T02:00:49Z",
+   "desc": "Former NFL star Warren Sapp was arrested Tuesday in Florida for alleged battery on a law enforcement officer, resisting an officer with violence and trespass in an occupied structure or conveyance.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
+   "title": "Alabama plummets out of 12-team CFP field, Indiana jumps back in at No. 11",
+   "url": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
+   "date": "2026-12-02T01:32:52Z",
+   "desc": "Alabama fell out of the CFP's top 12 after its stunning loss to Auburn, while Indiana, which appeared to be on the outside looking in last week, moved back in at No. 11.",
+   "who": "Oregon"
+  },
+  {
    "id": "https://www.espn.com/college-football/story/_/id/50657380/cfp-2026-fifth-committee-top-25-bracket",
    "title": "Who's on the move? CFP committee's fifth top 25 and bracket of 2026",
    "url": "https://www.espn.com/college-football/story/_/id/50657380/cfp-2026-fifth-committee-top-25-bracket",
@@ -102,20 +150,12 @@
    "who": "Oregon"
   },
   {
-   "id": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
-   "title": "Alabama plummets out of 12-team CFP field, Indiana jumps back in at No. 11",
-   "url": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
-   "date": "2026-12-02T00:59:00Z",
-   "desc": "Alabama fell out of the CFP's top 12 after its stunning loss to Auburn, while Indiana, which appeared to be on the outside looking in last week, moved back in at No. 11.",
+   "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
+   "title": "Who's on the College Football Playoff bubble after committee's fifth ranking?",
+   "url": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
+   "date": "2026-12-02T01:09:40Z",
+   "desc": "A conference-by-conference look at which teams are locks for the playoff, who's close and who's out.",
    "who": "Oregon"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50657896/why-jeremiah-trotter-jr-priority-fantasy-pickup-week",
-   "title": "Why Jeremiah Trotter Jr. is a priority fantasy pickup this week",
-   "url": "https://www.espn.com/video/clip/_/id/50657896/why-jeremiah-trotter-jr-priority-fantasy-pickup-week",
-   "date": "2026-12-02T00:02:38Z",
-   "desc": "Why Jeremiah Trotter Jr. is a priority fantasy pickup this week",
-   "who": "NFL"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50657304/tyler-shough-heat-coach-kellen-moore-new-orleans-saints",
@@ -139,22 +179,6 @@
    "url": "https://www.espn.com/nfl/story/_/id/50657236/seahawks-put-qb-drew-lock-ir-due-lingering-elbow-injury",
    "date": "2026-12-01T23:51:53Z",
    "desc": "The Seahawks placed quarterback Drew Lock on injured reserve Tuesday due to an elbow injury that has had him on the injury list since Week 6.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50657745/why-bucky-irving-start-fantasy-week",
-   "title": "Why Bucky Irving is a must start in fantasy this week",
-   "url": "https://www.espn.com/video/clip/_/id/50657745/why-bucky-irving-start-fantasy-week",
-   "date": "2026-12-01T23:48:09Z",
-   "desc": "Why Bucky Irving is a must start in fantasy this week",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50657796/why-eagles-defense-good-fantasy-matchup-cardinals",
-   "title": "Why the Eagles' defense has a good fantasy matchup against the Cardinals",
-   "url": "https://www.espn.com/video/clip/_/id/50657796/why-eagles-defense-good-fantasy-matchup-cardinals",
-   "date": "2026-12-01T23:47:23Z",
-   "desc": "Why the Eagles' defense has a good fantasy matchup against the Cardinals",
    "who": "NFL"
   },
   {
@@ -420,14 +444,6 @@
    "date": "2026-12-01T17:27:35Z",
    "desc": "Ranking each team's remaining schedule and how it might impact every position's fantasy performance.",
    "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
-   "title": "Who's on the College Football Playoff bubble ahead of committee's fifth ranking?",
-   "url": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
-   "date": "2026-12-01T17:15:07Z",
-   "desc": "A conference-by-conference look at which teams are locks for the playoff, who's close and who's out.",
-   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50654457/super-bowl-xli-pregame-alicia-keys",
