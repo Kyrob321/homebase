@@ -2,11 +2,35 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "NZaLU_gseRs",
+   "title": "Is this what marriage is like?",
+   "channel": "Net Positive with John Crist",
+   "date": "2026-12-02T14:04:01+00:00",
+   "desc": "Is this what marriage is like?",
+   "short": true
+  },
+  {
    "id": "cMToTYeb03k",
    "title": "Psych moments to watch on my commute to work",
    "channel": "Psych Official",
    "date": "2026-12-02T03:00:22+00:00",
    "desc": "Psych is streaming now on Peacock: https://pck.tv/46gKx53 formats \n\nSubscribe: https://bit.ly/2EKKvHv \n\nPsych Synopsis: \"PSYCH\" is a quick-witted dramedy about a young police consultant Shawn Spencer (James Roday Rodriguez, “The Dukes of Hazzard”) who solves crimes with powers of observation so acute that he’s convinced Santa Barbara PD detectives into thinking he's psychic. Raised in Santa Barbar",
+   "short": false
+  },
+  {
+   "id": "zdJ4xF_QfAw",
+   "title": "Episode 233 with Lydia Crist out everywhere NOW! ➕",
+   "channel": "Net Positive with John Crist",
+   "date": "2026-12-01T21:06:45+00:00",
+   "desc": "Episode 233 with Lydia Crist out everywhere NOW! ➕",
+   "short": true
+  },
+  {
+   "id": "aS2QXvUOOV0",
+   "title": "Waited Until Marriage (w/ Lydia Crist) | Net Positive with John Crist",
+   "channel": "Net Positive with John Crist",
+   "date": "2026-12-01T20:00:22+00:00",
+   "desc": "You asked, we answered: introducing… the Crists! On the net, it's a positive.\n\n------\n\nTour Dates: https://johncristcomedy.com/tour/\n\nNew Merch: https://store.johncristcomedy.com/ \n\n-----\n\nCOWBOY COLOSTRUM: Get 45% off the first subscription at https://cowboycolostrum.com/netpositive \n\nLADDER: Use https://ladder.fit/NETPOSITIVE and get a free 7-day trial with NO credit card, and $10 off your first",
    "short": false
   },
   {
@@ -142,10 +166,42 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
+   "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+   "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
+   "date": "2026-12-02T18:00:14Z",
+   "desc": "Here's what we're hearing on Shedeur Sanders' outlook as QB1, Sam Darnold's future in Seattle, Caleb Williams' next contract and Mac Jones' free agent potential.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50658903/los-angeles-chargers-dvoa-worst-teams-ranking",
+   "title": "How bad are the 2026 Chargers? Ranking the franchise's worst teams using DVOA",
+   "url": "https://www.espn.com/nfl/story/_/id/50658903/los-angeles-chargers-dvoa-worst-teams-ranking",
+   "date": "2026-12-02T17:58:50Z",
+   "desc": "Aaron Schatz used DVOA to rank the Chargers' all-time worst teams. Where does the 2026 squad land?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50665450/shedeur-sanders-important-browns-qb1",
+   "title": "Sanders: 'Important for me to be myself' as Browns' QB1 with Watson out",
+   "url": "https://www.espn.com/nfl/story/_/id/50665450/shedeur-sanders-important-browns-qb1",
+   "date": "2026-12-02T17:58:32Z",
+   "desc": "Shedeur Sanders said Wednesday that it is \"important for me to be myself\" as he steps in as the Browns' starting quarterback.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50663787/sources-6-all-pro-lb-bobby-wagner-signing-lions",
+   "title": "Banged-up Lions sign 6-time All-Pro LB Bobby Wagner to practice squad",
+   "url": "https://www.espn.com/nfl/story/_/id/50663787/sources-6-all-pro-lb-bobby-wagner-signing-lions",
+   "date": "2026-12-02T17:58:16Z",
+   "desc": "The Lions have signed six-time first-team All-Pro linebacker Bobby Wagner to their practice squad, the team announced Wednesday",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/nfl/story/_/id/50665449/source-cowboys-og-bass-arthroscopic-surgery-knee",
    "title": "Source: Cowboys guard T.J. Bass to have knee scoped, out rest of regular season",
    "url": "https://www.espn.com/nfl/story/_/id/50665449/source-cowboys-og-bass-arthroscopic-surgery-knee",
-   "date": "2026-12-02T17:37:25Z",
+   "date": "2026-12-02T17:52:48Z",
    "desc": "Cowboys guard T.J. Bass will have arthroscopic surgery on his left knee on Thursday and is expected to miss the rest of the regular season, a source tells ESPN.",
    "who": "NFL"
   },
@@ -219,14 +275,6 @@
    "url": "https://www.espn.com/video/clip/_/id/50664815/better-week-13-start",
    "date": "2026-12-02T16:30:10Z",
    "desc": "Javonte Williams vs. Jonah Coleman: Who's the better Week 13 start?",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
-   "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
-   "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
-   "date": "2026-12-02T16:26:57Z",
-   "desc": "Here's what we're hearing on Shedeur Sanders' outlook as QB1, Sam Darnold's future in Seattle, Caleb Williams' next contract and Mac Jones' free agent potential.",
    "who": "NFL"
   },
   {
@@ -310,14 +358,6 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50663787/sources-6-all-pro-lb-bobby-wagner-signing-lions",
-   "title": "Sources: 6-time All-Pro LB Bobby Wagner signing with banged-up Lions",
-   "url": "https://www.espn.com/nfl/story/_/id/50663787/sources-6-all-pro-lb-bobby-wagner-signing-lions",
-   "date": "2026-12-02T14:13:07Z",
-   "desc": "Six-time first-team All-Pro linebacker Bobby Wagner, who most recently played for the Commanders, is signing with the Lions, sources told NFL Network's Ian Rapoport.",
-   "who": "NFL"
-  },
-  {
    "id": "https://www.espn.com/video/clip/_/id/50664062/bobby-wagner-brings-veteran-presence-lions-defense",
    "title": "Bobby Wagner brings veteran presence to Lions defense",
    "url": "https://www.espn.com/video/clip/_/id/50664062/bobby-wagner-brings-veteran-presence-lions-defense",
@@ -387,7 +427,7 @@
    "url": "https://www.espn.com/espn/story/_/id/50660974/chuba-hubbard-steals-show-mnf-continues-phenomenal-run-carolina-panthers",
    "date": "2026-12-02T06:59:33Z",
    "desc": "Chuba Hubbard's three-touchdown game on Monday Night Football propelled the Carolina Panthers to a 38-20 win over the Tampa Bay Buccaneers as he extended his run to seven rushing touchdowns in the span of three games.",
-   "who": "NFL"
+   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/video/clip/_/id/50661052/short-handed-timberwolves-take-trail-blazers",
