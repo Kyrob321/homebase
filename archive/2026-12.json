@@ -102,6 +102,54 @@
  ],
  "news": [
   {
+   "id": "http://www.espn.com/nba/preview?gameId=401910089",
+   "title": "Utah faces Portland for conference showdown",
+   "url": "http://www.espn.com/nba/preview?gameId=401910089",
+   "date": "2026-12-02T07:43:32Z",
+   "desc": "Utah Jazz (5-17, 14th in the Western Conference) vs. Portland Trail Blazers (14-7, sixth in the Western Conference)",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "http://www.espn.com/nba/recap?gameId=401910074",
+   "title": "Kuminga leads shorthanded Timberwolves past Trail Blazers 113-104",
+   "url": "http://www.espn.com/nba/recap?gameId=401910074",
+   "date": "2026-12-02T07:23:32Z",
+   "desc": "— Jonthan Kuminga scored 20 points, Rudy Gobert had 13 points and 12 rebounds and Bones Hyland added 16 points off the bench as the Minnesota Timberwolves beat the Portland Trail Blazers 113-104 on Tuesday night.",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/espn/story/_/id/50660974/chuba-hubbard-steals-show-mnf-continues-phenomenal-run-carolina-panthers",
+   "title": "Chuba Hubbard steals the show in MNF as he continues phenomenal run for Carolina Panthers",
+   "url": "https://www.espn.com/espn/story/_/id/50660974/chuba-hubbard-steals-show-mnf-continues-phenomenal-run-carolina-panthers",
+   "date": "2026-12-02T06:59:33Z",
+   "desc": "Chuba Hubbard's three-touchdown game on Monday Night Football propelled the Carolina Panthers to a 38-20 win over the Tampa Bay Buccaneers as he extended his run to seven rushing touchdowns in the span of three games.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50661052/short-handed-timberwolves-take-trail-blazers",
+   "title": "Short-handed Timberwolves take down Trail Blazers",
+   "url": "https://www.espn.com/video/clip/_/id/50661052/short-handed-timberwolves-take-trail-blazers",
+   "date": "2026-12-02T06:36:12Z",
+   "desc": "Short-handed Timberwolves take down Trail Blazers",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
+   "title": "Who's on the College Football Playoff bubble after committee's fifth ranking?",
+   "url": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
+   "date": "2026-12-02T03:56:04Z",
+   "desc": "A conference-by-conference look at which teams are locks for the playoff, who's close and who's out.",
+   "who": "Oregon"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
+   "title": "Alabama plummets out of 12-team CFP field, Indiana jumps back in at No. 11",
+   "url": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
+   "date": "2026-12-02T02:07:04Z",
+   "desc": "Alabama fell out of the CFP's top 12 after its stunning loss to Auburn, while Indiana, which appeared to be on the outside looking in last week, moved back in at No. 11.",
+   "who": "Oregon"
+  },
+  {
    "id": "https://www.espn.com/video/clip/_/id/50657796/why-eagles-defense-good-fantasy-matchup-cardinals",
    "title": "Why the Eagles' defense has a good fantasy matchup against the Cardinals",
    "url": "https://www.espn.com/video/clip/_/id/50657796/why-eagles-defense-good-fantasy-matchup-cardinals",
@@ -134,27 +182,11 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
-   "title": "Alabama plummets out of 12-team CFP field, Indiana jumps back in at No. 11",
-   "url": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
-   "date": "2026-12-02T01:32:52Z",
-   "desc": "Alabama fell out of the CFP's top 12 after its stunning loss to Auburn, while Indiana, which appeared to be on the outside looking in last week, moved back in at No. 11.",
-   "who": "Oregon"
-  },
-  {
    "id": "https://www.espn.com/college-football/story/_/id/50657380/cfp-2026-fifth-committee-top-25-bracket",
    "title": "Who's on the move? CFP committee's fifth top 25 and bracket of 2026",
    "url": "https://www.espn.com/college-football/story/_/id/50657380/cfp-2026-fifth-committee-top-25-bracket",
    "date": "2026-12-02T01:11:14Z",
    "desc": "A look at the new bracket based on the College Football Playoff committee's fifth set of rankings.",
-   "who": "Oregon"
-  },
-  {
-   "id": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
-   "title": "Who's on the College Football Playoff bubble after committee's fifth ranking?",
-   "url": "https://www.espn.com/college-football/story/_/id/50639024/cfp-playoff-2026-bubble-watch-week-fifth-ranking",
-   "date": "2026-12-02T01:09:40Z",
-   "desc": "A conference-by-conference look at which teams are locks for the playoff, who's close and who's out.",
    "who": "Oregon"
   },
   {
