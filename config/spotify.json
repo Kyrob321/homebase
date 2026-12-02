@@ -1,1 +1,4 @@
-{ "_help": "The Spotify app Client ID for Homebase (not a secret: Spotify sign-in uses PKCE). Leave empty to type it on the phone instead.", "clientId": "" }
+{
+  "_help": "The Spotify app Client ID for Homebase (not a secret: Spotify sign-in uses PKCE). Leave empty to type it on the phone instead.",
+  "clientId": "8d7298020af641389801e2602fb6c15f"
+}
