@@ -44,6 +44,26 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/kbj-says-no-civilian-needs-a-nerf-elite-20-commander-blaster",
+   "title": "KBJ Says No Civilian Needs A Nerf Elite 2.0 Commander Blaster",
+   "url": "https://babylonbee.com/news/kbj-says-no-civilian-needs-a-nerf-elite-20-commander-blaster/",
+   "date": "2026-12-02T19:48:49.000Z",
+   "summary": "WASHINGTON, D.C. — Associate Justice Ketanji Brown Jackson responded to oral arguments on Wednesday in the case of Viramontes v. Cook County, which deals with what sort of firearms citizens may own, arguing that no civilian needs a Nerf Elite 2.0 Commander Blaster.",
+   "tags": [
+    "Politics"
+   ]
+  },
+  {
+   "id": "https://babylonbee.com/news/hi-would-you-like-to-get-the-flu-or-covid-vaccine-asks-cvs-employee-jumping-out-of-your-bedroom-closet",
+   "title": "'Hi, Would You Like To Get The Flu Or COVID Vaccine?' Asks CVS Employee Jumping Out Of Your Bedroom Closet",
+   "url": "https://babylonbee.com/news/hi-would-you-like-to-get-the-flu-or-covid-vaccine-asks-cvs-employee-jumping-out-of-your-bedroom-closet/",
+   "date": "2026-12-02T18:35:05.000Z",
+   "summary": "PHOENIX, AZ — Authorities responded to reports of a break-in at a family residence on Wednesday after a CVS employee allegedly jumped out of a closet to assault a married couple with a hypodermic needle.",
+   "tags": [
+    "Health"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/colorado-rockies-set-to-have-best-season-since-2007-due-to-lockout",
    "title": "Colorado Rockies Set To Have Best Season Since 2007 Due To Lockout",
    "url": "https://babylonbee.com/news/colorado-rockies-set-to-have-best-season-since-2007-due-to-lockout/",
@@ -176,11 +196,155 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles",
+   "title": "Cardinals proceeding as if QB Kedon Slovis will start vs. Eagles",
+   "url": "https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles",
+   "date": "2026-12-02T20:07:56Z",
+   "desc": "The Cardinals are proceeding this week as if they'll start QB Kedon Slovis on Sunday against the Eagles, coach Mike LaFleur said Wednesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50666551/are-chiefs-good-their-record-suggests",
+   "title": "Are the Chiefs as good as their record suggests?",
+   "url": "https://www.espn.com/video/clip/_/id/50666551/are-chiefs-good-their-record-suggests",
+   "date": "2026-12-02T20:04:29Z",
+   "desc": "Are the Chiefs as good as their record suggests?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
+   "title": "Sources: Broncos, RB J.K. Dobbins in process of parting ways",
+   "url": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
+   "date": "2026-12-02T20:00:20Z",
+   "desc": "The Broncos and running back J.K. Dobbins are in the process of parting ways, sources told ESPN's Adam Schefter and Jeremy Fowler on Wednesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/id/50664841/nfl-survivor-week-13-survivor-pool-strategy-advice-picks",
+   "title": "NFL survivor power rankings: Why this is the week to use the Broncos or Bills",
+   "url": "https://www.espn.com/fantasy/football/story/_/id/50664841/nfl-survivor-week-13-survivor-pool-strategy-advice-picks",
+   "date": "2026-12-02T19:58:42Z",
+   "desc": "ESPN NFL survivor pool strategy, predictions and ranking the top seven options for Week 13.",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
    "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
    "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
-   "date": "2026-12-02T18:07:09Z",
+   "date": "2026-12-02T19:50:58Z",
    "desc": "Here's what we're hearing on Shedeur Sanders' outlook as QB1, Sam Darnold's future in Seattle, Caleb Williams' next contract and Mac Jones' free agent potential.",
+   "who": "Seahawks"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
+   "title": "Panthers place WR Xavier Legette (knee) on IR, activate RB Jonathon Brooks",
+   "url": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
+   "date": "2026-12-02T19:45:50Z",
+   "desc": "The Panthers placed WR Xavier Legette on injured reserve on Wednesday and activated RB Jonathon Brooks ahead of Sunday's matchup against the Vikings.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50665959/commanders-wr-antonio-williams-knee-return-season",
+   "title": "Commanders WR Antonio Williams (knee) could return this season",
+   "url": "https://www.espn.com/nfl/story/_/id/50665959/commanders-wr-antonio-williams-knee-return-season",
+   "date": "2026-12-02T19:45:19Z",
+   "desc": "Commanders receiver Antonio Williams might return this season after undergoing surgery on his right knee, coach Dan Quinn said.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50665830/eagles-te-dallas-goedert-shoulder-vs-cardinals",
+   "title": "Sources: Eagles TE Dallas Goedert out vs. Cardinals with shoulder injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50665830/eagles-te-dallas-goedert-shoulder-vs-cardinals",
+   "date": "2026-12-02T19:36:03Z",
+   "desc": "Eagles tight end Dallas Goedert will miss Sunday's game against the Cardinals because of a right shoulder injury, sources told NFL Network's Ian Rapoport.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
+   "title": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
+   "url": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
+   "date": "2026-12-02T19:21:28Z",
+   "desc": "Chiefs running back Kenneth Walker doesn't have an injury status for Thursday night's game against the Rams and is set to return after missing the past 3 games.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50664652/cowboys-jerry-jones-backs-head-coach-brian-schottenheimer",
+   "title": "Cowboys' Jerry Jones backs head coach Brian Schottenheimer",
+   "url": "https://www.espn.com/nfl/story/_/id/50664652/cowboys-jerry-jones-backs-head-coach-brian-schottenheimer",
+   "date": "2026-12-02T19:19:48Z",
+   "desc": "Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head coach definitively would be back in 2027.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50665837/why-aj-barner-top-10-fantasy-te-week-13",
+   "title": "Why AJ Barner is a top-10 fantasy TE for Week 13",
+   "url": "https://www.espn.com/video/clip/_/id/50665837/why-aj-barner-top-10-fantasy-te-week-13",
+   "date": "2026-12-02T18:53:44Z",
+   "desc": "Why AJ Barner is a top-10 fantasy TE for Week 13",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
+   "title": "Tracking Ann Michael Maye's 'Bakemas' recipes -- and Drake Maye's grades",
+   "url": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
+   "date": "2026-12-02T18:41:54Z",
+   "desc": "Here's every recipe Ann Michael Maye posted during her annual 'Bakemas' tradition.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50664806/better-week-13-start",
+   "title": "Kirk Cousins vs. Baker Mayfield: Who's the better Week 13 start?",
+   "url": "https://www.espn.com/video/clip/_/id/50664806/better-week-13-start",
+   "date": "2026-12-02T18:32:37Z",
+   "desc": "Kirk Cousins vs. Baker Mayfield: Who's the better Week 13 start?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50664848/better-week-13-start",
+   "title": "Jameson Williams vs. Tetairoa McMillan: Who's the better Week 13 start?",
+   "url": "https://www.espn.com/video/clip/_/id/50664848/better-week-13-start",
+   "date": "2026-12-02T18:31:15Z",
+   "desc": "Jameson Williams vs. Tetairoa McMillan: Who's the better Week 13 start?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50665769/why-daniel-dopp-considers-cam-ward-top-12-qb-week-13",
+   "title": "Why Daniel Dopp considers Cam Ward a top-12 QB in Week 13",
+   "url": "https://www.espn.com/video/clip/_/id/50665769/why-daniel-dopp-considers-cam-ward-top-12-qb-week-13",
+   "date": "2026-12-02T18:29:41Z",
+   "desc": "Why Daniel Dopp considers Cam Ward a top-12 QB in Week 13",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50665686/why-rome-odunze-great-spot-fantasy-week-13",
+   "title": "Why Rome Odunze is in a great spot for fantasy in Week 13",
+   "url": "https://www.espn.com/video/clip/_/id/50665686/why-rome-odunze-great-spot-fantasy-week-13",
+   "date": "2026-12-02T18:28:52Z",
+   "desc": "Why Rome Odunze is in a great spot for fantasy in Week 13",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50664915/mike-mccarthy-steelers-no-ice-cream-sandwich-assistant",
+   "title": "Steelers HC Mike McCarthy's ice cream sandwich assistant rumors debunked",
+   "url": "https://www.espn.com/nfl/story/_/id/50664915/mike-mccarthy-steelers-no-ice-cream-sandwich-assistant",
+   "date": "2026-12-02T18:28:07Z",
+   "desc": "The allegation against the Pittsburgh Steelers coach was a significant exaggeration, according to multiple sources.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nba/story/_/id/50655852/nba-power-rankings-lakers-spurs-76ers",
+   "title": "NBA Power Rankings: Our new 1-30 list, plus every team's big weakness",
+   "url": "https://www.espn.com/nba/story/_/id/50655852/nba-power-rankings-lakers-spurs-76ers",
+   "date": "2026-12-02T18:17:58Z",
+   "desc": "ESPN NBA insiders examine what's plaguing all 30 teams in our latest rankings update.",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50665688/where-daniel-dopp-ranking-ollie-gordon-week-13",
+   "title": "Where Daniel Dopp is ranking Ollie Gordon in Week 13",
+   "url": "https://www.espn.com/video/clip/_/id/50665688/where-daniel-dopp-ranking-ollie-gordon-week-13",
+   "date": "2026-12-02T18:16:25Z",
+   "desc": "Where Daniel Dopp is ranking Ollie Gordon in Week 13",
    "who": "NFL"
   },
   {
@@ -224,14 +388,6 @@
    "who": "Oregon"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
-   "title": "Tracking Ann Michael Maye's 'Bakemas' recipes -- and Drake Maye's grades",
-   "url": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
-   "date": "2026-12-02T17:12:05Z",
-   "desc": "Here's every recipe Ann Michael Maye posted during her annual 'Bakemas' tradition.",
-   "who": "NFL"
-  },
-  {
    "id": "https://www.espn.com/video/clip/_/id/50665078/get-ready-cowboys-vs-seahawks-monday-night-football",
    "title": "Get ready for Cowboys vs. Seahawks on Monday Night Football",
    "url": "https://www.espn.com/video/clip/_/id/50665078/get-ready-cowboys-vs-seahawks-monday-night-football",
@@ -256,35 +412,11 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50664652/cowboys-jerry-jones-backs-head-coach-brian-schottenheimer",
-   "title": "Cowboys' Jerry Jones backs head coach Brian Schottenheimer",
-   "url": "https://www.espn.com/nfl/story/_/id/50664652/cowboys-jerry-jones-backs-head-coach-brian-schottenheimer",
-   "date": "2026-12-02T16:49:43Z",
-   "desc": "Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head coach definitively would be back in 2027.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50664848/better-week-13-start",
-   "title": "Jameson Williams vs. Tetairoa McMillan: Who's the better Week 13 start?",
-   "url": "https://www.espn.com/video/clip/_/id/50664848/better-week-13-start",
-   "date": "2026-12-02T16:43:28Z",
-   "desc": "Jameson Williams vs. Tetairoa McMillan: Who's the better Week 13 start?",
-   "who": "NFL"
-  },
-  {
    "id": "https://www.espn.com/video/clip/_/id/50664909/stephen-strong-message-jerry-jones-cowboys",
    "title": "Stephen A. has a strong message for Jerry Jones about the Cowboys",
    "url": "https://www.espn.com/video/clip/_/id/50664909/stephen-strong-message-jerry-jones-cowboys",
    "date": "2026-12-02T16:40:38Z",
    "desc": "Stephen A. has a strong message for Jerry Jones about the Cowboys",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50664806/better-week-13-start",
-   "title": "Kirk Cousins vs. Baker Mayfield: Who's the better Week 13 start?",
-   "url": "https://www.espn.com/video/clip/_/id/50664806/better-week-13-start",
-   "date": "2026-12-02T16:40:37Z",
-   "desc": "Kirk Cousins vs. Baker Mayfield: Who's the better Week 13 start?",
    "who": "NFL"
   },
   {
@@ -382,14 +514,6 @@
    "date": "2026-12-02T14:12:51Z",
    "desc": "Bobby Wagner brings veteran presence to Lions defense",
    "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nba/story/_/id/50655852/nba-power-rankings-lakers-spurs-76ers",
-   "title": "NBA Power Rankings: Our new 1-30 list, plus every team's big weakness",
-   "url": "https://www.espn.com/nba/story/_/id/50655852/nba-power-rankings-lakers-spurs-76ers",
-   "date": "2026-12-02T13:52:23Z",
-   "desc": "ESPN NBA insiders examine what's plaguing all 30 teams in our latest rankings update.",
-   "who": "Trail Blazers"
   },
   {
    "id": "https://www.espn.com/video/clip/_/id/50663734/jayden-daniels-week-13-fantasy-preview",
