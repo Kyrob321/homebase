@@ -44,6 +44,16 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/is-there-a-baby-in-your-house-know-the-signs",
+   "title": "Is There A Baby In Your House? Know The Signs",
+   "url": "https://babylonbee.com/news/is-there-a-baby-in-your-house-know-the-signs/",
+   "date": "2026-12-02T21:41:42.000Z",
+   "summary": "Sometimes, you may have a small, infant human living inside your own home and not even know it. Thankfully, there are certain things to look for to find out.",
+   "tags": [
+    "Sponsored"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/kbj-says-no-civilian-needs-a-nerf-elite-20-commander-blaster",
    "title": "KBJ Says No Civilian Needs A Nerf Elite 2.0 Commander Blaster",
    "url": "https://babylonbee.com/news/kbj-says-no-civilian-needs-a-nerf-elite-20-commander-blaster/",
@@ -196,19 +206,75 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
+   "title": "Broncos waive RB J.K. Dobbins a week after suspending him",
+   "url": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
+   "date": "2026-12-02T22:37:15Z",
+   "desc": "The Broncos waived running back J.K. Dobbins on Wednesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
+   "title": "Bengals' Joe Burrow tapes up ankle, limited in practice",
+   "url": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
+   "date": "2026-12-02T22:36:55Z",
+   "desc": "Joe Burrow's left ankle was noticeably covered in black tape as he was a limited participant at Wednesday's practice, but the Bengals QB said he \"felt great.\"",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667708/falcons-map-michael-penix-jr-daniel-jones-qb-plan",
+   "title": "Falcons' Kevin Stefanski maps out QB plan for Michael Penix Jr., Daniel Jones",
+   "url": "https://www.espn.com/nfl/story/_/id/50667708/falcons-map-michael-penix-jr-daniel-jones-qb-plan",
+   "date": "2026-12-02T22:32:23Z",
+   "desc": "Kevin Stefanski said Michael Penix Jr. will remain Atlanta's QB1, and for now, newly signed Daniel Jones will not see many practice reps.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+   "title": "Pass rusher Von Miller staying in NFC East after Giants claim him off waivers",
+   "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+   "date": "2026-12-02T22:26:39Z",
+   "desc": "Pass rusher Von Miller was claimed off waivers by the Giants on Wednesday a day after he was waived by the Cowboys.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667512/texans-anderson-jr-back-vs-steelers-eye-injury",
+   "title": "Texans star DE Will Anderson Jr. to play vs. Steelers after serious eye injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50667512/texans-anderson-jr-back-vs-steelers-eye-injury",
+   "date": "2026-12-02T21:57:57Z",
+   "desc": "Houston's Will Anderson will play on Sunday night against Pittsburgh after recovering from an eye injury that caused double vision.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
+   "title": "Panthers place WR Xavier Legette (knee) on IR, activate RB Jonathon Brooks",
+   "url": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
+   "date": "2026-12-02T21:48:30Z",
+   "desc": "The Panthers placed WR Xavier Legette on injured reserve Wednesday and activated RB Jonathon Brooks ahead of Sunday's matchup against the Vikings.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
+   "title": "FBI investigating alleged scam that snared former NFL players",
+   "url": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
+   "date": "2026-12-02T21:23:30Z",
+   "desc": "Athletes, others lost fortunes to alleged mastermind, who was found dead in a swimming pool",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
+   "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+   "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
+   "date": "2026-12-02T21:20:03Z",
+   "desc": "Here's what we're hearing on Shedeur Sanders' outlook as QB1, Sam Darnold's future in Seattle, Caleb Williams' next contract and Mac Jones' free agent potential.",
+   "who": "Seahawks"
+  },
+  {
    "id": "https://www.espn.com/college-football/story/_/id/50666537/sam-ngata-son-late-haloti-ngata-signs-dad-ducks",
    "title": "Sam Ngata, son of late Haloti Ngata, signs with dad's Ducks",
    "url": "https://www.espn.com/college-football/story/_/id/50666537/sam-ngata-son-late-haloti-ngata-signs-dad-ducks",
    "date": "2026-12-02T20:35:49Z",
    "desc": "Sam Ngata followed the path of his late father, Haloti Ngata, by signing with Oregon days after his dad's death. \"I'd like to thank the man that raised me,\" Sam said.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
-   "title": "Sources: Broncos, RB J.K. Dobbins in process of parting ways",
-   "url": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
-   "date": "2026-12-02T20:26:52Z",
-   "desc": "The Broncos and running back J.K. Dobbins are in the process of parting ways, sources told ESPN's Adam Schefter and Jeremy Fowler on Wednesday.",
    "who": "NFL"
   },
   {
@@ -249,22 +315,6 @@
    "url": "https://www.espn.com/fantasy/football/story/_/id/50664841/nfl-survivor-week-13-survivor-pool-strategy-advice-picks",
    "date": "2026-12-02T19:58:42Z",
    "desc": "ESPN NFL survivor pool strategy, predictions and ranking the top seven options for Week 13.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
-   "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
-   "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
-   "date": "2026-12-02T19:50:58Z",
-   "desc": "Here's what we're hearing on Shedeur Sanders' outlook as QB1, Sam Darnold's future in Seattle, Caleb Williams' next contract and Mac Jones' free agent potential.",
-   "who": "Seahawks"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
-   "title": "Panthers place WR Xavier Legette (knee) on IR, activate RB Jonathon Brooks",
-   "url": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
-   "date": "2026-12-02T19:45:50Z",
-   "desc": "The Panthers placed WR Xavier Legette on injured reserve on Wednesday and activated RB Jonathon Brooks ahead of Sunday's matchup against the Vikings.",
    "who": "NFL"
   },
   {
@@ -941,6 +991,13 @@
   }
  ],
  "podcasts": [
+  {
+   "id": "bba9ae6a-ffa0-45c1-a996-0fe04ba9f0c0",
+   "title": "We Don't Have Until 2032 (Jones, Webbon, Fishback, Carlson, Sears full panel)",
+   "show": "The NXR Podcast",
+   "date": "2026-12-02T22:00:01.000Z",
+   "summary": "To watch all of the conference sessions Right Now Ad Free Download and Subscribe to the NXR+ App for Android and Apple here: https://onelink.to/8d3fhu\n\nGo to: https://newchristianright.com/conference/ And sign up for next year's conference.\n\nSPONSORS:\n\nGreska’s Carbon 60\n\nCarbon 60 is a molecule mad"
+  },
   {
    "id": "b017774a-ee6c-11f1-9952-fff1f5988868",
    "title": "Ep. 2114 - AOC's Favorite Christmas Song Is About A Burrito?",
