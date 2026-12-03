@@ -246,27 +246,43 @@
  ],
  "news": [
   {
-   "id": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
-   "title": "2027 NFL draft rankings: Jordan Reid's top 50 prospects, scouting reports",
-   "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
-   "date": "2026-12-03T01:03:22Z",
-   "desc": "With the regular season over, Jordan Reid added 25 more prospect reports to his top-50 list. How does the class look less than six months out?",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50669454/broncos-lean-one-another-mourn-honor-jamar-cain",
-   "title": "Back at work, Broncos lean on one another as they mourn, honor Jamar Cain",
-   "url": "https://www.espn.com/nfl/story/_/id/50669454/broncos-lean-one-another-mourn-honor-jamar-cain",
-   "date": "2026-12-03T00:59:41Z",
-   "desc": "Tributes to defensive line coach Jamar Cain could be seen throughout the Broncos' team complex Wednesday, when players spoke openly about how much he meant to them.",
+   "id": "https://www.espn.com/nfl/story/_/id/50670317/chargers-qb-justin-herbert-returns-practice-limited-basis",
+   "title": "Chargers QB Justin Herbert returns to practice on limited basis",
+   "url": "https://www.espn.com/nfl/story/_/id/50670317/chargers-qb-justin-herbert-returns-practice-limited-basis",
+   "date": "2026-12-03T02:27:46Z",
+   "desc": "Chargers quarterback Justin Herbert returned to practice on a limited basis on Wednesday but still hasn't cleared concussion protocol.",
    "who": "NFL"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date",
    "title": "Taylor Swift talks Travis Kelce, wedding photos, first date in new interview",
    "url": "https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date",
-   "date": "2026-12-03T00:43:56Z",
+   "date": "2026-12-03T02:01:16Z",
    "desc": "Swift dished on a number of topics, including an amusing question she asked of Kelce on the newlywed couple's first date.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
+   "title": "FBI investigating alleged scam that snared former NFL players",
+   "url": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
+   "date": "2026-12-03T01:49:49Z",
+   "desc": "Athletes, others lost fortunes to alleged mastermind, who was found dead in a swimming pool",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50669454/broncos-lean-one-another-mourn-honor-jamar-cain",
+   "title": "Back at work, Broncos lean on one another as they mourn, honor Jamar Cain",
+   "url": "https://www.espn.com/nfl/story/_/id/50669454/broncos-lean-one-another-mourn-honor-jamar-cain",
+   "date": "2026-12-03T01:48:01Z",
+   "desc": "Tributes to defensive line coach Jamar Cain could be seen throughout the Broncos' team complex Wednesday, when players spoke openly about how much he meant to them.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
+   "title": "2027 NFL draft rankings: Jordan Reid's top 50 prospects, scouting reports",
+   "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
+   "date": "2026-12-03T01:24:52Z",
+   "desc": "With the regular season over, Jordan Reid added 25 more prospect reports to his top-50 list. How does the class look less than six months out?",
    "who": "NFL"
   },
   {
@@ -326,14 +342,6 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
-   "title": "Ranking the top 75 college football recruiting classes for 2027",
-   "url": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
-   "date": "2026-12-02T23:05:08Z",
-   "desc": "Where the top 75 classes stand as the early signing period opens.",
-   "who": "Oregon"
-  },
-  {
    "id": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
    "title": "Bengals' Joe Burrow tapes up ankle, limited in practice",
    "url": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
@@ -342,12 +350,12 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
-   "title": "FBI investigating alleged scam that snared former NFL players",
-   "url": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
-   "date": "2026-12-02T22:48:46Z",
-   "desc": "Athletes, others lost fortunes to alleged mastermind, who was found dead in a swimming pool",
-   "who": "NFL"
+   "id": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
+   "title": "Ranking the top 75 college football recruiting classes for 2027",
+   "url": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
+   "date": "2026-12-02T22:55:59Z",
+   "desc": "Where the top 75 classes stand as the early signing period opens.",
+   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50667708/falcons-map-michael-penix-jr-daniel-jones-qb-plan",
