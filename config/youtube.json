@@ -31,6 +31,11 @@
     {
       "channel": "UCRW08KcTVjXEmBzBsVl7XjA",
       "name": "Stefan 3D AI"
+    },
+    {
+      "handle": "@thefrdishow",
+      "channel": "UCK1hLFdqOsnfWuDuVx4PwTg",
+      "name": "The FRDi Show"
     }
   ],
   "_topics": "Watch → For you: only these topics. A topic is either a few hand-picked 'channels' (free feeds) or a 'query' searched with YouTube SafeSearch on strict (uses the YOUTUBE_API_KEY secret, about 100 units per search, every few hours). Same filters as everything else.",
