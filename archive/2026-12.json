@@ -2,12 +2,44 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "ki9aQktAeN0",
+   "title": "Claude Opus 5.5 Made a Fortnite Clone I Could Actually Play",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-02T16:30:14+00:00",
+   "desc": "This is the final stage of my AI game development test: Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon and Muse Wander turn the props and maps they made into a complete Fortnite-style game in Unity.\n\nGemini's version was far from good, and GPT-6.1's was a terrible experience. Muse's game didn't look appealing, but it played better than GPT's. Opus 5.5 felt much better, and this one I could actually ",
+   "short": true
+  },
+  {
+   "id": "WQHxWaUNAaw",
+   "title": "Gemini 4 Argon Beat Claude in My Blender Prop Test",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-02T15:30:02+00:00",
+   "desc": "Gemini 4 Argon surprised me in this Blender prop test. Its Fortnite assault rifle had more detail than Claude Opus 5.5's version.\n\nI compared four AI models on the same prop. Muse Wander looked simplified, while GPT-6.1 Sol did a good job in just 15 minutes. For this single-prop round, I'd pick Gemini 4.\n\nWatch the full comparison to see how they handled the map and the complete game in Unity.\n\n—\n",
+   "short": true
+  },
+  {
+   "id": "NziThE4eyoM",
+   "title": "I Challenged 4 AIs to Rebuild Fortnite in Unity",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-02T14:35:40+00:00",
+   "desc": "I'm giving Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon and Muse Wander the same prompts to rebuild Fortnite in Unity. They go through 3 stages: a single prop, a map, and a complete game.\n\nEach model gets Blender as a tool, but no external 2D or 3D generators. Characters and animations come from Mixamo, otherwise it would take way too long. The full video shows how far each one gets.\n\n—\n🎬 Watch t",
+   "short": true
+  },
+  {
    "id": "NZaLU_gseRs",
    "title": "Is this what marriage is like?",
    "channel": "Net Positive with John Crist",
    "date": "2026-12-02T14:04:01+00:00",
    "desc": "Is this what marriage is like?",
    "short": true
+  },
+  {
+   "id": "DdIe9pIyoy0",
+   "title": "Watch This Before You Start Making Your First Game With AI",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-02T12:30:01+00:00",
+   "desc": "Anyone can make a game with AI now. But making something people actually want to play is a completely different challenge. Everything You Need to Start With AI Game Dev\n\n🔹 Try TripoAI (get 500 free credits & 60% discount): https://studio.tripo3d.ai/home?via=stefan&invite_code=GY5YYQ \n\n🔹 Get my free Mr Mark workspace, skills and workflows on GitHub: https://github.com/witnesstodark/mr-mak-workspa",
+   "short": false
   },
   {
    "id": "cMToTYeb03k",
@@ -32,6 +64,14 @@
    "date": "2026-12-01T20:00:22+00:00",
    "desc": "You asked, we answered: introducing… the Crists! On the net, it's a positive.\n\n------\n\nTour Dates: https://johncristcomedy.com/tour/\n\nNew Merch: https://store.johncristcomedy.com/ \n\n-----\n\nCOWBOY COLOSTRUM: Get 45% off the first subscription at https://cowboycolostrum.com/netpositive \n\nLADDER: Use https://ladder.fit/NETPOSITIVE and get a free 7-day trial with NO credit card, and $10 off your first",
    "short": false
+  },
+  {
+   "id": "gFJPMUqgTuA",
+   "title": "Claude in Blender Shocked a 3D Artist With 10 Years of Experience",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-01T19:37:01+00:00",
+   "desc": "Claude Opus 5.5 in Blender shocked a 3D artist with 10 years of experience. He used Google Antigravity to connect it to Blender, and the run used less than 2% of his quota.\n\nAI knew where to place the lights and how to get the render right. Another artist built a scene with Claude Fable 5.2 in Blender and Unreal, including a fire simulation, without touching his PC. He only gave instructions.\n\nAni",
+   "short": true
   },
   {
    "id": "NJg94wHfHKI",
@@ -206,19 +246,107 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
+   "title": "2027 NFL draft rankings: Jordan Reid's top 50 prospects, scouting reports",
+   "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
+   "date": "2026-12-03T01:03:22Z",
+   "desc": "With the regular season over, Jordan Reid added 25 more prospect reports to his top-50 list. How does the class look less than six months out?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50669454/broncos-lean-one-another-mourn-honor-jamar-cain",
+   "title": "Back at work, Broncos lean on one another as they mourn, honor Jamar Cain",
+   "url": "https://www.espn.com/nfl/story/_/id/50669454/broncos-lean-one-another-mourn-honor-jamar-cain",
+   "date": "2026-12-03T00:59:41Z",
+   "desc": "Tributes to defensive line coach Jamar Cain could be seen throughout the Broncos' team complex Wednesday, when players spoke openly about how much he meant to them.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date",
+   "title": "Taylor Swift talks Travis Kelce, wedding photos, first date in new interview",
+   "url": "https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date",
+   "date": "2026-12-03T00:43:56Z",
+   "desc": "Swift dished on a number of topics, including an amusing question she asked of Kelce on the newlywed couple's first date.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+   "title": "Pass rusher Von Miller staying in NFC East after Giants claim him off waivers",
+   "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+   "date": "2026-12-03T00:35:10Z",
+   "desc": "Pass rusher Von Miller was claimed off waivers by the Giants on Wednesday, a day after he was waived by the Cowboys.",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
    "title": "Broncos waive RB J.K. Dobbins a week after suspending him",
    "url": "https://www.espn.com/nfl/story/_/id/50666481/broncos-rb-jk-dobbins-process-parting-ways",
-   "date": "2026-12-02T22:37:15Z",
-   "desc": "The Broncos waived running back J.K. Dobbins on Wednesday.",
+   "date": "2026-12-03T00:23:02Z",
+   "desc": "The Broncos waived running back J.K. Dobbins following his suspension last week for \"conduct detrimental.\" He is now subject to waivers.",
    "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50668765/saints-plan-put-tyler-shough-shoulder-ir",
+   "title": "Saints don't plan to put Tyler Shough on IR due to shoulder injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50668765/saints-plan-put-tyler-shough-shoulder-ir",
+   "date": "2026-12-03T00:04:49Z",
+   "desc": "Kellen Moore said the Saints won't put QB Tyler Shough on injured reserve as he recovers from a shoulder injury.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50668757/steelers-extending-stadium-lease-2045-455m-renovation",
+   "title": "Steelers extending stadium lease through 2045",
+   "url": "https://www.espn.com/nfl/story/_/id/50668757/steelers-extending-stadium-lease-2045-455m-renovation",
+   "date": "2026-12-02T23:56:09Z",
+   "desc": "The Steelers' current lease at Acrisure Stadium expires in 2031. The team would spend $305 million on the renovation while the state would cover $150 million.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667988/lions-rb-jahmyr-gibbs-nfl-mvp-case",
+   "title": "Lions RB Jahmyr Gibbs making case to become NFL's first non-QB MVP since 2012",
+   "url": "https://www.espn.com/nfl/story/_/id/50667988/lions-rb-jahmyr-gibbs-nfl-mvp-case",
+   "date": "2026-12-02T23:53:15Z",
+   "desc": "Gibbs leads the NFL in rushing, scrimmage yards and touchdowns. He is making his case to be the first RB since 2012 to win MVP.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50668782/sam-ngata-makes-emotional-commitment-oregon-days-father-death",
+   "title": "Sam Ngata makes emotional commitment to Oregon days after father's death",
+   "url": "https://www.espn.com/video/clip/_/id/50668782/sam-ngata-makes-emotional-commitment-oregon-days-father-death",
+   "date": "2026-12-02T23:51:11Z",
+   "desc": "Sam Ngata makes emotional commitment to Oregon days after father's death",
+   "who": "Oregon"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50667468/commanders-brandon-aiyuk-say-paid-11m-no-11",
+   "title": "Brandon Aiyuk won't say if he paid $1.1M for No. 11 jersey with Commanders",
+   "url": "https://www.espn.com/nfl/story/_/id/50667468/commanders-brandon-aiyuk-say-paid-11m-no-11",
+   "date": "2026-12-02T23:43:13Z",
+   "desc": "Brandon Aiyuk said he and Luke McCaffrey \"worked out a great deal\" so he could wear No. 11 with the Commanders, but didn't confirm or deny paying $1.1 million for it.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
+   "title": "Ranking the top 75 college football recruiting classes for 2027",
+   "url": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
+   "date": "2026-12-02T23:05:08Z",
+   "desc": "Where the top 75 classes stand as the early signing period opens.",
+   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
    "title": "Bengals' Joe Burrow tapes up ankle, limited in practice",
    "url": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
-   "date": "2026-12-02T22:36:55Z",
+   "date": "2026-12-02T22:58:02Z",
    "desc": "Joe Burrow's left ankle was noticeably covered in black tape as he was a limited participant at Wednesday's practice, but the Bengals QB said he \"felt great.\"",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
+   "title": "FBI investigating alleged scam that snared former NFL players",
+   "url": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
+   "date": "2026-12-02T22:48:46Z",
+   "desc": "Athletes, others lost fortunes to alleged mastermind, who was found dead in a swimming pool",
    "who": "NFL"
   },
   {
@@ -227,14 +355,6 @@
    "url": "https://www.espn.com/nfl/story/_/id/50667708/falcons-map-michael-penix-jr-daniel-jones-qb-plan",
    "date": "2026-12-02T22:32:23Z",
    "desc": "Kevin Stefanski said Michael Penix Jr. will remain Atlanta's QB1, and for now, newly signed Daniel Jones will not see many practice reps.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
-   "title": "Pass rusher Von Miller staying in NFC East after Giants claim him off waivers",
-   "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
-   "date": "2026-12-02T22:26:39Z",
-   "desc": "Pass rusher Von Miller was claimed off waivers by the Giants on Wednesday a day after he was waived by the Cowboys.",
    "who": "NFL"
   },
   {
@@ -251,14 +371,6 @@
    "url": "https://www.espn.com/nfl/story/_/id/50666108/panthers-place-wr-legette-ir-activate-rb-brooks",
    "date": "2026-12-02T21:48:30Z",
    "desc": "The Panthers placed WR Xavier Legette on injured reserve Wednesday and activated RB Jonathon Brooks ahead of Sunday's matchup against the Vikings.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
-   "title": "FBI investigating alleged scam that snared former NFL players",
-   "url": "https://www.espn.com/nfl/story/_/id/50666703/fbi-investigation-fraud-former-nfl-players",
-   "date": "2026-12-02T21:23:30Z",
-   "desc": "Athletes, others lost fortunes to alleged mastermind, who was found dead in a swimming pool",
    "who": "NFL"
   },
   {
@@ -452,14 +564,6 @@
    "date": "2026-12-02T17:52:48Z",
    "desc": "Cowboys guard T.J. Bass will have arthroscopic surgery on his left knee on Thursday and is expected to miss the rest of the regular season, a source tells ESPN.",
    "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
-   "title": "Ranking the top 75 college football recruiting classes for 2027",
-   "url": "https://www.espn.com/college-football/recruiting/story/_/id/48503376/2027-college-football-recruiting-class-rankings-top-teams-schools",
-   "date": "2026-12-02T17:31:49Z",
-   "desc": "Where the top 75 classes stand as the early signing period opens.",
-   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/video/clip/_/id/50665078/get-ready-cowboys-vs-seahawks-monday-night-football",

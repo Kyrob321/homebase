@@ -18,6 +18,38 @@
    "short": true
   },
   {
+   "id": "XF-ouvnWlx8",
+   "title": "Is This The End of Paid Motion Capture Subscriptions?",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-30T12:30:03+00:00",
+   "desc": "Free AI motion capture that runs locally, even on 8GB VRAM — and it beats paid tools in most of my tests.\n\n🔹 Try new Higgsfield API & MCP for your agent: https://higgsfield.ai/?fpr=stefan84 \n🔹 RGB MoCap GitHub: https://github.com/toyxyz/toyxyz_RGBMocap\n\nI tested RGB MoCap against QuickMagic and MetaHuman Animator using six AI-generated videos. RGB MoCap came out on top in 5 out of 6 comparisons,",
+   "short": false
+  },
+  {
+   "id": "i7FtBoE44V0",
+   "title": "Claude Fable 5.2 Made an Open-World Game in One 300KB HTML File?",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-29T15:30:33+00:00",
+   "desc": "Claude Fable 5.2 made this open-world browser game in one HTML file. Just 300KB, with every pixel drawn by a shader.\n\nThe same developer made a tower defense game with the same model, again in one HTML file. Another creator built a storybook-style game in four hours, with procedural art and sound. He can’t draw, and 5,000 people have already played it.\n\nNo downloads, no art skills, no team. Just F",
+   "short": true
+  },
+  {
+   "id": "3GhEz2qNlgQ",
+   "title": "He Vibe Coded Slotbound — $1.3M in Its First Week",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-29T14:30:17+00:00",
+   "desc": "Slotbound reportedly made $1.3 million in its first week. One developer’s first game, with AI used for both coding and art. That’s crazy.\n\nYou spin a slot machine, and each spin summons a unit to your army. The game has already sold 200,000 copies and has over 90% positive reviews on Steam.\n\nBut he spent a year making it. That’s the part of this vibe coding story people miss. One guy doing the wor",
+   "short": true
+  },
+  {
+   "id": "xPF1Iv0vWCo",
+   "title": "AI Made the Dumbest Game for $20 Subscription and I Love It",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-29T13:11:03+00:00",
+   "desc": "I tried to make the dumbest incremental game with AI, and I ended up loving it.\n\n🔹 Try TripoAI (get 500 free credits & 60% discount): https://studio.tripo3d.ai/home?via=stefan&invite_code=GY5YYQ \n\n🎮 The game to play: https://witnesstodark.itch.io/touch-grass \n\nThe $20 Claude Pro plan was just enough. Claude Fable 5.2 built the game in Unity in about three days, working through Claude Code, and t",
+   "short": false
+  },
+  {
    "id": "An8zuAgYlN4",
    "title": "The Most Gangster Paratrooper - James \"Maggie\" Megellas",
    "channel": "The Fat Electrician",
@@ -42,6 +74,30 @@
    "short": false
   },
   {
+   "id": "mZAx6MsriPw",
+   "title": "New Tripo AI H3.5 — Image-to-3D Finally Gets the Details Right",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-28T12:43:32+00:00",
+   "desc": "New Tripo AI H3.5 is live, and look how closely these 3D models match the reference images. The amount of detail is crazy.\n\nThis image-to-3D update focuses on reference fidelity and cleaner geometry for 3D printing and game assets.\n\nAnd people are already doing crazy stuff with Tripo. Someone used it with Claude Fable 5.2 to build a GTA-style map of Shenzhen: 83,000 buildings, 12 million trees, pl",
+   "short": true
+  },
+  {
+   "id": "Wn12lq8QwlM",
+   "title": "New Best 3D AI Generator Is Finally Here - Tripo H3.5",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-28T12:07:42+00:00",
+   "desc": "New Tripo H3.5 can generate 3D models with up to 5 million polygons and incredible detail that actually matches your reference image.\n\n🔹 Try TripoAI (get 500 free credits & 60% discount): https://studio.tripo3d.ai/home?via=stefan&invite_code=GY5YYQ\n\n👉 Free Blender file and comparison report on Patreon:\nhttps://www.patreon.com/Stefan3DAI/posts/i-made-epic-with-176513744?utm_medium=clipboard_copy&",
+   "short": false
+  },
+  {
+   "id": "vumaM0pH_nQ",
+   "title": "GTA 6 on PC in 3 Days With Claude? It Was Running at 14 FPS",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-28T11:03:07+00:00",
+   "desc": "GTA 6 on PC in three days with Claude? Fans reportedly used swarms of AI agents to get an unofficial port running from a leaked Xbox build.\n\nThe goal was 30 FPS. The early build discussed here was running at around 14 FPS. Then Take-Two's DMCA action hit thousands of GitHub repositories.\n\nFor me, the bigger question is what AI coding agents could do for the games we're making.\n\n—\n📄 Take-Two's DMC",
+   "short": true
+  },
+  {
    "id": "3GZm4ge49LA",
    "title": "Psych moments that have a specific type of humor for a specific type of person",
    "channel": "Psych Official",
@@ -50,12 +106,36 @@
    "short": false
   },
   {
+   "id": "19bPFaUszM0",
+   "title": "This Is What $6,528 of Claude Fable 5.2 Tokens Can Create in ONE Week",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-27T12:55:25+00:00",
+   "desc": "I gave Claude Fable 5.2 one week and 10 billion tokens to build a whole MMORPG world from scratch in the new Unreal Engine 5.9\n\n🔹 Get free Unlimited access on all image and video models on Higgsfield MCP and up to 75% off on all subscriptions this Black Friday: https://higgsfield.ai/?fpr=stefan84\n\n👉 Get the complete project, source files, builds, and development reports for free on Patreon: http",
+   "short": false
+  },
+  {
+   "id": "X5HuvFEB6sw",
+   "title": "Claude Opus 5.6 Is in Early Access. Look at These 3D Results",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-27T11:03:35+00:00",
+   "desc": "Claude Opus 5.6 has quietly started rolling out, with early access limited to a small group. Here's what it can already do in 3D.\n\nIn this comparison, Opus 5.5 took 47 minutes on the same interactive 3D task that Opus 5.6 finished in 17. There's also a Three.js excavator simulator and a Minecraft-style world, each in a single HTML file.\n\nThe difference already looks crazy.\n\n—\n🏆 Find the Best 3D A",
+   "short": true
+  },
+  {
    "id": "LTGODYrogFE",
    "title": "Office Moments To Watch On Thanksgiving!",
    "channel": "The Office",
    "date": "2026-11-26T15:00:22+00:00",
    "desc": "Comment if this is helping!\n\nStreaming now on Peacock: https://pck.tv/3mPrdWB\n\nWatch The Office US on Google Play: http://bit.ly/2xYQkLD & iTunes http://apple.co/2eW0rcK\n\nWelcome to The Office Channel! \n\nBe sure to subscribe and hit the bell icon to be notified when we upload new videos.\n\nFacebook: https://www.facebook.com/TheOfficeTV\nTikTok: https://www.tiktok.com/@theoffice\nWebsite: http://www.n",
    "short": false
+  },
+  {
+   "id": "TxWZb2RpT6Y",
+   "title": "GPT-6.2 Astra Beat Gemini 4 in My Blender Test. $0 on Assets",
+   "channel": "Stefan 3D AI",
+   "date": "2026-11-25T19:34:18+00:00",
+   "desc": "GPT-6.2 Astra's Blender scene looked much better than Gemini 4 Carbon's in this test. And Astra spent $0 on generating assets.\n\nI gave all three models, including Claude Fable 5.2, up to $50 each for 3D model and image generation. Gemini spent about $1, Fable about $3. Those figures cover asset generation; model/API usage is separate.\n\nHonestly, I think they were all being lazy. I wanted them to g",
+   "short": true
   },
   {
    "id": "QZN1BgOQLVE",
