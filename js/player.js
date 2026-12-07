@@ -1,6 +1,7 @@
 // One audio player for the whole app, with offline downloads stored on the phone (IndexedDB).
 import { idb } from './store.js';
 import { e, icon, img, mmss, toast } from './ui.js';
+import { podcastStart } from './twin.js';
 
 const audio = new Audio();
 audio.preload = 'metadata';
@@ -17,7 +18,7 @@ function savePos() {
   if (!current) return;
   const p = positions();
   if (audio.duration && audio.currentTime > audio.duration - 20) delete p[current.id];
-  else p[current.id] = Math.floor(audio.currentTime);
+  else p[current.id] = { t: Math.floor(audio.currentTime), at: Date.now() };
   localStorage.setItem(POS, JSON.stringify(p));
 }
 
@@ -85,7 +86,9 @@ export async function play(meta) {
     return toast('Download this episode to play it offline');
   }
   current = meta;
-  const start = positions()[meta.id] || 0;
+  const tw = podcastStart(meta); // its own spot, or the matching YouTube video's if watched more recently
+  const start = tw?.t || 0;
+  if (tw?.from) toast(`Picking up at ${mmss(start)} from ${tw.from}`);
   audio.addEventListener('loadedmetadata', () => { if (start) audio.currentTime = start; }, { once: true });
   audio.play().catch(() => {});
   if ('mediaSession' in navigator) {

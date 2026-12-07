@@ -1,5 +1,6 @@
 // Watch: new videos from creators you follow, filtered, played without YouTube's suggestions.
 import { e, img, ago, icon, endCard } from '../ui.js';
+import { videoStart } from '../twin.js';
 import { get, muted } from '../store.js';
 import { state } from '../data.js';
 import * as audio from '../player.js';
@@ -187,7 +188,7 @@ export function renderVideo(id) {
         <a class="back" href="#/watch">${icon('back')} Watch</a>
         <div class="title-row"><h1>${e(v.title)}</h1>${laterBtn('video', v.id)}</div>
         <div class="muted small">${e([v.channel, ago(v.date), v.views ? `${fmtViews(v.views)} views` : ''].filter(Boolean).join(' · '))}</div>
-        ${savedPos(v.id) ? `<p class="muted small">Picking up where you stopped (${clockOf(savedPos(v.id).t)}).</p>` : ''}
+        ${(() => { const st = videoStart(v, v.channel); return st ? `<p class="muted small">Picking up ${st.from ? `where you stopped in ${st.from}` : 'where you stopped'} (${clockOf(st.t)}).</p>` : ''; })()}
         <details class="desc pip"><summary class="small">Keep watching in other apps</summary><p class="small">Tap the full-screen button in the player, then swipe up to go home. The video should keep playing in a small window you can move around. iPhone decides whether to allow it, so it may not work on every iOS version.</p></details>
         ${v.desc ? `<details class="desc"><summary class="small">Description</summary><p class="small">${e(v.desc)}</p></details>` : ''}
       </div>
@@ -211,7 +212,8 @@ export async function mountVideo(root) {
     const YT = await loadApi();
     if (!document.body.contains(box)) return;
     box.innerHTML = '<div id="ytframe"></div>';
-    const resumeAt = forcedStart ?? savedPos(id)?.t ?? 0;
+    const vv = videos().list.find((x) => x.id === id);
+    const resumeAt = forcedStart ?? (vv ? videoStart(vv, vv.channel)?.t : savedPos(id)?.t) ?? 0;
     forcedStart = null;
     ytId = id;
     ytPlayer = new YT.Player('ytframe', {
