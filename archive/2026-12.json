@@ -2,6 +2,54 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "vn0jNTDuGbI",
+   "title": "NFL MINESWEEPER 💣 🏈",
+   "channel": "FRDi Football",
+   "date": "2026-12-06T22:08:54+00:00",
+   "desc": "",
+   "short": true
+  },
+  {
+   "id": "C1YrYFyVQYY",
+   "title": "Tail Our Picks for SNF 🏈",
+   "channel": "FRDi Football",
+   "date": "2026-12-06T21:46:13+00:00",
+   "desc": "",
+   "short": true
+  },
+  {
+   "id": "XcdEZdLG70s",
+   "title": "WRONG ANSWERS ONLY ❌😂",
+   "channel": "The FRDi Show",
+   "date": "2026-12-06T14:53:35+00:00",
+   "desc": "",
+   "short": true
+  },
+  {
+   "id": "U4b-7MBJ08w",
+   "title": "Pick a TD from EVERY GAME 🏈",
+   "channel": "FRDi Football",
+   "date": "2026-12-06T14:27:23+00:00",
+   "desc": "",
+   "short": true
+  },
+  {
+   "id": "34BTqsu1ph8",
+   "title": "This New Open-Source AI Is Crazy Good at 3D & Blender - MiniMax M4",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-06T14:09:43+00:00",
+   "desc": "New Open-Source MiniMax M4 is getting surprisingly close to Claude Opus 5.5 in 3D and game development - while costing up to 5x less in some tests.\n\n🔹 Get free Unlimited access on all image and video models on Higgsfield MCP and up to 75% off on all subscriptions: https://higgsfield.ai/?fpr=stefan84 \n\n🔹 Full reports & files on Patreon: https://www.patreon.com/Stefan3DAI/posts/open-source-ai-1772",
+   "short": false
+  },
+  {
+   "id": "8nlWfe0Ja7k",
+   "title": "Perfect Slice Challenge (ft. Sumo Wrestler)",
+   "channel": "Nick DiGiovanni",
+   "date": "2026-12-06T14:00:01+00:00",
+   "desc": "#challenge #perfectslice #viral",
+   "short": true
+  },
+  {
    "id": "2ENIKsC9I30",
    "title": "First to Guess the Emojis Wins! 😂",
    "channel": "The FRDi Show",
@@ -59,7 +107,7 @@
   },
   {
    "id": "VI8JvxE0hfk",
-   "title": "Are You Overpaying for Claude? Fable 5.2 vs Gemini 4 Neon",
+   "title": "I Made 3 Games With Gemini 4 Neon vs Claude Fable 5.2",
    "channel": "Stefan 3D AI",
    "date": "2026-12-05T13:00:57+00:00",
    "desc": "Does paying more for AI actually get you a better game? Max and I built the same three games, and my setup cost $522 more.\n\n🔹 Get free Unlimited access on all image and video models on Higgsfield MCP and up to 75% off on all subscriptions: https://higgsfield.ai/?fpr=stefan84 \n\nWe gave our AI the same prompts and about three hours per game. I used Claude Fable 5.2 with paid 3D, image and audio too",
@@ -107,7 +155,7 @@
   },
   {
    "id": "cVuN85EYu58",
-   "title": "How To Make Jiggly Japanese Cheesecake",
+   "title": "Make Japan’s Most Viral Dessert",
    "channel": "Nick's Kitchen",
    "date": "2026-12-04T17:00:04+00:00",
    "desc": "This cheesecake is as fluffy as it looks! Follow along with my easy recipe to achieve the perfect homemade jiggly japanese cheesecake.\n\n👨‍🍳 COOK the full recipe on https://nickskitchen.com/japanese-cheesecake-recipe/\n🗞️ SIGN UP for my free weekly newsletter at https://www.nickskitchen.com/subscribe\n🧂 SHOP salts, seasonings, oils, and more at https://www.osmokitchen.com\n🇮🇹 SAVOR like a chef a",
@@ -716,19 +764,723 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/soccer/story/_/id/50710228/broncos-honor-jamar-cain-emotional-win-dolphins",
+   "title": "Broncos honor Cain in emotional win over Dolphins: 'Still looking over us'",
+   "url": "https://www.espn.com/soccer/story/_/id/50710228/broncos-honor-jamar-cain-emotional-win-dolphins",
+   "date": "2026-12-07T08:09:13Z",
+   "desc": "A franchise's grief was on display Sunday as the Denver Broncos played their first game since defensive line coach Jamar Cain died this past Monday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50711979/defense-fuels-steelers-win-vs-texans-afc-north-lead",
+   "title": "Dominant defense fuels Steelers to second straight win, AFC North lead",
+   "url": "https://www.espn.com/nfl/story/_/id/50711979/defense-fuels-steelers-win-vs-texans-afc-north-lead",
+   "date": "2026-12-07T07:58:13Z",
+   "desc": "Behind a dominant effort from their defense, the Steelers gutted out a rainy, muddy 13-10 win against the Texans on Sunday night to reclaim the top spot in the AFC North.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50712092/texans-preach-accountability-late-game-defeat-steelers-sinks-playoff-hopes",
+   "title": "Texans preach accountability after loss to Steelers further sinks playoff hopes",
+   "url": "https://www.espn.com/nfl/story/_/id/50712092/texans-preach-accountability-late-game-defeat-steelers-sinks-playoff-hopes",
+   "date": "2026-12-07T07:46:19Z",
+   "desc": "Texans coach DeMeco Ryans said he doesn't regret having All-Pro defensive end Will Anderson drop into coverage on a pivotal third down in Houston's 13-10 loss to Pittsburgh on Sunday night -- a defeat that all but evaporated the Texans' playoff chances.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
+   "title": "Fantasy football buzz: Leading scorers for Week 13 through SNF",
+   "url": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
+   "date": "2026-12-07T06:43:58Z",
+   "desc": "A look at Week 13's leading fantasy scorers through \"Sunday Night Football.\"",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026",
+   "title": "NFL Week 13: Big takeaways, questions and fantasy spin from Sunday's games",
+   "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026",
+   "date": "2026-12-07T05:42:45Z",
+   "desc": "Our NFL Nation reporters react to all the action, answering the biggest questions coming out of each Sunday game. Here's what we learned from Week 13.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873107",
+   "title": "Rudolph leads Steelers to another win as Boswell hits last-second FG to beat Texans 13-10",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873107",
+   "date": "2026-12-07T05:40:38Z",
+   "desc": "— The Pittsburgh Steelers weren't seeking revenge against Houston on Sunday night, but validation.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50710493/steelers-rb-rico-dowdle-ruled-concussion-vs-texans",
+   "title": "Steelers RB Rico Dowdle exits with concussion vs. Texans",
+   "url": "https://www.espn.com/nfl/story/_/id/50710493/steelers-rb-rico-dowdle-ruled-concussion-vs-texans",
+   "date": "2026-12-07T05:26:24Z",
+   "desc": "Steelers RB Rico Dowdle exited because of a concussion after taking a hard hit from Texans defensive back Jalen Pitre in the first quarter of Sunday night's win.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50707547/nfl-week-13-trolls",
+   "title": "Steelers poke fun at Texans after SNF win to headline NFL Week 13 trolls",
+   "url": "https://www.espn.com/nfl/story/_/id/50707547/nfl-week-13-trolls",
+   "date": "2026-12-07T05:10:43Z",
+   "desc": "NFL teams remained petty in Week 13, led by posts from the Pittsburgh Steelers aimed at the Houston Texans.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50706690/steelers-beat-texans-fourth-quarter-afc-playoff-race",
+   "title": "Steelers now in first in AFC North after topping Texans, who suffer crucial loss",
+   "url": "https://www.espn.com/nfl/story/_/id/50706690/steelers-beat-texans-fourth-quarter-afc-playoff-race",
+   "date": "2026-12-07T05:05:52Z",
+   "desc": "The Steelers were able to gut out a low-scoring win over the Texans, whose playoff hopes took a major hit.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50702100/week-13-highlights-sunday-best-plays-touchdowns-2026",
+   "title": "Week 13 NFL highlights: Best plays, moments, touchdowns, more",
+   "url": "https://www.espn.com/nfl/story/_/id/50702100/week-13-highlights-sunday-best-plays-touchdowns-2026",
+   "date": "2026-12-07T04:34:01Z",
+   "desc": "Check here for all of the top moments, TDs and analysis from Sunday's games.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50711191/steelers-kick-walk-field-goal-beat-texans-improve-8-4",
+   "title": "Steelers kick walk-off field goal, beat Texans to improve to 8-4",
+   "url": "https://www.espn.com/video/clip/_/id/50711191/steelers-kick-walk-field-goal-beat-texans-improve-8-4",
+   "date": "2026-12-07T04:22:02Z",
+   "desc": "Steelers kick walk-off field goal, beat Texans to improve to 8-4",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50710839/vikings-justin-jefferson-vintage-performance-panthers",
+   "title": "Vikings WR Justin Jefferson delivers vintage performance vs. Panthers",
+   "url": "https://www.espn.com/nfl/story/_/id/50710839/vikings-justin-jefferson-vintage-performance-panthers",
+   "date": "2026-12-07T03:53:13Z",
+   "desc": "Minnesota receiver Justin Jefferson was relieved after producing his best game in years in the Vikings' victory over the Panthers on Sunday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50710552/bills-joe-brady-stands-late-decisions-patriots",
+   "title": "Bills' Joe Brady: No regrets not trying go-ahead field goal against Patriots",
+   "url": "https://www.espn.com/nfl/story/_/id/50710552/bills-joe-brady-stands-late-decisions-patriots",
+   "date": "2026-12-07T03:30:08Z",
+   "desc": "Joe Brady stood by his decision to try a fourth-and-goal sneak with Josh Allen rather than a field goal in the closing minutes Sunday with Buffalo down by just two points.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50710706/keon-coleman-inactive-disciplinary-reason-bills-lose",
+   "title": "Bills WR Keon Coleman inactive for loss to Patriots for 'disciplinary' reason",
+   "url": "https://www.espn.com/nfl/story/_/id/50710706/keon-coleman-inactive-disciplinary-reason-bills-lose",
+   "date": "2026-12-07T03:23:03Z",
+   "desc": "Buffalo Bills coach Joe Brady says it was a \"disciplinary\" decision that led to Keon Coleman not being active for the Bills' 26-24 loss to the New England Patriots on Sunday, but neither the coach nor the veteran wide receiver was willing to expound.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start",
+   "title": "Cardinals pull off comeback vs. Eagles in QB Kedon Slovis' first career start",
+   "url": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start",
+   "date": "2026-12-07T03:09:00Z",
+   "desc": "After going through two other quarterbacks since their last win in Week 8, the Cardinals pulled off a 39-38 comeback win over the Eagles on Sunday with Kedon Slovis, their fifth QB of the season, making his first career start.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFSundayHighLows-50707586/nfl-week-13-fantasy-football-winners-losers-injuries-rankings-more",
+   "title": "Fantasy winners and losers: Jefferson, Tate, Odunze shine; Gibbs injury scare",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayHighLows-50707586/nfl-week-13-fantasy-football-winners-losers-injuries-rankings-more",
+   "date": "2026-12-07T02:45:00Z",
+   "desc": "Justin Jefferson, Carnell Tate and Rome Odunze propelled fantasy teams in Week 13, and Joe Burrow led the biggest disappointments.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50703991/week-13-overreactions-2026-graziano-sanders-daniels-bills",
+   "title": "Judging overreactions to NFL Week 13: Shedeur Sanders, Jayden Daniels, more",
+   "url": "https://www.espn.com/nfl/story/_/id/50703991/week-13-overreactions-2026-graziano-sanders-daniels-bills",
+   "date": "2026-12-07T02:43:46Z",
+   "desc": "Should Sanders have been starting the whole time? Is the Bills' hold on the AFC's No. 1 seed in real danger? We're overreacting to Week 13.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873106",
+   "title": "Vikings jump-start their offense behind Justin Jefferson's 219 yards, cruise past the Panthers 30-17",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873106",
+   "date": "2026-12-07T02:40:32Z",
+   "desc": "— The Minnesota Vikings have spent the better part of two years trying to reestablish a productive offense, raising plenty of skepticism about whether they're good enough to go anywhere in the...",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873105",
+   "title": "DeVito throws 2 TD passes, Patriots stuff Allen at goal line to preserve 26-24 win over Bills",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873105",
+   "date": "2026-12-07T01:53:32Z",
+   "desc": "— With the Patriots clinging to a two-point lead and their defense staring at Bills quarterback Josh Allen as he lined up less than a yard from the goal line, linebacker Christian Elliss knew what was coming.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873104",
+   "title": "Wilson picks off 2 passes in 4th quarter, Cardinals stun Eagles 39-38",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873104",
+   "date": "2026-12-07T01:42:33Z",
+   "desc": "— First-year coach Mike LaFleur is like many of his NFL counterparts in that he implores his players to quickly forget about wins or losses, asking them to live in the future instead of the past.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50709411/saints-fan-frustration-boils-loss-packers",
+   "title": "Packers fans swarm Superdome as Saints' woes worsen in latest loss",
+   "url": "https://www.espn.com/nfl/story/_/id/50709411/saints-fan-frustration-boils-loss-packers",
+   "date": "2026-12-07T01:39:16Z",
+   "desc": "Some Saints fans sold their tickets to Sunday's home game, others took out an ad and even bought billboard space to try to get the attention of Gayle Benson.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708996/brock-purdy-whirlwind-weekend-49ers-win-giants",
+   "title": "Brock Purdy caps whirlwind weekend by leading 49ers to win",
+   "url": "https://www.espn.com/nfl/story/_/id/50708996/brock-purdy-whirlwind-weekend-49ers-win-giants",
+   "date": "2026-12-07T01:21:13Z",
+   "desc": "Brock Purdy made it from the Bay Area to the East Coast after the birth of his daughter Friday night to lead the Niners to a win over the Giants.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50709168/bears-defense-ben-johnson-caleb-williams",
+   "title": "Bears find way to 'crack the code' in seventh straight win",
+   "url": "https://www.espn.com/nfl/story/_/id/50709168/bears-defense-ben-johnson-caleb-williams",
+   "date": "2026-12-07T01:20:41Z",
+   "desc": "The Bears had four takeaways and didn't turn the ball over in beating a solid Jaguars team.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709229/cardinals-win-39-38-thriller-eagles",
+   "title": "Cardinals win 39-38 thriller over the Eagles",
+   "url": "https://www.espn.com/video/clip/_/id/50709229/cardinals-win-39-38-thriller-eagles",
+   "date": "2026-12-07T01:01:41Z",
+   "desc": "Cardinals win 39-38 thriller over the Eagles",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709503/game-highlight",
+   "title": "Carolina Panthers vs. Minnesota Vikings: Game Highlight",
+   "url": "https://www.espn.com/video/clip/_/id/50709503/game-highlight",
+   "date": "2026-12-07T01:01:28Z",
+   "desc": "Carolina Panthers vs. Minnesota Vikings: Game Highlight",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50709059/packers-love-watson-golden-explosives-1000-yards",
+   "title": "Packers' Watson, Golden hit 1,000 yards on Love's big passes",
+   "url": "https://www.espn.com/nfl/story/_/id/50709059/packers-love-watson-golden-explosives-1000-yards",
+   "date": "2026-12-07T00:57:03Z",
+   "desc": "Green Bay hadn't had a pair of receivers top 1,000 yards since Jordy Nelson and Randall Cobb in 2014.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709387/why-rest-easy-starting-jordan-love-fantasy",
+   "title": "Why you can rest easy starting Jordan Love in fantasy",
+   "url": "https://www.espn.com/video/clip/_/id/50709387/why-rest-easy-starting-jordan-love-fantasy",
+   "date": "2026-12-07T00:44:42Z",
+   "desc": "Why you can rest easy starting Jordan Love in fantasy",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709259/why-isaiah-likely-remain-locked-your-fantasy-te",
+   "title": "Why Isaiah Likely should remain locked in as your fantasy TE",
+   "url": "https://www.espn.com/video/clip/_/id/50709259/why-isaiah-likely-remain-locked-your-fantasy-te",
+   "date": "2026-12-07T00:44:10Z",
+   "desc": "Why Isaiah Likely should remain locked in as your fantasy TE",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709225/is-rome-odunze-fantasy-breakout-sustainable-coming-weeks",
+   "title": "Is Rome Odunze's fantasy breakout sustainable in the coming weeks?",
+   "url": "https://www.espn.com/video/clip/_/id/50709225/is-rome-odunze-fantasy-breakout-sustainable-coming-weeks",
+   "date": "2026-12-07T00:43:19Z",
+   "desc": "Is Rome Odunze's fantasy breakout sustainable in the coming weeks?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50675196/fantasy-football-injuries-nfl-week-13-inactive-active",
+   "title": "Fantasy football Week 13 inactives: Who's in and who's out?",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50675196/fantasy-football-injuries-nfl-week-13-inactive-active",
+   "date": "2026-12-07T00:43:07Z",
+   "desc": "Updated inactives and analysis based on the latest reports and official announcements leading up to kickoff.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50043976/jacksonville-jaguars-travis-hunter-stats-snaps-tracker",
+   "title": "Tracking Jaguars CB/WR Travis Hunter's 2026 season: Snaps on offense, defense",
+   "url": "https://www.espn.com/nfl/story/_/id/50043976/jacksonville-jaguars-travis-hunter-stats-snaps-tracker",
+   "date": "2026-12-07T00:42:38Z",
+   "desc": "Every week, we will look at how many snaps the two-way corner/receiver plays on offense and defense. Is there a trend in his usage?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709176/is-ladd-mcconkey-legit-fantasy-starter",
+   "title": "Is Ladd McConkey finally a legit fantasy starter?",
+   "url": "https://www.espn.com/video/clip/_/id/50709176/is-ladd-mcconkey-legit-fantasy-starter",
+   "date": "2026-12-07T00:42:24Z",
+   "desc": "Is Ladd McConkey finally a legit fantasy starter?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709110/why-bucky-irving-earned-matchup-proof-fantasy-status-week-14",
+   "title": "Why Bucky Irving has earned matchup-proof fantasy status for Week 14",
+   "url": "https://www.espn.com/video/clip/_/id/50709110/why-bucky-irving-earned-matchup-proof-fantasy-status-week-14",
+   "date": "2026-12-07T00:41:48Z",
+   "desc": "Why Bucky Irving has earned matchup-proof fantasy status for Week 14",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709053/why-target-marcus-mariota-fantasy-qb-streamer",
+   "title": "Why you should target Marcus Mariota as a fantasy QB streamer",
+   "url": "https://www.espn.com/video/clip/_/id/50709053/why-target-marcus-mariota-fantasy-qb-streamer",
+   "date": "2026-12-07T00:41:09Z",
+   "desc": "Why you should target Marcus Mariota as a fantasy QB streamer",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709363/tommy-devito-patriots-stun-bills-26-24",
+   "title": "Tommy DeVito, Patriots stun Bills 26-24",
+   "url": "https://www.espn.com/video/clip/_/id/50709363/tommy-devito-patriots-stun-bills-26-24",
+   "date": "2026-12-07T00:40:46Z",
+   "desc": "Tommy DeVito, Patriots stun Bills 26-24",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50709265/game-highlights",
+   "title": "Miami Dolphins vs. Denver Broncos: Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50709265/game-highlights",
+   "date": "2026-12-07T00:39:11Z",
+   "desc": "Miami Dolphins vs. Denver Broncos: Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873103",
+   "title": "Broncos push through grief, roll past Dolphins 41-10 as they pay tribute to Jamar Cain",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873103",
+   "date": "2026-12-07T00:10:33Z",
+   "desc": "— The Denver Broncos produced their best all-around game of the season Sunday, powering through heavy hearts and the Miami Dolphins alike for a resounding 41-10 victory while ",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
+   "title": "Caleb Williams, Joe Burrow headline weatherproof Week 13 fashion",
+   "url": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
+   "date": "2026-12-07T00:04:08Z",
+   "desc": "Rounding up all top pregame and tunnel arrivals from around the league in Week 13.",
+   "who": "Seahawks"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708715/shedeur-sanders-pays-homage-dad-deion-high-step-win",
+   "title": "Shedeur Sanders pays homage to dad Deion with high step in Browns' win",
+   "url": "https://www.espn.com/nfl/story/_/id/50708715/shedeur-sanders-pays-homage-dad-deion-high-step-win",
+   "date": "2026-12-06T23:50:44Z",
+   "desc": "Shedeur Sanders paid homage to his father Deion Sanders with an impromptu high step as part of his 75-yard rushing effort in the Browns' victory.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708457/saleh-enthused-qb-ward-play-connection-wr-tate",
+   "title": "Titans' Saleh enthused by QB Ward's play, connection with WR Tate",
+   "url": "https://www.espn.com/nfl/story/_/id/50708457/saleh-enthused-qb-ward-play-connection-wr-tate",
+   "date": "2026-12-06T23:50:32Z",
+   "desc": "Cam Ward gave something for Titans fans to be excited about after throwing for 285 yards and two TDs while connecting on big plays with rookie Carnell Tate.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708668/giants-downplay-malik-nabers-sideline-outburst-loss-49ers",
+   "title": "Giants downplay Malik Nabers' sideline outburst in loss to 49ers",
+   "url": "https://www.espn.com/nfl/story/_/id/50708668/giants-downplay-malik-nabers-sideline-outburst-loss-49ers",
+   "date": "2026-12-06T23:44:32Z",
+   "desc": "Giants receiver Malik Nabers was seen yelling in the direction of quarterback J.J. McCarthy and quarterbacks coach Brian Callahan during Sunday's loss to the 49ers. Those involved downplayed the situation after the game.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50703619/wake-forest-gets-no-4-seed-texas-college-football-playoff",
+   "title": "Wake Forest gets No. 4 seed over Texas in College Football Playoff",
+   "url": "https://www.espn.com/college-football/story/_/id/50703619/wake-forest-gets-no-4-seed-texas-college-football-playoff",
+   "date": "2026-12-06T23:38:09Z",
+   "desc": "Georgia is the No. 1 seed in the College Football Playoff and will receive a first-round bye, along with Utah, Notre Dame and Wake Forest.",
+   "who": "Oregon"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708534/chase-brown-bengals-say-rushing-attack-needs-better",
+   "title": "Chase Brown, Bengals acknowledge frustration with ground game stuck in neutral",
+   "url": "https://www.espn.com/nfl/story/_/id/50708534/chase-brown-bengals-say-rushing-attack-needs-better",
+   "date": "2026-12-06T23:32:58Z",
+   "desc": "After another lackluster rushing game, Bengals RB Chase Brown acknowledged a bit of frustration with his lack of touches.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873099",
+   "title": "Jordan Love's 344 yards and 3 TDs lift the Packers over the reeling Saints, 33-20",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873099",
+   "date": "2026-12-06T23:29:33Z",
+   "desc": "— Green Bay Packers coach Matt LaFleur was relieved — but not entirely pleased — by the way his team looked against a struggling New Orleans Saints team that has come under intense criticism from its own fans.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873095",
+   "title": "Now a father of 2 girls, Brock Purdy throws 4 TD passes as the 49ers pull away from the Giants 33-23",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873095",
+   "date": "2026-12-06T23:26:32Z",
+   "desc": "— Uncertainty hovered over the San Francisco 49ers this past week, when they realized they'd get Brock Purdy back from a sprained left ankle but then left for the East Coast ",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873101",
+   "title": "Baker Mayfield throws for a TD, runs for another to pace Buccaneers' 20-12 win over Chargers",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873101",
+   "date": "2026-12-06T23:23:32Z",
+   "desc": "— The Tampa Bay Buccaneers didn't save their season on Sunday, but they were encouraged by the way they played in beating the sputtering Los Angeles Chargers.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708134/malik-mustapha-cj-west-exit-niners-win-injuries",
+   "title": "Malik Mustapha, C.J. West exit Niners' win with injuries",
+   "url": "https://www.espn.com/nfl/story/_/id/50708134/malik-mustapha-cj-west-exit-niners-win-injuries",
+   "date": "2026-12-06T23:15:27Z",
+   "desc": "Malik Mustapha (forearm) and defensive tackle C.J. West (knee) left Sunday's win against the New York Giants because of injuries and did not return.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873102",
+   "title": "Cam Ward sparks Titans with an 83-yard TD on first play in a 27-20 win over Commanders",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873102",
+   "date": "2026-12-06T23:13:34Z",
+   "desc": "— The Tennessee Titans' youth movement in their latest rebuild got a much-needed boost of confidence where it matters most Sunday.",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873098",
+   "title": "Gibbs runs for touchdown and Lions defense dominates in 20-12 win over reeling Falcons",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873098",
+   "date": "2026-12-06T23:09:32Z",
+   "desc": "— Jahmyr Gibbs couldn't do much to boost his hopes of remaining the NFL's rushing leader.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50708060/why-michael-florio-mixed-emotions-omarion-hampton-week-13",
+   "title": "Why Michael Florio has mixed emotions about Omarion Hampton's Week 13",
+   "url": "https://www.espn.com/video/clip/_/id/50708060/why-michael-florio-mixed-emotions-omarion-hampton-week-13",
+   "date": "2026-12-06T22:56:46Z",
+   "desc": "Why Michael Florio has mixed emotions about Omarion Hampton's Week 13",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50707662/croskey-merritt-unsung-hero-last-several-weeks",
+   "title": "Florio: Croskey-Merritt has been an 'unsung hero' last several weeks",
+   "url": "https://www.espn.com/video/clip/_/id/50707662/croskey-merritt-unsung-hero-last-several-weeks",
+   "date": "2026-12-06T22:31:19Z",
+   "desc": "Florio: Croskey-Merritt has been an 'unsung hero' last several weeks",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50707490/why-eric-moody-excited-cam-ward-carnell-tate-moving-forward",
+   "title": "Why Eric Moody is excited about Cam Ward, Carnell Tate moving forward",
+   "url": "https://www.espn.com/video/clip/_/id/50707490/why-eric-moody-excited-cam-ward-carnell-tate-moving-forward",
+   "date": "2026-12-06T22:17:54Z",
+   "desc": "Why Eric Moody is excited about Cam Ward, Carnell Tate moving forward",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50706420/browns-carson-schwesinger-ankle-carted-vs-bengals",
+   "title": "Browns LB Carson Schwesinger fractures tibia, fibula, will undergo surgery",
+   "url": "https://www.espn.com/nfl/story/_/id/50706420/browns-carson-schwesinger-ankle-carted-vs-bengals",
+   "date": "2026-12-06T22:17:07Z",
+   "desc": "Carson Schwesinger suffered tibia and fibula fractures and will have surgery Sunday night.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
+   "title": "2026-27 College Football Playoff, bowl schedule",
+   "url": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
+   "date": "2026-12-06T22:07:29Z",
+   "desc": "The official bowl schedule is here! Over the course of six weeks, 37 bowl games and 11 CFP games will be played.",
+   "who": "Oregon"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50706984/los-angeles-chargers-vs-tampa-bay-buccaneers-game-highlights",
+   "title": "Los Angeles Chargers vs. Tampa Bay Buccaneers - Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50706984/los-angeles-chargers-vs-tampa-bay-buccaneers-game-highlights",
+   "date": "2026-12-06T22:05:24Z",
+   "desc": "Los Angeles Chargers vs. Tampa Bay Buccaneers - Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50707093/washington-commanders-vs-tennessee-titans-game-highlights",
+   "title": "Washington Commanders vs. Tennessee Titans Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50707093/washington-commanders-vs-tennessee-titans-game-highlights",
+   "date": "2026-12-06T21:53:24Z",
+   "desc": "Washington Commanders vs. Tennessee Titans Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50705257/commanders-jayden-daniels-unable-return-due-ankle-injury",
+   "title": "Commanders' Jayden Daniels unable to return against Titans due to ankle injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50705257/commanders-jayden-daniels-unable-return-due-ankle-injury",
+   "date": "2026-12-06T21:49:33Z",
+   "desc": "Commanders quarterback Jayden Daniels was unable to return to Sunday's game against the Titans because of an ankle injury.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50707106/never-bench-guy-jamarr-chase-fantasy",
+   "title": "Eric Moody: You never bench a guy like Ja'Marr Chase in fantasy",
+   "url": "https://www.espn.com/video/clip/_/id/50707106/never-bench-guy-jamarr-chase-fantasy",
+   "date": "2026-12-06T21:43:39Z",
+   "desc": "Eric Moody: You never bench a guy like Ja'Marr Chase in fantasy",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873097",
+   "title": "Shedeur Sanders throws 2 TD passes and Browns sack Joe Burrow 5 times in 27-10 win over Bengals",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873097",
+   "date": "2026-12-06T21:39:48Z",
+   "desc": "— Shedeur Sanders threw two touchdown passes, and Cleveland's defense sacked Cincinnati's Joe Burrow five times to give the Browns an emotional 27-10 victory over the AFC North-leading Bengals on Sunday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50706982/game-highlights",
+   "title": "Cincinnati Bengals vs. Cleveland Browns: Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50706982/game-highlights",
+   "date": "2026-12-06T21:37:54Z",
+   "desc": "Cincinnati Bengals vs. Cleveland Browns: Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "http://www.espn.com/nfl/recap?gameId=401873100",
+   "title": "Caleb Williams passes for 3 TDs in rainy conditions as the Bears beat the Jaguars 27-9",
+   "url": "http://www.espn.com/nfl/recap?gameId=401873100",
+   "date": "2026-12-06T21:34:34Z",
+   "desc": "— Caleb Williams threw three touchdown passes after a slow start, and the Chicago Bears beat Trevor Lawrence and the Jacksonville Jaguars 27-9 on Sunday for their seventh consecutive win.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50704855/lions-all-pro-ot-penei-sewell-carted-knee-injury",
+   "title": "Lions All-Pro OT Penei Sewell carted off field with knee injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50704855/lions-all-pro-ot-penei-sewell-carted-knee-injury",
+   "date": "2026-12-06T21:34:30Z",
+   "desc": "Lions All-Pro offensive tackle Penei Sewell suffered a knee injury in Sunday's game against the Falcons.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50704717/falcons-quarterback-michael-penix-suffers-shoulder-injury",
+   "title": "Falcons quarterback Michael Penix suffers shoulder injury against Lions",
+   "url": "https://www.espn.com/nfl/story/_/id/50704717/falcons-quarterback-michael-penix-suffers-shoulder-injury",
+   "date": "2026-12-06T21:33:58Z",
+   "desc": "Falcons quarterback Michael Penix Jr. has been ruled out of Sunday's game against the Lions due to a left shoulder injury.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50706945/game-highlights",
+   "title": "Detroit Lions vs. Atlanta Falcons: Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50706945/game-highlights",
+   "date": "2026-12-06T21:33:02Z",
+   "desc": "Detroit Lions vs. Atlanta Falcons: Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50706778/game-highlights",
+   "title": "San Francisco Giants vs. New York Giants: Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50706778/game-highlights",
+   "date": "2026-12-06T21:23:37Z",
+   "desc": "San Francisco Giants vs. New York Giants: Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50706707/game-highlights",
+   "title": "Green Bay Packers vs. New Orleans Saints: Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50706707/game-highlights",
+   "date": "2026-12-06T21:14:26Z",
+   "desc": "Green Bay Packers vs. New Orleans Saints: Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50706727/game-highlights",
+   "title": "Jacksonville Jaguars vs. Chicago Bears: Game Highlights",
+   "url": "https://www.espn.com/video/clip/_/id/50706727/game-highlights",
+   "date": "2026-12-06T21:13:55Z",
+   "desc": "Jacksonville Jaguars vs. Chicago Bears: Game Highlights",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
+   "title": "Tracking Ann Michael Maye's 'Bakemas' recipes -- and Drake Maye's grades",
+   "url": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
+   "date": "2026-12-06T20:34:45Z",
+   "desc": "Here's every recipe Ann Michael Maye posted during her annual 'Bakemas' tradition.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50703237/bengals-wr-tee-higgins-last-minute-scratch-browns",
+   "title": "Bengals WR Tee Higgins a last-minute scratch vs. Browns, 2nd straight game out",
+   "url": "https://www.espn.com/nfl/story/_/id/50703237/bengals-wr-tee-higgins-last-minute-scratch-browns",
+   "date": "2026-12-06T18:19:54Z",
+   "desc": "Bengals wide receiver Tee Higgins was a last-minute scratch for Sunday's game against the Browns.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50691775/deshaun-watson-set-2nd-surgery-march-lcl-repair",
+   "title": "Deshaun Watson set for March surgery after LCL repair, but QB's future in doubt",
+   "url": "https://www.espn.com/nfl/story/_/id/50691775/deshaun-watson-set-2nd-surgery-march-lcl-repair",
+   "date": "2026-12-06T18:02:33Z",
+   "desc": "Deshaun Watson's second knee surgery is not expected until March, making it challenging for the QB to return next season, sources told NFL Network and ESPN.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/id/50644681/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+   "title": "Fantasy football flex and superflex rankings for Week 13",
+   "url": "https://www.espn.com/fantasy/football/story/_/id/50644681/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+   "date": "2026-12-06T18:02:15Z",
+   "desc": "Trying to decide between a couple of closely ranked players this week? Eric Karabell's ranks are here to help.",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/espn/betting/story/_/id/50671782/nfl-week-13-odds-texans-steelers-betting-preview-props",
    "title": "Texans-Steelers betting preview: Tips, analysis and top prop plays",
    "url": "https://www.espn.com/espn/betting/story/_/id/50671782/nfl-week-13-odds-texans-steelers-betting-preview-props",
-   "date": "2026-12-06T10:41:27Z",
+   "date": "2026-12-06T17:56:59Z",
    "desc": "Odds, analysis and recommended plays to help you bet Sunday night's Texans-Steelers game.",
    "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50702840/wake-forest-rises-no-4-ahead-texas-ap-top-25-poll",
+   "title": "Wake Forest rises to No. 4 ahead of Texas in AP Top 25 poll",
+   "url": "https://www.espn.com/college-football/story/_/id/50702840/wake-forest-rises-no-4-ahead-texas-ap-top-25-poll",
+   "date": "2026-12-06T16:50:47Z",
+   "desc": "Wake Forest's win over Miami pushed the Demon Deacons into the top five of The Associated Press Top 25 for the first time ever, while Georgia remained No. 1.",
+   "who": "Oregon"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50701416/sources-falcons-qb-michael-penix-jr-set-start-vs-lions",
+   "title": "Falcons QB Michael Penix Jr. expected to start vs. Lions, sources say",
+   "url": "https://www.espn.com/nfl/story/_/id/50701416/sources-falcons-qb-michael-penix-jr-set-start-vs-lions",
+   "date": "2026-12-06T16:33:01Z",
+   "desc": "Falcons quarterback Michael Penix Jr. will start against the Lions after a back injury popped up during the week and kept him out of practice Friday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50696853/2026-champ-week-college-football-playoff-bowl-projections",
+   "title": "2026-27 College Football Playoff, bowl projections following championship week",
+   "url": "https://www.espn.com/college-football/story/_/id/50696853/2026-champ-week-college-football-playoff-bowl-projections",
+   "date": "2026-12-06T15:54:01Z",
+   "desc": "Our bowl gurus take a look at the postseason picture following conference title games.",
+   "who": "Oregon"
+  },
+  {
+   "id": "https://www.espn.com/nba/story/_/id/50700189/grizzlies-beat-blazers-face-spurs-nba-cup-semifinals",
+   "title": "Grizzlies move past Trail Blazers, to face Spurs in NBA Cup semifinals",
+   "url": "https://www.espn.com/nba/story/_/id/50700189/grizzlies-beat-blazers-face-spurs-nba-cup-semifinals",
+   "date": "2026-12-06T15:52:18Z",
+   "desc": "Cam Spencer led a balanced Grizzlies scoring attack with 24 points as Memphis knocked off Portland to advance to the NBA Cup semifinals vs. San Antonio.",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50693489/sources-saints-shough-fined-50k-attempt-delay-game",
+   "title": "Sources: QB Shough fined $50K for taking knee, not leaving field after injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50693489/sources-saints-shough-fined-50k-attempt-delay-game",
+   "date": "2026-12-06T15:22:37Z",
+   "desc": "Saints quarterback Tyler Shough was fined $50,000 by the NFL this week for taking a knee instead of leaving the playing field after injuring his shoulder in what the league determined was an attempt to delay the game, according to sources.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50702168/surgery-mean-end-deshaun-watson-playing-career",
+   "title": "Schefter: Surgery could mean end of Deshaun Watson's playing career",
+   "url": "https://www.espn.com/video/clip/_/id/50702168/surgery-mean-end-deshaun-watson-playing-career",
+   "date": "2026-12-06T15:04:55Z",
+   "desc": "Schefter: Surgery could mean end of Deshaun Watson's playing career",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50697224/sources-seahawks-tried-sign-daniel-jones-falcons",
+   "title": "Sources: Seahawks tried to sign Daniel Jones, but QB chose to stay with Falcons",
+   "url": "https://www.espn.com/nfl/story/_/id/50697224/sources-seahawks-tried-sign-daniel-jones-falcons",
+   "date": "2026-12-06T15:01:06Z",
+   "desc": "The Seahawks tried to sign Daniel Jones off the Falcons' practice squad, but the QB chose to stay in Atlanta, sources told NFL Network.",
+   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/espn/betting/story/_/id/50672149/week-13-nfl-odds-touchdown-props-best-bets-sunday-games",
    "title": "Week 13 betting preview: Analysis, best bets, TD predictions for Sunday",
    "url": "https://www.espn.com/espn/betting/story/_/id/50672149/week-13-nfl-odds-touchdown-props-best-bets-sunday-games",
-   "date": "2026-12-06T08:20:14Z",
+   "date": "2026-12-06T14:29:20Z",
    "desc": "Our experts dive into the odds and player props for Week 13 and offer their betting tips and favorite plays.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
+   "title": "Fantasy football rankings Week 13: PPR and superflex",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
+   "date": "2026-12-06T13:31:17Z",
+   "desc": "Weekly composite ranks for each position in PPR and IDP formats, as well as Eric Karabell's superflex ranks.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648261/nfl-fantasy-football-rankings-2026-wr-wide-receiver",
+   "title": "Fantasy football rankings for Week 13: Wide receiver",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648261/nfl-fantasy-football-rankings-2026-wr-wide-receiver",
+   "date": "2026-12-06T13:30:55Z",
+   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648539/nfl-fantasy-football-rankings-2026-dst-defense",
+   "title": "Fantasy football rankings for Week 13: D/ST",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648539/nfl-fantasy-football-rankings-2026-dst-defense",
+   "date": "2026-12-06T13:30:38Z",
+   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648044/nfl-fantasy-football-rankings-2026-rb-running-back",
+   "title": "Fantasy football rankings for Week 13: Running back",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648044/nfl-fantasy-football-rankings-2026-rb-running-back",
+   "date": "2026-12-06T13:30:20Z",
+   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648358/nfl-fantasy-football-rankings-2026-te-tight-end",
+   "title": "Fantasy football rankings for Week 13: Tight end",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648358/nfl-fantasy-football-rankings-2026-te-tight-end",
+   "date": "2026-12-06T13:30:02Z",
+   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50647884/nfl-fantasy-football-rankings-2026-qb-quarterback",
+   "title": "Fantasy football rankings for Week 13: Quarterback",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50647884/nfl-fantasy-football-rankings-2026-qb-quarterback",
+   "date": "2026-12-06T13:29:44Z",
+   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648493/nfl-fantasy-football-rankings-2026-k-kicker",
+   "title": "Fantasy football rankings for Week 13: Kicker",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648493/nfl-fantasy-football-rankings-2026-k-kicker",
+   "date": "2026-12-06T13:29:21Z",
+   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648638/nfl-fantasy-football-rankings-2026-idp",
+   "title": "Fantasy football rankings for Week 13: IDP",
+   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648638/nfl-fantasy-football-rankings-2026-idp",
+   "date": "2026-12-06T13:29:02Z",
+   "desc": "Weekly fantasy football draft rankings for IDP leagues from Mike Clay, Tristan H. Cockcroft and Eric Moody.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50678214/jets-four-wins-geno-smith-accomplishments",
+   "title": "Why Geno Smith's production through 12 games is in line with only Tom Brady",
+   "url": "https://www.espn.com/nfl/story/_/id/50678214/jets-four-wins-geno-smith-accomplishments",
+   "date": "2026-12-06T12:42:48Z",
+   "desc": "New York QB Geno Smith's numbers through 12 games are in a realm in which only future Hall of Famer Tom Brady knows.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50687893/patriots-notebook-eli-raridon-rookie-emerging",
+   "title": "Weekly Patriots notes: Rookie tight end Eli Raridon emerging as solid contributor",
+   "url": "https://www.espn.com/nfl/story/_/id/50687893/patriots-notebook-eli-raridon-rookie-emerging",
+   "date": "2026-12-06T11:00:01Z",
+   "desc": "Raridon is coming off what coach Mike Vrabel called one of his best games of his rookie season. And he could be key for New England vs. the Bills.",
    "who": "NFL"
   },
   {
@@ -737,14 +1489,6 @@
    "url": "https://www.espn.com/nba/story/_/id/49577473/2026-nba-season-tournament-cup-format-highlights-updates",
    "date": "2026-12-06T07:51:33Z",
    "desc": "Here's everything you need to know about the fourth annual in-season tournament, including which teams are headed to the quarterfinals.",
-   "who": "Trail Blazers"
-  },
-  {
-   "id": "https://www.espn.com/nba/story/_/id/50700189/grizzlies-beat-blazers-face-spurs-nba-cup-semifinals",
-   "title": "Grizzlies move past Blazers, to face Spurs in NBA Cup semifinals",
-   "url": "https://www.espn.com/nba/story/_/id/50700189/grizzlies-beat-blazers-face-spurs-nba-cup-semifinals",
-   "date": "2026-12-06T07:15:52Z",
-   "desc": "Cam Spencer led a balanced Grizzlies scoring attack with 24 points as Memphis knocked off Portland to advance to the NBA Cup semifinals vs. San Antonio.",
    "who": "Trail Blazers"
   },
   {
@@ -764,28 +1508,12 @@
    "who": "Trail Blazers"
   },
   {
-   "id": "https://www.espn.com/college-football/story/_/id/50696853/2026-champ-week-college-football-playoff-bowl-projections",
-   "title": "2026-27 College Football Playoff, bowl projections following championship week",
-   "url": "https://www.espn.com/college-football/story/_/id/50696853/2026-champ-week-college-football-playoff-bowl-projections",
-   "date": "2026-12-06T05:18:30Z",
-   "desc": "Our bowl gurus take a look at the postseason picture following conference title games.",
-   "who": "Oregon"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50693489/sources-saints-shough-fined-50k-attempt-delay-game",
-   "title": "Sources: QB Shough fined $50K for taking knee, not leaving field after injury",
-   "url": "https://www.espn.com/nfl/story/_/id/50693489/sources-saints-shough-fined-50k-attempt-delay-game",
-   "date": "2026-12-06T02:48:14Z",
-   "desc": "Saints quarterback Tyler Shough was fined $50,000 by the NFL this week for taking a knee instead of leaving the playing field after injuring his shoulder in what the league determined was an attempt to delay the game, according to sources.",
-   "who": "NFL"
-  },
-  {
    "id": "https://www.espn.com/nfl/story/_/id/50656912/nfl-week-13-uniforms",
    "title": "NFL Week 13 uniforms: Bears rock 1936 throwbacks, Steelers flash back to 1933",
    "url": "https://www.espn.com/nfl/story/_/id/50656912/nfl-week-13-uniforms",
    "date": "2026-12-06T02:28:13Z",
    "desc": "Here's a look at what each NFL team is wearing in Week 13, led by a throwback look from the Chicago Bears.",
-   "who": "NFL"
+   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/video/clip/_/id/50698238/seahawks-flux-rb-position-price-injury",
@@ -809,7 +1537,7 @@
    "url": "https://www.espn.com/nfl/story/_/id/50694733/source-seahawks-rookie-rb-jadarian-price-torn-acl",
    "date": "2026-12-06T01:08:04Z",
    "desc": "Seahawks rookie running back Jadarian Price will miss the rest of the season after suffering what head coach Mike Macdonald called a fluke injury to an ACL in practice.",
-   "who": "NFL"
+   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50677208/bills-rookie-cb-davison-igbinosun-thriving",
@@ -817,14 +1545,6 @@
    "url": "https://www.espn.com/nfl/story/_/id/50677208/bills-rookie-cb-davison-igbinosun-thriving",
    "date": "2026-12-05T23:37:21Z",
    "desc": "Buffalo's second-round pick has used a short memory to help him earn the starting nod and improve over the season.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
-   "title": "Fantasy football buzz: How much does Price injury impact Charbonnet?",
-   "url": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
-   "date": "2026-12-05T21:39:51Z",
-   "desc": "A season-ending injury to Seahawks rookie RB Jadarian Price could put more on the shoulders of Zach Charbonnet.",
    "who": "NFL"
   },
   {
@@ -857,78 +1577,6 @@
    "url": "https://www.espn.com/fantasy/football/story/_/id/50674973/fantasy-football-streamers-last-minute-pickups-week-13",
    "date": "2026-12-05T18:09:57Z",
    "desc": "Matt Bowen provides potential streamers or late fill-ins if injuries or bye weeks are affecting your roster.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/id/50644681/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
-   "title": "Fantasy football flex and superflex rankings for Week 13",
-   "url": "https://www.espn.com/fantasy/football/story/_/id/50644681/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
-   "date": "2026-12-05T18:06:14Z",
-   "desc": "Trying to decide between a couple of closely ranked players this week? Eric Karabell's ranks are here to help.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
-   "title": "Fantasy football rankings Week 13: PPR and superflex",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
-   "date": "2026-12-05T18:05:41Z",
-   "desc": "Weekly composite ranks for each position in PPR and IDP formats, as well as Eric Karabell's superflex ranks.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648261/nfl-fantasy-football-rankings-2026-wr-wide-receiver",
-   "title": "Fantasy football rankings for Week 13: Wide receiver",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648261/nfl-fantasy-football-rankings-2026-wr-wide-receiver",
-   "date": "2026-12-05T18:05:21Z",
-   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648044/nfl-fantasy-football-rankings-2026-rb-running-back",
-   "title": "Fantasy football rankings for Week 13: Running back",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648044/nfl-fantasy-football-rankings-2026-rb-running-back",
-   "date": "2026-12-05T18:04:51Z",
-   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648539/nfl-fantasy-football-rankings-2026-dst-defense",
-   "title": "Fantasy football rankings for Week 13: D/ST",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648539/nfl-fantasy-football-rankings-2026-dst-defense",
-   "date": "2026-12-05T18:04:04Z",
-   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648358/nfl-fantasy-football-rankings-2026-te-tight-end",
-   "title": "Fantasy football rankings for Week 13: Tight end",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648358/nfl-fantasy-football-rankings-2026-te-tight-end",
-   "date": "2026-12-05T18:03:32Z",
-   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50647884/nfl-fantasy-football-rankings-2026-qb-quarterback",
-   "title": "Fantasy football rankings for Week 13: Quarterback",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50647884/nfl-fantasy-football-rankings-2026-qb-quarterback",
-   "date": "2026-12-05T18:02:39Z",
-   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648493/nfl-fantasy-football-rankings-2026-k-kicker",
-   "title": "Fantasy football rankings for Week 13: Kicker",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648493/nfl-fantasy-football-rankings-2026-k-kicker",
-   "date": "2026-12-05T18:02:16Z",
-   "desc": "Fantasy football rankings from Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648638/nfl-fantasy-football-rankings-2026-idp",
-   "title": "Fantasy football rankings for Week 13: IDP",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50648638/nfl-fantasy-football-rankings-2026-idp",
-   "date": "2026-12-05T18:01:49Z",
-   "desc": "Weekly fantasy football draft rankings for IDP leagues from Mike Clay, Tristan H. Cockcroft and Eric Moody.",
    "who": "NFL"
   },
   {
@@ -1026,14 +1674,6 @@
    "date": "2026-12-05T06:05:36Z",
    "desc": "49ers at Giants? Jaguars at Bears? Jahmyr Gibbs vs. Bijan Robinson? We have picks, predictions and more for 13 remaining NFL games this weekend.",
    "who": "Seahawks"
-  },
-  {
-   "id": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50675196/fantasy-football-injuries-nfl-week-13-inactive-active",
-   "title": "Fantasy football Week 13 inactives: Who's in and who's out?",
-   "url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50675196/fantasy-football-injuries-nfl-week-13-inactive-active",
-   "date": "2026-12-05T02:23:43Z",
-   "desc": "Updated inactives and analysis based on the latest reports and official announcements leading up to kickoff.",
-   "who": "NFL"
   },
   {
    "id": "https://www.espn.com/nba/story/_/id/50688056/portland-trail-blazers-president-business-operations-dewayne-hankins-stepping-end-year",
@@ -1452,14 +2092,6 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
-   "title": "NFL Week 13 arrivals: Travis Kelce's pinstripe look ahead of TNF tops fashion",
-   "url": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
-   "date": "2026-12-04T02:09:00Z",
-   "desc": "Rounding up all top pregame and tunnel arrivals from around the league in Week 13.",
-   "who": "Seahawks"
-  },
-  {
    "id": "https://www.espn.com/nfl/story/_/id/50679432/bears-jeffery-simmons-change-way-communicates",
    "title": "Bears' Jeffery Simmons: Business as usual with communication along D-line",
    "url": "https://www.espn.com/nfl/story/_/id/50679432/bears-jeffery-simmons-change-way-communicates",
@@ -1561,14 +2193,6 @@
    "url": "http://www.espn.com/nfl/preview?gameId=401873106",
    "date": "2026-12-03T22:33:32Z",
    "desc": "— The Carolina Panthers have found their stride as an offense in quarterback Bryce Young's fourth season, carrying a three-game winning streak and...",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
-   "title": "Tracking Ann Michael Maye's 'Bakemas' recipes -- and Drake Maye's grades",
-   "url": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
-   "date": "2026-12-03T22:20:44Z",
-   "desc": "Here's every recipe Ann Michael Maye posted during her annual 'Bakemas' tradition.",
    "who": "NFL"
   },
   {
@@ -2669,6 +3293,27 @@
   }
  ],
  "podcasts": [
+  {
+   "id": "4b2041ee-f1b1-11f1-b98d-ab02f1c8a548",
+   "title": "The Weirdest History Stories You’ve Never Heard | Unsubscribe Podcast Ep 293",
+   "show": "Unsubscribe Podcast",
+   "date": "2026-12-06T20:23:00.000Z",
+   "summary": "Caleb & Uncle Jack are back!!\n\nWatch this episode ad-free & uncensored on Pepperbox! https://pepperbox.tv/joinunsubscribe\n\nWATCH THE AFTERSHOW & BTS ON PATREON! https://www.patreon.com/UnsubscribePodcast\n\n👕 Merch & Shoes\n\nhttps://bunkerbranding.com/pages/unsubscribe-podcast\n\n🔋 Energy Drinks\n\nhttps"
+  },
+  {
+   "id": "ef37d34f-1c3d-469a-b9d3-19f1ab92e53c",
+   "title": "Feminism Is Destroying Western Civilization... And It's Leading Joe Rogan To Christ",
+   "show": "Reformation Red Pill",
+   "date": "2026-12-06T15:00:00.000Z",
+   "summary": "Our Wonderful Sponsors:\n\n- Montana Coffee Co. https://www.montanacoffeecompany.online/standforsomething?utm_source=rrp&utm_medium=cpc&utm_campaign=youtube&utm_id=RRP+Partnership Code: reformation\n\n- Taste and See Ceramics: Get your Jerusalem Cross mug here: https://tasteandseeceramics.com/\n\n- Loins "
+  },
+  {
+   "id": "a3d3215c-f045-11f1-96b9-e3856226a83c",
+   "title": "Netflix Goes Even More WOKE + Harry Potter Triggers Trans Libs | News or Noise",
+   "show": "The Michael Knowles Show",
+   "date": "2026-12-06T15:00:00.000Z",
+   "summary": "🎉 LAST CHANCE - Today is the last day of Cyber Week! 50% OFF annual memberships: https://get.dailywire.com\n\nIs supporting a Christian charity controversial in the NFL now? Why is the creator of Harry Potter triggering liberals AGAIN? And has Netflix gone too far with its Thanksgiving post?\n\nMichael"
+  },
   {
    "id": "10931790-f058-11f1-975e-db9c217420b9",
    "title": "Bible Secrets, Prophecies, & Coverups: Michael & The Dead Sea Scrolls",
