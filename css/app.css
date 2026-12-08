@@ -475,3 +475,5 @@ html.locked #tabs { display: none !important; }
 .checklist li .ic { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .checklist li.ok .ic { color: var(--win); }
 .checklist li.bad .ic { color: var(--loss); }
+.macro-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.macro-actions .btn { margin: 0; }

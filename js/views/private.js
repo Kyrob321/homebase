@@ -63,7 +63,7 @@ export async function macroCard() {
       <form class="inline" id="macroUnlock"><input class="input" id="macroCode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Passcode"><button class="btn">Unlock</button></form></div>`;
   }
   const res = await priv.openSealed('private/macros.sealed.json');
-  if (!res.data) return `<div class="card pad muted small">${icon('lock')} Macro ring: waiting for its first update (around 10am, 3pm and 9pm).</div>`;
+  if (!res.data) return `<div class="card pad muted small">${icon('lock')} Macro ring: not synced yet. <button class="link small" data-macrosync>Sync now</button></div>`;
   const d = res.data;
   const fresh = d.date === today();
   const row = (k) => ({ target: d.rows?.[k]?.target || 0, eaten: fresh ? d.rows?.[k]?.eaten || 0 : 0 });
@@ -71,7 +71,7 @@ export async function macroCard() {
   const pct = cal.target ? Math.min(1, cal.eaten / cal.target) : 0;
   const R = 44;
   const C = 2 * Math.PI * R;
-  return `<a class="card pad macro" href="https://claude.ai/artifact/3AoZWmqkyRbCC8GvMLpWyy" target="_blank" rel="noopener">
+  return `<div class="card pad macro">
     <div class="ring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="ring-bg"/><circle cx="55" cy="55" r="${R}" class="ring-fg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 55 55)"/></svg>
       <div class="ring-mid"><b>${Math.round(cal.eaten).toLocaleString()}</b><span>of ${Math.round(cal.target).toLocaleString()} cal</span></div></div>
     <div class="grow macro-bars">${ROWS.map(([k, label, u]) => {
@@ -79,11 +79,29 @@ export async function macroCard() {
       const p = r.target ? Math.min(100, Math.round((r.eaten / r.target) * 100)) : 0;
       return `<div class="mb"><div class="mb-top"><span>${label}</span><span>${Math.round(r.eaten)}${u} <i>/ ${Math.round(r.target)}${u}</i></span></div><div class="mb-bar ${k === 'sugar' && p >= 100 ? 'over' : ''}"><i style="width:${p}%"></i></div></div>`;
     }).join('')}
-      <div class="muted tiny">${fresh ? `Updated ${e(ago(d.updated))}` : 'Nothing logged yet today'}</div></div>
-  </a>`;
+      <div class="muted tiny">${fresh ? `Updated ${e(ago(d.updated))}` : 'Not synced yet today'}</div>
+      <div class="macro-actions"><button class="btn sm" data-macrosync>${icon('refresh')} Sync</button><a class="link small" href="https://claude.ai/artifact/3AoZWmqkyRbCC8GvMLpWyy" target="_blank" rel="noopener">Tracker</a></div></div>
+  </div>`;
 }
 
+// Sync is manual: Claude reads your Food & Macro Tracker and locks the totals for this phone.
+// The button copies the request and opens your Homebase conversation with Claude; paste and send.
+const CLAUDE_CHAT = 'https://claude.ai/code/session_0149dA6PB9oRqHtm1wnFawoF';
 export function mountMacro(root, rerender) {
+  root.querySelectorAll('[data-macrosync]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('Sync my macro ring'); } catch { /* copy blocked: they can type it */ }
+    localStorage.setItem('homebase.macro.asked', String(Date.now()));
+    window.open(CLAUDE_CHAT, '_blank', 'noopener');
+    toast('Copied "Sync my macro ring": paste it to Claude and send');
+  }));
+  // Back from Claude: check for the new totals for a few minutes (publishing takes about 2).
+  const asked = +localStorage.getItem('homebase.macro.asked') || 0;
+  if (Date.now() - asked < 10 * 60e3 && !window.__macroPoll) {
+    window.__macroPoll = setInterval(() => {
+      if (Date.now() - asked > 10 * 60e3) { clearInterval(window.__macroPoll); window.__macroPoll = null; return; }
+      if (document.visibilityState === 'visible' && (location.hash === '' || location.hash === '#/home' || location.hash === '#/private')) rerender();
+    }, 30e3);
+  }
   root.querySelector('#macroUnlock')?.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (await priv.unlock(root.querySelector('#macroCode').value.trim())) rerender();
