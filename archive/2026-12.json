@@ -2,6 +2,14 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "rAY4qx03Z2Q",
+   "title": "First to Unscramble the Words Wins! 😂 🧩",
+   "channel": "The FRDi Show",
+   "date": "2026-12-07T22:42:58+00:00",
+   "desc": "",
+   "short": true
+  },
+  {
    "id": "MPcFv6rzXqA",
    "title": "Name 5 in 5 Seconds! ⏰ 🏈",
    "channel": "FRDi Football",
@@ -500,6 +508,16 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/aoc-calls-for-daniel-pennys-arrest-for-failing-to-stop-subway-attackers",
+   "title": "AOC Calls For Daniel Penny’s Arrest For Failing To Stop Subway Attackers",
+   "url": "https://babylonbee.com/news/aoc-calls-for-daniel-pennys-arrest-for-failing-to-stop-subway-attackers/",
+   "date": "2026-12-07T22:49:54.000Z",
+   "summary": "NEW YORK, NY — In response to Brooklyn's recent deadly subway attack, Rep. Alexandria Ocasio-Cortez called for the immediate arrest of Marine veteran Daniel Penny for failing to stop the attackers.",
+   "tags": [
+    "Politics"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/church-attendance-up-837-after-human-greeters-replaced-by-golden-retrievers",
    "title": "Church Attendance Up 837% After Human Greeters Replaced By Golden Retrievers",
    "url": "https://babylonbee.com/news/church-attendance-up-837-after-human-greeters-replaced-by-golden-retrievers/",
@@ -912,11 +930,83 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/story/_/id/50718972/super-bowl-lxi-adds-mariah-carey-john-legend-lainey-wilson",
+   "title": "Mariah Carey, John Legend, Lainey Wilson added to Super Bowl LXI lineup",
+   "url": "https://www.espn.com/nfl/story/_/id/50718972/super-bowl-lxi-adds-mariah-carey-john-legend-lainey-wilson",
+   "date": "2026-12-08T03:36:35Z",
+   "desc": "Mariah Carey will return to sing the national anthem at the Super Bowl in February, with John Legend and Lainey Wilson rounding out the pregame lineup.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50676285/eagles-jalen-hurts-faq-recovery-contract-nflpa-review",
+   "title": "Eagles QB Jalen Hurts FAQ: Recovery, contract, NFLPA review and more",
+   "url": "https://www.espn.com/nfl/story/_/id/50676285/eagles-jalen-hurts-faq-recovery-contract-nflpa-review",
+   "date": "2026-12-08T03:25:08Z",
+   "desc": "What's next for Jalen Hurts, his blood clot recovery and the Eagles' timeline?",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/nfl/story/_/id/50716959/agent-eagles-jalen-hurts-making-positive-progress-recovery",
    "title": "Testing shows Eagles QB Jalen Hurts' blood clots have decreased, agent says",
    "url": "https://www.espn.com/nfl/story/_/id/50716959/agent-eagles-jalen-hurts-making-positive-progress-recovery",
-   "date": "2026-12-07T22:33:18Z",
+   "date": "2026-12-08T03:12:26Z",
    "desc": "Eagles quarterback Jalen Hurts is making positive progress in his recovery from blood clots, his agent said Monday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50718692/tom-brady-gets-eli-manning-trouble-mnf",
+   "title": "Tom Brady gets Eli Manning in trouble on MNF",
+   "url": "https://www.espn.com/video/clip/_/id/50718692/tom-brady-gets-eli-manning-trouble-mnf",
+   "date": "2026-12-08T02:56:44Z",
+   "desc": "Tom Brady gets Eli Manning in trouble on MNF ",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50714954/woeful-chargers-fire-oc-mike-mcdaniel",
+   "title": "Woeful Chargers fire OC Mike McDaniel amid first season with team",
+   "url": "https://www.espn.com/nfl/story/_/id/50714954/woeful-chargers-fire-oc-mike-mcdaniel",
+   "date": "2026-12-08T02:22:20Z",
+   "desc": "Chargers coach Jim Harbaugh said inconsistencies on offense led to the firing of offensive coordinator Mike McDaniel on Monday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50717933/swagu-super-catch-sends-fan-super-bowl",
+   "title": "Swagu's 'Super Catch' sends fan to the Super Bowl",
+   "url": "https://www.espn.com/video/clip/_/id/50717933/swagu-super-catch-sends-fan-super-bowl",
+   "date": "2026-12-08T01:14:59Z",
+   "desc": "Swagu's 'Super Catch' sends fan to the Super Bowl",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50717757/remembering-lesean-mccoy-epic-2013-snow-bowl-performance",
+   "title": "Remembering LeSean McCoy's epic 2013 Snow Bowl performance",
+   "url": "https://www.espn.com/video/clip/_/id/50717757/remembering-lesean-mccoy-epic-2013-snow-bowl-performance",
+   "date": "2026-12-08T00:22:58Z",
+   "desc": "On December 8, 2013, LeSean McCoy set a franchise record with 217 yards in the Eagles' incredible 34-20 win over the Lions.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50717487/49ers-cj-west-likely-3-4-weeks-mcl-injury",
+   "title": "49ers' C.J. West expected to miss 3-4 weeks after tests show MCL injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50717487/49ers-cj-west-likely-3-4-weeks-mcl-injury",
+   "date": "2026-12-08T00:21:47Z",
+   "desc": "C.J. West will be out three to four weeks because of an MCL injury, 49ers coach Kyle Shanahan said.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
+   "title": "NFL Week 13 arrivals: Jaxon Smith-Njigba reps Texas as Seahawks host Cowboys",
+   "url": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
+   "date": "2026-12-08T00:05:15Z",
+   "desc": "Rounding up all top pregame and tunnel arrivals from around the league in Week 13.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50717005/bears-johnson-unconcerned-caleb-williams-finger-injury",
+   "title": "Bears coach Ben Johnson unconcerned about Caleb Williams' finger injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50717005/bears-johnson-unconcerned-caleb-williams-finger-injury",
+   "date": "2026-12-07T23:17:21Z",
+   "desc": "Caleb Williams played through the injury on his right hand in Sunday's win against the Jaguars but had his lowest completion percentage of the season.",
    "who": "NFL"
   },
   {
@@ -928,27 +1018,11 @@
    "who": "NFL"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50717005/bears-johnson-unconcerned-caleb-williams-finger-injury",
-   "title": "Bears coach Ben Johnson unconcerned about Caleb Williams' finger injury",
-   "url": "https://www.espn.com/nfl/story/_/id/50717005/bears-johnson-unconcerned-caleb-williams-finger-injury",
-   "date": "2026-12-07T22:30:07Z",
-   "desc": "Caleb Williams played through the injury on his right hand in Sunday's win against the Jaguars but had his lowest completion percentage of the season.",
-   "who": "NFL"
-  },
-  {
    "id": "https://www.espn.com/nfl/story/_/id/50714612/agents-rb-jk-dobbins-signing-one-year-deal-jaguars",
    "title": "RB J.K. Dobbins signs one-year deal with Jaguars",
    "url": "https://www.espn.com/nfl/story/_/id/50714612/agents-rb-jk-dobbins-signing-one-year-deal-jaguars",
    "date": "2026-12-07T22:20:00Z",
    "desc": "The Jaguars signed running back J.K. Dobbins to a one-year contract.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50714954/woeful-chargers-fire-oc-mike-mcdaniel",
-   "title": "Woeful Chargers fire OC Mike McDaniel amid first season with team",
-   "url": "https://www.espn.com/nfl/story/_/id/50714954/woeful-chargers-fire-oc-mike-mcdaniel",
-   "date": "2026-12-07T22:18:15Z",
-   "desc": "The Chargers have fired offensive coordinator Mike McDaniel, the team announced Monday.",
    "who": "NFL"
   },
   {
@@ -976,6 +1050,14 @@
    "who": "NFL"
   },
   {
+   "id": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
+   "title": "2026 College Football Playoff and bowl game schedule: When and where to watch",
+   "url": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
+   "date": "2026-12-07T19:25:41Z",
+   "desc": "The official bowl schedule is here! Over the course of six weeks, 37 bowl games and 11 CFP games will be played.",
+   "who": "Oregon"
+  },
+  {
    "id": "https://www.espn.com/video/clip/_/id/50715748/what-does-isaiah-likely-nice-game-vs-49ers-mean-fantasy-status",
    "title": "What does Isaiah Likely's nice game vs. the 49ers mean for his fantasy status?",
    "url": "https://www.espn.com/video/clip/_/id/50715748/what-does-isaiah-likely-nice-game-vs-49ers-mean-fantasy-status",
@@ -990,6 +1072,14 @@
    "date": "2026-12-07T19:23:20Z",
    "desc": "Yates: Odunze has emerged as one of the better big play threats in the NFL",
    "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/college-football/story/_/id/50667330/2026-cfp-bowl-game-predictions",
+   "title": "2026 CFP, bowl game picks: We predicted the score of every game",
+   "url": "https://www.espn.com/college-football/story/_/id/50667330/2026-cfp-bowl-game-predictions",
+   "date": "2026-12-07T19:23:16Z",
+   "desc": "With the bowl schedule set, we tell you how every game will turn out, including the entire playoff.",
+   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/video/clip/_/id/50715747/is-shedeur-sanders-viable-fantasy-option-coming-weeks",
@@ -1077,7 +1167,7 @@
    "url": "https://www.espn.com/nfl/story/_/id/49545945/all-sack-list-tracker-myles-garrett-von-miller-aaron-donald",
    "date": "2026-12-07T16:53:39Z",
    "desc": "Myles Garrett's torrid pace up the all-time sack list paces active players making their moves among the greats.",
-   "who": "NFL"
+   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
@@ -1118,14 +1208,6 @@
    "date": "2026-12-07T16:16:45Z",
    "desc": "JSN is on pace to break the NFL receiving yards record. His teammates, opponents and coaches told us what makes him so dominant.",
    "who": "Seahawks"
-  },
-  {
-   "id": "https://www.espn.com/college-football/story/_/id/50667330/2026-cfp-bowl-game-predictions",
-   "title": "2026 CFP, bowl game picks: We predicted the score of every game",
-   "url": "https://www.espn.com/college-football/story/_/id/50667330/2026-cfp-bowl-game-predictions",
-   "date": "2026-12-07T16:16:32Z",
-   "desc": "With the bowl schedule set, we tell you how every game will turn out, including the entire playoff.",
-   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/video/clip/_/id/50714542/dan-orlovsky-stunned-stephen-bills-take",
@@ -1206,14 +1288,6 @@
    "date": "2026-12-07T14:20:11Z",
    "desc": "Odds, analysis and recommended plays to help you bet Monday night's Cowboys-Seahawks game.",
    "who": "Seahawks"
-  },
-  {
-   "id": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
-   "title": "2026 College Football Playoff, bowl schedule",
-   "url": "https://www.espn.com/college-football/story/_/page/CFPBowls26/2026-college-football-playoff-bowl-schedule-48-games",
-   "date": "2026-12-07T13:41:04Z",
-   "desc": "The official bowl schedule is here! Over the course of six weeks, 37 bowl games and 11 CFP games will be played.",
-   "who": "Oregon"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
@@ -1526,14 +1600,6 @@
    "date": "2026-12-07T00:10:33Z",
    "desc": "— The Denver Broncos produced their best all-around game of the season Sunday, powering through heavy hearts and the Miami Dolphins alike for a resounding 41-10 victory while ",
    "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
-   "title": "Caleb Williams, Joe Burrow headline weatherproof Week 13 fashion",
-   "url": "https://www.espn.com/nfl/story/_/id/50679596/week-13-nfl-fashion",
-   "date": "2026-12-07T00:04:08Z",
-   "desc": "Rounding up all top pregame and tunnel arrivals from around the league in Week 13.",
-   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50708715/shedeur-sanders-pays-homage-dad-deion-high-step-win",
