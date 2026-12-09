@@ -2,6 +2,14 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "Yk1b5C5V3wg",
+   "title": "Psych Moments I can watch again and again and again and again and again",
+   "channel": "Psych Official",
+   "date": "2026-12-09T03:00:24+00:00",
+   "desc": "Psych is streaming now on Peacock: https://pck.tv/46gKx53 formats \n\nSubscribe: https://bit.ly/2EKKvHv \n\nPsych Synopsis: \"PSYCH\" is a quick-witted dramedy about a young police consultant Shawn Spencer (James Roday Rodriguez, “The Dukes of Hazzard”) who solves crimes with powers of observation so acute that he’s convinced Santa Barbara PD detectives into thinking he's psychic. Raised in Santa Barbar",
+   "short": false
+  },
+  {
    "id": "BfdAG2BlT3I",
    "title": "Two Idiots Try to Beat NFL Krillion",
    "channel": "FRDi Football",
@@ -1056,6 +1064,46 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/espn/story/_/id/50729575/africans-nfl-rome-odunze-boye-mafe-week-13",
+   "title": "Africans in NFL - Rome Odunze shines on offense and Boye Mafe on defense in week 13",
+   "url": "https://www.espn.com/espn/story/_/id/50729575/africans-nfl-rome-odunze-boye-mafe-week-13",
+   "date": "2026-12-09T07:17:03Z",
+   "desc": "Rome Odunze scored two touchdowns in a Chicago Bears win for the second game running in week 13 as they beat the Jacksonville Jaguars 27-9, while Boye Mafe became the league's sack leader for the 2026 season.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nba/story/_/id/49577473/2026-nba-season-tournament-cup-semifinal-highlights-updates",
+   "title": "2026 NBA Cup: Schedule, scores, semifinal takeaways and updates",
+   "url": "https://www.espn.com/nba/story/_/id/49577473/2026-nba-season-tournament-cup-semifinal-highlights-updates",
+   "date": "2026-12-09T07:12:17Z",
+   "desc": "Here's everything you need to know about the fourth annual in-season tournament, including which teams are headed to the NBA Cup final.",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "http://www.espn.com/nba/preview?gameId=401938765",
+   "title": "Mavericks face the Trail Blazers on 3-game losing streak",
+   "url": "http://www.espn.com/nba/preview?gameId=401938765",
+   "date": "2026-12-09T07:04:37Z",
+   "desc": "Portland Trail Blazers (15-8, fifth in the Western Conference) vs. Dallas Mavericks (12-10, eighth in the Western Conference)",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50727080/seahawks-signing-veteran-joe-mixon-practice-squad",
+   "title": "Source: Seahawks adding Joe Mixon to practice squad to bolster backfield depth",
+   "url": "https://www.espn.com/nfl/story/_/id/50727080/seahawks-signing-veteran-joe-mixon-practice-squad",
+   "date": "2026-12-09T02:00:47Z",
+   "desc": "With Jadarian Price out for the season, the Seahawks moved to reinforce their running back depth by signing veteran Joe Mixon to their practice squad, a source told ESPN on Tuesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50715453/nfl-power-rankings-week-14-x-factors-final-stretch",
+   "title": "NFL Power Rankings: Stacking 32 teams for Week 14, plus final stretch X factors",
+   "url": "https://www.espn.com/nfl/story/_/id/50715453/nfl-power-rankings-week-14-x-factors-final-stretch",
+   "date": "2026-12-09T01:13:45Z",
+   "desc": "How does every NFL team stack up heading into Week 14? We made our 1-32 list and picked players who could impact how the rest of the season plays out.",
+   "who": "Seahawks"
+  },
+  {
    "id": "https://www.espn.com/nfl/story/_/id/50725879/ex-ravens-star-haloti-ngata-hailed-gentle-giant-funeral",
    "title": "Ex-Ravens star Haloti Ngata remembered as gentle giant at funeral service",
    "url": "https://www.espn.com/nfl/story/_/id/50725879/ex-ravens-star-haloti-ngata-hailed-gentle-giant-funeral",
@@ -1302,14 +1350,6 @@
    "date": "2026-12-08T17:08:58Z",
    "desc": "Ranking each team's remaining schedule and how it might impact every position's fantasy performance.",
    "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50715453/nfl-power-rankings-week-14-x-factors-final-stretch",
-   "title": "NFL Power Rankings: Stacking 32 teams for Week 14, plus final stretch X factors",
-   "url": "https://www.espn.com/nfl/story/_/id/50715453/nfl-power-rankings-week-14-x-factors-final-stretch",
-   "date": "2026-12-08T17:05:42Z",
-   "desc": "How does every NFL team stack up heading into Week 14? We made our 1-32 list and picked players who could impact how the rest of the season plays out.",
-   "who": "Seahawks"
   },
   {
    "id": "https://www.espn.com/fantasy/football/story/_/id/50721413/2026-fantasy-football-knockout-leagues-pickups-week-14",
@@ -4249,6 +4289,13 @@
   }
  ],
  "podcasts": [
+  {
+   "id": "Buzzsprout-20244828",
+   "title": "A Thin Place? The San Luis Valley! (S8, E7)",
+   "show": "Haunted Cosmos",
+   "date": "2026-12-09T07:00:00.000Z",
+   "summary": "Is this the new Skinwalker Ranch? In 1967, a horse named Lady was found in Colorado's San Luis Valley stripped to the bone without a single drop of blood, and she turned out to be only the beginning of what people there would see. Was it something from the sky, something from the valley itself, or s"
+  },
   {
    "id": "c7614dbd-169d-467c-952a-206abfd9e1d1",
    "title": "AMERICAN GLORY - Are Women Made For Politics?",
