@@ -87,7 +87,7 @@ export async function macroCard() {
 // Sync is manual: a new Claude Code session reads your Food & Macro Tracker and locks the totals for this phone.
 // The button opens it with the request typed and both repos picked; you tap Send.
 const SYNC_PROMPT = 'Sync my macro ring: follow docs/tasks/macro-ring.md in Kyrob321/homebase (read-only on the Food & Macro Tracker), then reply with one line of totals.';
-const SYNC_URL = `https://claude.ai/code?${new URLSearchParams({ prompt: SYNC_PROMPT, repositories: 'Kyrob321/homebase,Kyrob321/homebase-private', environment: 'Homebase' })}`;
+const SYNC_URL = `https://claude.ai/code?${new URLSearchParams({ prompt: SYNC_PROMPT, repositories: 'Kyrob321/homebase,Kyrob321/homebase-private', environment: 'Homebase' }).toString().replace(/\+/g, '%20')}`;
 export function mountMacro(root, rerender) {
   root.querySelectorAll('[data-macrosync]').forEach((b) => b.addEventListener('click', async () => {
     localStorage.setItem('homebase.macro.asked', String(Date.now()));
