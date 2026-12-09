@@ -175,6 +175,31 @@ function close() {
   document.body.style.overflow = '';
 }
 
+// The game's UPDATE button asks here. Saves live in localStorage, so swapping the saved game files never touches them.
+addEventListener('message', async (ev) => {
+  const frame = stage.querySelector('iframe');
+  if (ev.origin !== location.origin || ev.data?.hb !== 'update' || !frame || ev.source !== frame.contentWindow) return;
+  const reply = (status) => frame.contentWindow?.postMessage({ hb: 'update-result', status }, location.origin);
+  if (!navigator.onLine) return reply('offline');
+  games = await manifest();
+  const g = games.find((x) => x.id === ev.data.id);
+  if (!g) return reply('current');
+  if (stale(g) && !busy.has(g.id)) {
+    await save(g, 'update');
+    if (stale(g)) return reply('offline');
+    frame.contentWindow?.location.reload(); // new copy is saved now; the player's data stays in the browser
+    return;
+  }
+  // Homebase's copy is current, but the game's own site may be ahead until the hourly sync runs.
+  try {
+    const v = async (u) => (await (await fetch(u, { cache: 'no-store' })).json()).v;
+    const live = await v(new URL(`../${g.id}/version.json?t=${Date.now()}`, location.href).href);
+    const mine = await v(`${g.path}version.json?t=${Date.now()}`);
+    if (live && mine && live !== mine) return reply('behind');
+  } catch { /* no live site to compare with */ }
+  reply('current');
+});
+
 exit.onclick = () => history.back();
 addEventListener('popstate', () => { if (!stage.hidden) close(); });
 addEventListener('hashchange', () => { if (!location.hash.endsWith('/play')) { close(); draw(); document.getElementById('scroller').scrollTop = 0; } });
