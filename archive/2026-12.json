@@ -628,6 +628,16 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/theologians-confirm-showing-your-son-braveheart-is-an-adequate-replacement-for-leading-family-bible-study",
+   "title": "Theologians Confirm Showing Your Son ‘Braveheart’ Is An Adequate Replacement For Leading Family Bible Study",
+   "url": "https://babylonbee.com/news/theologians-confirm-showing-your-son-braveheart-is-an-adequate-replacement-for-leading-family-bible-study/",
+   "date": "2026-12-09T19:38:00.000Z",
+   "summary": "OXFORD — Home devotionals could be revolutionized for millions of families, as theologians confirmed that showing your son Braveheart is an adequate replacement for leading a family Bible study.",
+   "tags": [
+    "Christian Living"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/gorgeous-mamdani-stuns-in-aocs-tax-the-rich-dress",
    "title": "Gorgeous Mamdani Stuns In AOC’s ‘Tax The Rich’ Dress",
    "url": "https://babylonbee.com/news/gorgeous-mamdani-stuns-in-aocs-tax-the-rich-dress/",
@@ -1149,6 +1159,38 @@
   }
  ],
  "news": [
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50733756/sorsby-taken-accountability-gambling-sooner",
+   "title": "Sorsby says he's 'grateful' to have chance to play again through NFL draft",
+   "url": "https://www.espn.com/nfl/story/_/id/50733756/sorsby-taken-accountability-gambling-sooner",
+   "date": "2026-12-09T19:49:47Z",
+   "desc": "Brendan Sorsby says his life is \"night and day different\" since seeking treatment for his gambling addiction and taking accountability for his mistakes.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50734003/browns-sanders-always-confident-says-monken-belief-helpful",
+   "title": "Browns' Shedeur Sanders, always confident, says Todd Monken's belief 'helpful'",
+   "url": "https://www.espn.com/nfl/story/_/id/50734003/browns-sanders-always-confident-says-monken-belief-helpful",
+   "date": "2026-12-09T19:49:23Z",
+   "desc": "Browns QB Shedeur Sanders, always confident, says coach Todd Monken's belief in him is \"definitely helpful.\"",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50733764/bears-johnson-cb-stevenson-release-mutually-beneficial",
+   "title": "Bears coach Johnson says CB Stevenson's release in 'best interest of everybody'",
+   "url": "https://www.espn.com/nfl/story/_/id/50733764/bears-johnson-cb-stevenson-release-mutually-beneficial",
+   "date": "2026-12-09T19:44:06Z",
+   "desc": "Bears coach Ben Johnson characterized the release of veteran cornerback Tyrique Stevenson as mutually beneficial for the player and team.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50733667/kyle-hamilton-suggests-animalistic-mindset-ravens",
+   "title": "Ravens, facing blown lead record, need mentality change, Kyle Hamilton says",
+   "url": "https://www.espn.com/nfl/story/_/id/50733667/kyle-hamilton-suggests-animalistic-mindset-ravens",
+   "date": "2026-12-09T19:24:59Z",
+   "desc": "The Ravens have lost five games this season after leading by double digits, leading safety Kyle Hamilton to suggest that Baltimore \"disassociate and just become, I don't know, just animalistic of sorts.\"",
+   "who": "NFL"
+  },
   {
    "id": "https://www.espn.com/nfl/story/_/id/50725097/bears-jaylon-johnson-contract",
    "title": "Bears CB Jaylon Johnson finding his groove at perfect time",
