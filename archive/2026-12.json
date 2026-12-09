@@ -2,6 +2,62 @@
  "month": "2026-12",
  "videos": [
   {
+   "id": "n6nGez6K7ms",
+   "title": "235 Teaser",
+   "channel": "Net Positive with John Crist",
+   "date": "2026-12-09T19:03:41+00:00",
+   "desc": "Episode 235 with Avery Anna out everywhere NOW! ➕",
+   "short": true
+  },
+  {
+   "id": "9AaY1KXpKA4",
+   "title": "Crying In The Closet (w/ Avery Anna) | Net Positive with John Crist",
+   "channel": "Net Positive with John Crist",
+   "date": "2026-12-09T19:00:11+00:00",
+   "desc": "Explaining Lil Debbie, recapping Avery’s first instagram post, and reviewing her controversial quotes…On the net, it's a positive.\n\n------\n\nTour Dates: https://johncristcomedy.com/tour/\n\nNew Merch: https://store.johncristcomedy.com/ \n\n-----\n\nPONCHO: Get $10 off your first order at https://ponchooutdoors.com/NETPOSITIVE when you enter your email.\n\nBRUNT: Get $10 off at BRUNT with code NETPOSITIVE a",
+   "short": false
+  },
+  {
+   "id": "_05shtz2JZE",
+   "title": "Claude Fable 5.2 Animated This Rabbit in 4 Hours With a Hyper3D Rig",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-09T18:14:58+00:00",
+   "desc": "Claude Fable 5.2 arrived just in time for the Epic AI MegaJam. It helped me animate this rabbit in Blender in around 4 hours.\n\nI asked Hyper3D's rigging tool for a rabbit skeleton with 2 tail bones and 2 bones in each ear. Then I took the rig into Blender and fixed it with Fable 5.2.\n\nHe's the rabbit Alice rides through Wonderland in our Unreal Engine 5 game. Watch the full video for our AI game d",
+   "short": true
+  },
+  {
+   "id": "3I4OF_F7ymI",
+   "title": "A Team of 3 Built This Unreal Engine 5 Game in 93 Hours for Epic's AI Contest",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-09T17:09:59+00:00",
+   "desc": "My team and I had just 93 hours to build a game from scratch for the Epic AI MegaJam, Epic Games' $65,000 competition. There were 3 of us, and we could use as many AI agents as we wanted.\n\nThe result is a playable Unreal Engine 5 world where Alice rides a rabbit through Wonderland and gathers crazy creatures. Doing this in just 4 days is absolutely insane.\n\nWatch the full video for our AI game dev",
+   "short": true
+  },
+  {
+   "id": "gVcJSTTxsEo",
+   "title": "REVERSE AUDIO BATTLE 🎤 🔄 😂",
+   "channel": "The FRDi Show",
+   "date": "2026-12-09T15:01:20+00:00",
+   "desc": "",
+   "short": true
+  },
+  {
+   "id": "BK2vRTanzY4",
+   "title": "More $1 Kitchen Gadgets",
+   "channel": "Nick DiGiovanni",
+   "date": "2026-12-09T14:00:01+00:00",
+   "desc": "#gadgets #cooking #viral",
+   "short": true
+  },
+  {
+   "id": "rl6qrjUHWVU",
+   "title": "I Built a Game in Unity With the New Meshy - Full Workflow",
+   "channel": "Stefan 3D AI",
+   "date": "2026-12-09T13:07:58+00:00",
+   "desc": "Meshy shipped a ton of updates, so I tested all of them and built a game in Unity with the new Meshy.\n\n🔹 Try new Meshy: https://www.meshy.ai/s/7t5nmV\n\nMeshy 7.5 brings more accurate high poly, low poly generation with baking, splitting into parts, the new N1 texturing and T3 Preview low poly with quads. I compared it with Meshy 7.1, Tripo 3.5, Rodin and Hi3D on the same references, checked high p",
+   "short": false
+  },
+  {
    "id": "Yk1b5C5V3wg",
    "title": "Psych Moments I can watch again and again and again and again and again",
    "channel": "Psych Official",
@@ -572,6 +628,36 @@
  ],
  "bee": [
   {
+   "id": "https://babylonbee.com/news/gorgeous-mamdani-stuns-in-aocs-tax-the-rich-dress",
+   "title": "Gorgeous Mamdani Stuns In AOC’s ‘Tax The Rich’ Dress",
+   "url": "https://babylonbee.com/news/gorgeous-mamdani-stuns-in-aocs-tax-the-rich-dress/",
+   "date": "2026-12-09T18:35:05.000Z",
+   "summary": "NEW YORK, NY — Mayor Zohran Mamdani turned heads at Tuesday's \"Tax The Rich To Cut Our Costs\" rally when he appeared in a formal evening gown once worn by Rep. Alexandria Ocasio-Cortez. The gown bore the words \"Tax The Rich.\"",
+   "tags": [
+    "Celebs"
+   ]
+  },
+  {
+   "id": "https://babylonbee.com/news/canadian-remake-of-its-a-wonderful-life-has-angel-assist-george-baileys-suicide",
+   "title": "Canadian Remake Of ‘It’s A Wonderful Life’ Has Angel Assist George Bailey’s Suicide",
+   "url": "https://babylonbee.com/news/canadian-remake-of-its-a-wonderful-life-has-angel-assist-george-baileys-suicide/",
+   "date": "2026-12-09T18:04:25.000Z",
+   "summary": "TORONTO — A beloved holiday movie was set to receive a modern update, as producers announced that a Canadian remake of the Christmas classic It's a Wonderful Life would feature an angel being sent to assist George Bailey's suicide.",
+   "tags": [
+    "Entertainment"
+   ]
+  },
+  {
+   "id": "https://babylonbee.com/news/experts-warn-massive-new-data-centers-will-use-almost-as-much-water-as-one-of-wifes-showers",
+   "title": "Experts Warn Massive New Data Centers Will Use Almost As Much Water As One Of Wife’s Showers",
+   "url": "https://babylonbee.com/news/experts-warn-massive-new-data-centers-will-use-almost-as-much-water-as-one-of-wifes-showers/",
+   "date": "2026-12-09T17:39:23.000Z",
+   "summary": "SILICON VALLEY, CA — A group of environmental experts issued a report Tuesday warning that as artificial intelligence data centers expand, they could soon use more water than your wife does in a single shower.",
+   "tags": [
+    "Tech"
+   ]
+  },
+  {
    "id": "https://babylonbee.com/news/man-angry-he-wont-have-his-favorite-baseball-team-to-get-angry-at-next-year",
    "title": "Man Angry He Won't Have His Favorite Baseball Team To Get Angry At Next Year",
    "url": "https://babylonbee.com/news/man-angry-he-wont-have-his-favorite-baseball-team-to-get-angry-at-next-year/",
@@ -1064,6 +1150,254 @@
  ],
  "news": [
   {
+   "id": "https://www.espn.com/nfl/story/_/id/50725097/bears-jaylon-johnson-contract",
+   "title": "Bears CB Jaylon Johnson finding his groove at perfect time",
+   "url": "https://www.espn.com/nfl/story/_/id/50725097/bears-jaylon-johnson-contract",
+   "date": "2026-12-09T18:18:47Z",
+   "desc": "With no guaranteed money after this season, it's basically a contract year for Johnson, who's making his case.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/id/50732171/fantasy-football-rankings-start-sit-matchup-qb-rb-wr-te",
+   "title": "Fantasy football matchup ranks: Barner, Jeanty look to maintain momentum in Week 14",
+   "url": "https://www.espn.com/fantasy/football/story/_/id/50732171/fantasy-football-rankings-start-sit-matchup-qb-rb-wr-te",
+   "date": "2026-12-09T18:15:50Z",
+   "desc": "The most and least favorable matchups in the NFL for this week's games at the four key fantasy positions.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50732418/falcons-place-qb-michael-penix-shoulder-ir",
+   "title": "Falcons put QB Michael Penix (shoulder) on IR, possibly ending his season",
+   "url": "https://www.espn.com/nfl/story/_/id/50732418/falcons-place-qb-michael-penix-shoulder-ir",
+   "date": "2026-12-09T18:12:05Z",
+   "desc": "Falcons quarterback Michael Penix Jr. was placed on injured reserve Wednesday because of the shoulder injury he suffered in Sunday's loss to the Lions.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50733092/49ers-lot-real-guys-just-love-play-football",
+   "title": "Kittle to McAfee: 49ers have a lot of real guys who just love to play football",
+   "url": "https://www.espn.com/video/clip/_/id/50733092/49ers-lot-real-guys-just-love-play-football",
+   "date": "2026-12-09T18:01:45Z",
+   "desc": "Kittle to McAfee: 49ers have a lot of real guys who just love to play football",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nba/story/_/id/50715077/ranking-wembanyama-flagg-dybantsa-25-25",
+   "title": "NBA 25 under 25: Ranking Wemby, Flagg, more young stars by future potential",
+   "url": "https://www.espn.com/nba/story/_/id/50715077/ranking-wembanyama-flagg-dybantsa-25-25",
+   "date": "2026-12-09T17:58:05Z",
+   "desc": "ESPN's 25 under 25 rankings have gotten a significant overhaul. See which young stars headline our 2026 update, and who barely makes the cut.",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50733073/texans-place-rb-david-montgomery-ir-foot-injury",
+   "title": "Texans place RB David Montgomery on injured reserve with foot injury",
+   "url": "https://www.espn.com/nfl/story/_/id/50733073/texans-place-rb-david-montgomery-ir-foot-injury",
+   "date": "2026-12-09T17:53:28Z",
+   "desc": "The Texans have placed running back David Montgomery on injured reserve, the team announced Wednesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50732261/ranked-higher-week-14",
+   "title": "Nico Collins or Christian Watson: Who should be ranked higher in Week 14?",
+   "url": "https://www.espn.com/video/clip/_/id/50732261/ranked-higher-week-14",
+   "date": "2026-12-09T16:46:03Z",
+   "desc": "Nico Collins or Christian Watson: Who should be ranked higher in Week 14?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50732346/dak-everything-do-suffering-cowboys-nation",
+   "title": "Stephen A.: Dak has everything to do with suffering of Cowboys Nation",
+   "url": "https://www.espn.com/video/clip/_/id/50732346/dak-everything-do-suffering-cowboys-nation",
+   "date": "2026-12-09T16:44:39Z",
+   "desc": "Stephen A.: Dak has everything to do with suffering of Cowboys Nation",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50732250/dopp-clay-debate-jonah-coleman-vs-zach-charbonnet-week-14",
+   "title": "Dopp and Clay debate Jonah Coleman vs. Zach Charbonnet in Week 14",
+   "url": "https://www.espn.com/video/clip/_/id/50732250/dopp-clay-debate-jonah-coleman-vs-zach-charbonnet-week-14",
+   "date": "2026-12-09T16:22:05Z",
+   "desc": "Dopp and Clay debate Jonah Coleman vs. Zach Charbonnet in Week 14",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50732242/better-fantasy-option-week-14",
+   "title": "Mendoza or Young: Who's the better fantasy option in Week 14?",
+   "url": "https://www.espn.com/video/clip/_/id/50732242/better-fantasy-option-week-14",
+   "date": "2026-12-09T16:18:29Z",
+   "desc": "Mendoza or Young: Who's the better fantasy option in Week 14?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50722962/ranking-nfl-head-coach-best-worst-potential-openings-2027",
+   "title": "Ranking nine potential NFL head coach openings: What are the best, worst jobs?",
+   "url": "https://www.espn.com/nfl/story/_/id/50722962/ranking-nfl-head-coach-best-worst-potential-openings-2027",
+   "date": "2026-12-09T16:18:04Z",
+   "desc": "Could coaching candidates get excited about the Eagles? Cowboys? Texans? Would the Jets be an attractive job? Let's sort out nine possible openings.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50722406/week-14-buzz-fantasy-predictions-graziano-fowler-2026",
+   "title": "NFL Week 14 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+   "url": "https://www.espn.com/nfl/story/_/id/50722406/week-14-buzz-fantasy-predictions-graziano-fowler-2026",
+   "date": "2026-12-09T15:53:55Z",
+   "desc": "Could we see retread coaching hires? Is there any concern in Buffalo? Are things back to normal in Pittsburgh? And which QB2s could get QB1 interest in 2027?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50732033/pick-josh-allen-jordan-love-day-week",
+   "title": "Stephen A.: 'I'd pick Josh Allen over Jordan Love any day of the week'",
+   "url": "https://www.espn.com/video/clip/_/id/50732033/pick-josh-allen-jordan-love-day-week",
+   "date": "2026-12-09T15:43:15Z",
+   "desc": "Stephen A.: 'I'd pick Josh Allen over Jordan Love any day of the week'",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731944/chiefs-last-team-want-see",
+   "title": "Kyle Brandt: The Chiefs are the last team you want to see",
+   "url": "https://www.espn.com/video/clip/_/id/50731944/chiefs-last-team-want-see",
+   "date": "2026-12-09T15:38:13Z",
+   "desc": "Kyle Brandt: The Chiefs are the last team you want to see",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731933/mike-gesicki-week-14-fantasy-preview",
+   "title": "Mike Gesicki's Week 14 fantasy preview",
+   "url": "https://www.espn.com/video/clip/_/id/50731933/mike-gesicki-week-14-fantasy-preview",
+   "date": "2026-12-09T15:16:47Z",
+   "desc": "Mike Gesicki's Week 14 fantasy preview",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731851/jaylen-waddle-week-14-fantasy-preview",
+   "title": "Jaylen Waddle's Week 14 fantasy preview",
+   "url": "https://www.espn.com/video/clip/_/id/50731851/jaylen-waddle-week-14-fantasy-preview",
+   "date": "2026-12-09T15:01:14Z",
+   "desc": "Jaylen Waddle's Week 14 fantasy preview",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731748/trevor-lawrence-week-14-fantasy-preview",
+   "title": "Trevor Lawrence's Week 14 fantasy preview",
+   "url": "https://www.espn.com/video/clip/_/id/50731748/trevor-lawrence-week-14-fantasy-preview",
+   "date": "2026-12-09T14:47:52Z",
+   "desc": "Trevor Lawrence's Week 14 fantasy preview",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/fantasy/football/story/_/id/50731224/facts-feelings-fantasy-advice-week-14",
+   "title": "Facts vs. Feelings: Six players who can help you win this week and two that won't",
+   "url": "https://www.espn.com/fantasy/football/story/_/id/50731224/facts-feelings-fantasy-advice-week-14",
+   "date": "2026-12-09T14:29:11Z",
+   "desc": "Fernando Mendoza, Carnell Tate and Kyle Monangai are ascendent, Jonathan Taylor might be back, Bijan Robinson is a concern and nobody should be trusting Jaylen Waddle anymore.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731619/aj-barner-week-14-fantasy-preview",
+   "title": "AJ Barner's Week 14 fantasy preview",
+   "url": "https://www.espn.com/video/clip/_/id/50731619/aj-barner-week-14-fantasy-preview",
+   "date": "2026-12-09T14:17:04Z",
+   "desc": "AJ Barner's Week 14 fantasy preview",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731560/belichick-only-way-dak-stay-cowboys",
+   "title": "Jordan Rodgers: Belichick the only way Dak should stay on Cowboys",
+   "url": "https://www.espn.com/video/clip/_/id/50731560/belichick-only-way-dak-stay-cowboys",
+   "date": "2026-12-09T14:05:20Z",
+   "desc": "Jordan Rodgers: Belichick the only way Dak should stay on Cowboys",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50726225/cardinals-carson-beck-kedon-slovis",
+   "title": "Carson Beck or Kedon Slovis? Cardinals' QB saga continues",
+   "url": "https://www.espn.com/nfl/story/_/id/50726225/cardinals-carson-beck-kedon-slovis",
+   "date": "2026-12-09T13:56:16Z",
+   "desc": "Having to utilize 5 QBs has created chaos for Arizona, so what should coach Mike LaFleur do?",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731559/jonathan-taylor-week-14-fantasy-preview",
+   "title": "Jonathan Taylor's Week 14 fantasy preview",
+   "url": "https://www.espn.com/video/clip/_/id/50731559/jonathan-taylor-week-14-fantasy-preview",
+   "date": "2026-12-09T13:54:57Z",
+   "desc": "Jonathan Taylor's Week 14 fantasy preview",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731341/cousins-absolutely-makes-vikings-legit-super-bowl-contender",
+   "title": "Rodgers: Cousins absolutely makes Vikings a legit Super Bowl contender",
+   "url": "https://www.espn.com/video/clip/_/id/50731341/cousins-absolutely-makes-vikings-legit-super-bowl-contender",
+   "date": "2026-12-09T13:40:19Z",
+   "desc": "Rodgers: Cousins absolutely makes Vikings a legit Super Bowl contender",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50725312/sources-bears-cutting-former-starting-cb-tyrique-stevenson",
+   "title": "Bears cut ex-starting CB Tyrique Stevenson after recent decrease in playing time",
+   "url": "https://www.espn.com/nfl/story/_/id/50725312/sources-bears-cutting-former-starting-cb-tyrique-stevenson",
+   "date": "2026-12-09T13:28:38Z",
+   "desc": "The Bears waived veteran cornerback Tyrique Stevenson on Tuesday.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50731353/tyrique-stevenson-waived-bears",
+   "title": "Tyrique Stevenson waived by Bears",
+   "url": "https://www.espn.com/video/clip/_/id/50731353/tyrique-stevenson-waived-bears",
+   "date": "2026-12-09T13:28:03Z",
+   "desc": "Tyrique Stevenson waived by Bears",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50726164/cockcroft-loves-bears-defense-fantasy-managers-week-14",
+   "title": "Cockcroft loves the Bears defense for fantasy managers in Week 14",
+   "url": "https://www.espn.com/video/clip/_/id/50726164/cockcroft-loves-bears-defense-fantasy-managers-week-14",
+   "date": "2026-12-09T13:13:31Z",
+   "desc": "Cockcroft loves the Bears defense for fantasy managers in Week 14",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/video/clip/_/id/50726223/cockcroft-standout-players-go-idp-leagues-week-14",
+   "title": "Cockcroft's standout players to go for in IDP leagues in Week 14",
+   "url": "https://www.espn.com/video/clip/_/id/50726223/cockcroft-standout-players-go-idp-leagues-week-14",
+   "date": "2026-12-09T13:13:00Z",
+   "desc": "Cockcroft's standout players to go for in IDP leagues in Week 14",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nba/story/_/id/50725768/nba-power-rankings-all-30-nba-cup-lessons",
+   "title": "NBA Power Rankings: Where all 30 teams rank this week",
+   "url": "https://www.espn.com/nba/story/_/id/50725768/nba-power-rankings-all-30-nba-cup-lessons",
+   "date": "2026-12-09T12:07:27Z",
+   "desc": "Contender or pretenders? Lessons learned from the NBA Cup and updated rankings for all 30 teams.",
+   "who": "Trail Blazers"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50727080/seahawks-signing-veteran-joe-mixon-practice-squad",
+   "title": "Source: Seahawks adding Joe Mixon to practice squad to bolster backfield depth",
+   "url": "https://www.espn.com/nfl/story/_/id/50727080/seahawks-signing-veteran-joe-mixon-practice-squad",
+   "date": "2026-12-09T11:35:21Z",
+   "desc": "With Jadarian Price out for the season, the Seahawks moved to reinforce their running back depth by signing veteran Joe Mixon to their practice squad, a source told ESPN on Tuesday.",
+   "who": "Seahawks"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50724796/broncos-young-players-bryant-coleman-harvey-playoff-run",
+   "title": "How youngsters Pat Bryant, Jonah Coleman, RJ Harvey could boost Broncos' offense",
+   "url": "https://www.espn.com/nfl/story/_/id/50724796/broncos-young-players-bryant-coleman-harvey-playoff-run",
+   "date": "2026-12-09T11:00:01Z",
+   "desc": "Second-year players Pat Bryant and RJ Harvey and rookie Jonah Coleman will be key in the Broncos' push for the No. 1 seed.",
+   "who": "NFL"
+  },
+  {
+   "id": "https://www.espn.com/nfl/story/_/id/50708433/david-bailey-vs-arvell-reese-rookie-year",
+   "title": "Why the debate for NY rookies Bailey, Reese is about preference, not production",
+   "url": "https://www.espn.com/nfl/story/_/id/50708433/david-bailey-vs-arvell-reese-rookie-year",
+   "date": "2026-12-09T11:00:00Z",
+   "desc": "The Jets' David Bailey and the Giants' Arvell Reese are the front-runners for Defensive Rookie of the Year honors.",
+   "who": "NFL"
+  },
+  {
    "id": "https://www.espn.com/espn/story/_/id/50729575/africans-nfl-rome-odunze-boye-mafe-week-13",
    "title": "Africans in NFL - Rome Odunze shines on offense and Boye Mafe on defense in week 13",
    "url": "https://www.espn.com/espn/story/_/id/50729575/africans-nfl-rome-odunze-boye-mafe-week-13",
@@ -1088,14 +1422,6 @@
    "who": "Trail Blazers"
   },
   {
-   "id": "https://www.espn.com/nfl/story/_/id/50727080/seahawks-signing-veteran-joe-mixon-practice-squad",
-   "title": "Source: Seahawks adding Joe Mixon to practice squad to bolster backfield depth",
-   "url": "https://www.espn.com/nfl/story/_/id/50727080/seahawks-signing-veteran-joe-mixon-practice-squad",
-   "date": "2026-12-09T02:00:47Z",
-   "desc": "With Jadarian Price out for the season, the Seahawks moved to reinforce their running back depth by signing veteran Joe Mixon to their practice squad, a source told ESPN on Tuesday.",
-   "who": "NFL"
-  },
-  {
    "id": "https://www.espn.com/nfl/story/_/id/50715453/nfl-power-rankings-week-14-x-factors-final-stretch",
    "title": "NFL Power Rankings: Stacking 32 teams for Week 14, plus final stretch X factors",
    "url": "https://www.espn.com/nfl/story/_/id/50715453/nfl-power-rankings-week-14-x-factors-final-stretch",
@@ -1109,30 +1435,6 @@
    "url": "https://www.espn.com/nfl/story/_/id/50725879/ex-ravens-star-haloti-ngata-hailed-gentle-giant-funeral",
    "date": "2026-12-09T00:20:14Z",
    "desc": "Ray Lewis and Bo Jackson were among the hundreds of family, friends, former teammates and coaches who gathered to pay tribute to Haloti Ngata, who died Nov. 30 at age 42.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50726223/cockcroft-standout-players-go-idp-leagues-week-14",
-   "title": "Cockcroft's standout players to go for in IDP leagues in Week 14",
-   "url": "https://www.espn.com/video/clip/_/id/50726223/cockcroft-standout-players-go-idp-leagues-week-14",
-   "date": "2026-12-08T23:45:26Z",
-   "desc": "Cockcroft's standout players to go for in IDP leagues in Week 14",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/nfl/story/_/id/50725312/sources-bears-cutting-former-starting-cb-tyrique-stevenson",
-   "title": "Bears cut ex-starting CB Tyrique Stevenson after recent decrease in playing time",
-   "url": "https://www.espn.com/nfl/story/_/id/50725312/sources-bears-cutting-former-starting-cb-tyrique-stevenson",
-   "date": "2026-12-08T23:41:20Z",
-   "desc": "The Bears waived veteran cornerback Tyrique Stevenson on Tuesday.",
-   "who": "NFL"
-  },
-  {
-   "id": "https://www.espn.com/video/clip/_/id/50726164/cockcroft-loves-bears-defense-fantasy-managers-week-14",
-   "title": "Cockcroft loves the Bears defense for fantasy managers in Week 14",
-   "url": "https://www.espn.com/video/clip/_/id/50726164/cockcroft-loves-bears-defense-fantasy-managers-week-14",
-   "date": "2026-12-08T23:37:40Z",
-   "desc": "Cockcroft loves the Bears defense for fantasy managers in Week 14",
    "who": "NFL"
   },
   {
@@ -4289,6 +4591,27 @@
   }
  ],
  "podcasts": [
+  {
+   "id": "7d8a196e-f3fc-11f1-9b56-9b4bdb6152b4",
+   "title": "Crying In The Closet (w/ Avery Anna)",
+   "show": "Net Positive with John Crist",
+   "date": "2026-12-09T19:00:00.000Z",
+   "summary": "Explaining Lil Debbie, recapping Avery’s first instagram post, and reviewing her controversial quotes…On the net, it's a positive.\n\n------\n\nTour Dates: ⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠https://johncristcomedy.com/tour/⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠\n\nNew Merch: ⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠"
+  },
+  {
+   "id": "9f505350-f3ee-11f1-afd2-338dbab37014",
+   "title": "Ep. 2119 - Are You Ready? Democrats Plan Mass Amnesty For Illegals In January",
+   "show": "The Michael Knowles Show",
+   "date": "2026-12-09T17:40:00.000Z",
+   "summary": "Nvidia falters with new spy scandals, Amazon prepares to send four-legged robot delivery doggies to your door, and more gruesome details emerge in the killing of Chinese chef Jacky Liang.\n\nEp. 2119\n\n- - -\n\nToday's Sponsors:\n\nGood Ranchers - Give the gift of 100% American meat this Christmas! Visit h"
+  },
+  {
+   "id": "c16f9030-f386-11f1-af10-dbbcb988c65b",
+   "title": "Who Wins the ULTIMATE Gift Wrapping Challenge?",
+   "show": "Almost Athletes with Dude Perfect",
+   "date": "2026-12-09T15:00:00.000Z",
+   "summary": "Josh and Jared Pettitte join Sparky and Garrett to break down the latest Dude Perfect and DP Outdoors videos! Then, the guys dive into the College Football Playoff bracket, discuss the MLB lockout, and get ready for the ULTIMATE HOLIDAY GIFT WRAPPING CHALLENGE! Who comes out on top: Almost Athletes "
+  },
   {
    "id": "Buzzsprout-20244828",
    "title": "A Thin Place? The San Luis Valley! (S8, E7)",
