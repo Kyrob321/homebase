@@ -32,8 +32,8 @@ async function fileList(g) {
   return [...j.files.map((f) => new URL(g.path + f, location.href).href), ...j.cdn];
 }
 
-async function save(g) {
-  if (!navigator.onLine) return toast('Connect once to save this game');
+async function save(g, why = 'save') {
+  if (!navigator.onLine) return why === 'save' ? toast('Connect once to save this game') : undefined;
   busy.set(g.id, 0);
   draw();
   try {
@@ -63,7 +63,7 @@ async function save(g) {
       }
     }));
     localStorage.setItem(verKey(g.id), g.version);
-    toast(failed ? `Saved, but ${failed} files failed. Play once online to finish.` : `${g.name} is ready offline`);
+    toast(failed ? `Saved, but ${failed} files failed. Play once online to finish.` : why === 'update' ? `${g.name} updated to the newest version` : `${g.name} is ready offline`);
   } catch (err) {
     toast(`Couldn't save: ${err.message || err}`);
   } finally {
@@ -155,8 +155,12 @@ function request(title, body) {
   toast('GitHub opened: tap Submit');
 }
 
-function play(g) {
+// The phone keeps one saved copy of each game (played games are kept too), and serves it until it's replaced.
+// So whenever a newer version is published, replace the copy: before playing, and in the background on open.
+const stale = (g) => localStorage.getItem(verKey(g.id)) !== g.version;
+async function play(g) {
   if (!navigator.onLine && !localStorage.getItem(verKey(g.id))) return toast('Save this game for offline first');
+  if (navigator.onLine && stale(g) && !busy.has(g.id)) { toast(`Getting the newest ${g.name}…`); await save(g, 'update'); }
   stage.innerHTML = `<iframe src="${e(g.path)}index.html${e(g.query || '')}" allow="autoplay; fullscreen" title="${e(g.name)}"></iframe>`;
   stage.hidden = false;
   exit.hidden = false;
@@ -185,6 +189,7 @@ list.addEventListener('click', (ev) => {
 
 games = await manifest();
 draw();
+for (const g of games) if (navigator.onLine && localStorage.getItem(verKey(g.id)) && stale(g)) save(g, 'update');
 if (location.hash.endsWith('/play')) history.replaceState(null, '', location.hash.replace('/play', ''));
 draw();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

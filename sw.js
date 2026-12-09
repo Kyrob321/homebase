@@ -83,7 +83,11 @@ self.addEventListener('fetch', (ev) => {
     } else if (path.startsWith('data/')) {
       ev.respondWith(networkFirst(req, DATA, url.origin + url.pathname));
     } else if ((path.startsWith('games/') && path !== 'games/games.json') || path.startsWith('arcade/')) {
-      ev.respondWith(cacheFirst(req, GAMES, url.origin + url.pathname + (/(\.html|\/)$/.test(url.pathname) ? '' : url.search)));
+      // Games stamp their files with ?v=<build> (and poll version.json?t=…). The Arcade saves one whole
+      // copy at a time, so drop those two params from the key: the saved copy stays consistent and works offline.
+      const q = new URLSearchParams(url.search); q.delete('v'); q.delete('t');
+      const qs = q.toString() ? `?${q}` : '';
+      ev.respondWith(cacheFirst(req, GAMES, url.origin + url.pathname + (/(\.html|\/)$/.test(url.pathname) ? '' : qs)));
     } else {
       const key = req.mode === 'navigate' ? new URL(path.startsWith('arcade') ? 'arcade.html' : path === 'transfer.html' ? 'transfer.html' : 'index.html', self.registration.scope).href : url.origin + url.pathname;
       ev.respondWith(staleWhileRevalidate(req, SHELL, key));

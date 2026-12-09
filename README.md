@@ -6,7 +6,7 @@ Works offline. Whenever the phone has signal it saves the latest copy; with no s
 
 ## How it works
 - **GitHub Actions** (`.github/workflows/site.yml`) runs every hour for free: fetches ESPN, the Bee's RSS feed and podcast feeds, copies in the latest games, and publishes to GitHub Pages. No AI or API keys.
-- **The app** is a home-screen web app. A service worker keeps the app, data, images and games on the phone.
+- **The app** is a home-screen web app. A service worker keeps the app, data, images and games on the phone. When a newer game version is published, the Arcade replaces the phone's copy by itself (on open, and before you play).
 - **Settings** live on the phone. Tap the sliders icon to tune content. Tap the Homebase logo 7 times for Developer mode (theme, sync, Spotify, storage, backup).
 
 ## Clean video and post filtering
