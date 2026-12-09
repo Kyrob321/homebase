@@ -91,7 +91,10 @@ const SYNC_URL = `https://claude.ai/code?${new URLSearchParams({ prompt: SYNC_PR
 export function mountMacro(root, rerender) {
   root.querySelectorAll('[data-macrosync]').forEach((b) => b.addEventListener('click', async () => {
     localStorage.setItem('homebase.macro.asked', String(Date.now()));
-    window.open(SYNC_URL, '_blank', 'noopener');
+    // On iPhone the Claude app grabs claude.ai links and reopens the last chat, ignoring the new-session request,
+    // so open it in Safari instead (x-safari-https), where claude.ai/code starts a fresh session.
+    if (/iPhone|iPad/.test(navigator.userAgent)) location.href = 'x-safari-' + SYNC_URL;
+    else window.open(SYNC_URL, '_blank', 'noopener');
     toast('Tap Send in Claude, then come back here');
   }));
   // Back from Claude: check for the new totals for a few minutes (publishing takes about 2).
