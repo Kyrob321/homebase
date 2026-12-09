@@ -1,6 +1,6 @@
 # Task: update the macro ring
 
-Runs only when the owner asks (the Sync button on the Home macro ring opens the Homebase Claude conversation with "Sync my macro ring"). No schedule. Read-only on the Food & Macro Tracker; never edit it.
+Runs only when the owner asks: the Sync button on the Home macro ring opens a new Claude Code session with this request typed in. No schedule. Read-only on the Food & Macro Tracker; never edit it.
 
 1. Read the user's Claude Sheet "Food & Macro Tracker" (https://claude.ai/artifact/3AoZWmqkyRbCC8GvMLpWyy)
    with the Claude Docs connector: call its guide with items ["topic.sheets"] first, then `readCells`

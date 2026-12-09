@@ -84,15 +84,15 @@ export async function macroCard() {
   </div>`;
 }
 
-// Sync is manual: Claude reads your Food & Macro Tracker and locks the totals for this phone.
-// The button copies the request and opens your Homebase conversation with Claude; paste and send.
-const CLAUDE_CHAT = 'https://claude.ai/code/session_0149dA6PB9oRqHtm1wnFawoF';
+// Sync is manual: a new Claude Code session reads your Food & Macro Tracker and locks the totals for this phone.
+// The button opens it with the request typed and both repos picked; you tap Send.
+const SYNC_PROMPT = 'Sync my macro ring: follow docs/tasks/macro-ring.md in Kyrob321/homebase (read-only on the Food & Macro Tracker), then reply with one line of totals.';
+const SYNC_URL = `https://claude.ai/code?${new URLSearchParams({ prompt: SYNC_PROMPT, repositories: 'Kyrob321/homebase,Kyrob321/homebase-private', environment: 'Homebase' })}`;
 export function mountMacro(root, rerender) {
   root.querySelectorAll('[data-macrosync]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('Sync my macro ring'); } catch { /* copy blocked: they can type it */ }
     localStorage.setItem('homebase.macro.asked', String(Date.now()));
-    window.open(CLAUDE_CHAT, '_blank', 'noopener');
-    toast('Copied "Sync my macro ring": paste it to Claude and send');
+    window.open(SYNC_URL, '_blank', 'noopener');
+    toast('Tap Send in Claude, then come back here');
   }));
   // Back from Claude: check for the new totals for a few minutes (publishing takes about 2).
   const asked = +localStorage.getItem('homebase.macro.asked') || 0;
