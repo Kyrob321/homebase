@@ -1,5 +1,5 @@
 // The Private lane page, and the macro ring card for Home.
-import { e, icon, ago, toast } from '../ui.js';
+import { e, icon, ago, toast, sheet } from '../ui.js';
 import { get } from '../store.js';
 import * as priv from '../private.js';
 
@@ -91,11 +91,17 @@ const SYNC_URL = `https://claude.ai/code?${new URLSearchParams({ prompt: SYNC_PR
 export function mountMacro(root, rerender) {
   root.querySelectorAll('[data-macrosync]').forEach((b) => b.addEventListener('click', async () => {
     localStorage.setItem('homebase.macro.asked', String(Date.now()));
-    // On iPhone the Claude app grabs claude.ai links and reopens the last chat, ignoring the new-session request,
-    // so open it in Safari instead (x-safari-https), where claude.ai/code starts a fresh session.
-    if (/iPhone|iPad/.test(navigator.userAgent)) location.href = 'x-safari-' + SYNC_URL;
-    else window.open(SYNC_URL, '_blank', 'noopener');
-    toast('Tap Send in Claude, then come back here');
+    // The Claude app can grab claude.ai links and reopen the last chat, so offer Safari or a link to paste.
+    sheet(`<h3 class="sheet-t">Sync the macro ring</h3>
+      <p class="small">This opens a <b>new</b> Claude session with the sync request typed in. Tap Send there, then come back.</p>
+      <a class="btn" href="x-safari-${e(SYNC_URL)}">Open in Safari</a>
+      <button class="btn ghost" data-copysync>Copy link</button>
+      <p class="muted small">If it opens your old chat instead: tap Copy link, open Safari, paste it in the address bar and go. Version ${e(document.querySelector('meta[name=build]')?.content || '')}</p>`, (body) => {
+      body.querySelector('[data-copysync]').addEventListener('click', async (ev) => {
+        try { await navigator.clipboard.writeText(SYNC_URL); ev.target.textContent = 'Copied'; toast('Link copied: paste it into Safari'); }
+        catch { prompt('Copy this link:', SYNC_URL); }
+      });
+    });
   }));
   // Back from Claude: check for the new totals for a few minutes (publishing takes about 2).
   const asked = +localStorage.getItem('homebase.macro.asked') || 0;
